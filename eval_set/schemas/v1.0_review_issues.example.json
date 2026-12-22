@@ -1,0 +1,14 @@
+{
+  "review_issues": [
+    {
+      "hardware_set_ref": "01B",
+      "entity": "hardware_set",
+      "field": "quantity_basis",
+      "page_numbers": [3],
+      "issue_type": "AMBIGUOUS_QUANTITY_BASIS",
+      "source_evidence": "6 EA Hinge EX-1",
+      "explanation": "The source lists two openings but does not state whether the quantity is per opening or per set.",
+      "resolution_status": "OPEN"
+    }
+  ]
+}

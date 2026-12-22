@@ -1,0 +1,15 @@
+{
+  "document_name": "<bridgeport, gerrard, or hagerstown>",
+  "source_filename": "<original PDF basename>",
+  "source_sha256": null,
+  "schema_version": "1.0.0",
+  "annotation_method": "AI_ASSISTED",
+  "review_status": "PENDING_HUMAN_REVIEW",
+  "schedule_page_numbers": [],
+  "pages_reviewed": [],
+  "hardware_set_count": 0,
+  "opening_count": 0,
+  "component_line_count": 0,
+  "review_issue_count": 0,
+  "coverage_status": "NOT_STARTED"
+}

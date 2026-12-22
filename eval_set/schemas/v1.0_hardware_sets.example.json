@@ -1,0 +1,167 @@
+{
+  "hardware_sets": [
+    {
+      "hardware_set_ref": "8",
+      "hardware_set_label": "Heading #8",
+      "description": null,
+      "fire_rating_raw": "1.5HR",
+      "quantity_basis": null,
+      "operational_description": null,
+      "notes": null,
+      "source": {
+        "page_numbers": [6],
+        "raw_text": "Heading #8\n1 Single door 107, VESTIBULE 145 FROM STAIR C 107 RHR\n1 Single door 142, VESTIBULE 141 FROM STAIR A 142 RHR\n914 x 2134 x 44 - HM DR x HM FR - 1.5HR\n6 Standard Hinge TA786 4 1/2\" x 4\" C26D C26D\n2 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 914 x 2134 Door 626/626\n2 Surface Closer SC81A Rw/ PA 689 689\n2 Overhead Door Stop 104S C26D C26D\n2 Kick Plate 8400 C32D 8x34 C32D\n6 Door Silencer SR64 GRY GRY"
+      },
+      "openings": [
+        {
+          "opening_tag": "107",
+          "hardware_set_refs": ["8"],
+          "description": "VESTIBULE 145 FROM STAIR C",
+          "opening_type": "SINGLE",
+          "handing": "RHR",
+          "dimensions": {
+            "width": 914,
+            "leaf_widths": null,
+            "height": 2134,
+            "thickness": 44,
+            "unit": null,
+            "raw_text": "914 x 2134 x 44"
+          },
+          "door_material": "HM",
+          "frame_material": "HM",
+          "notes": null,
+          "source": {
+            "page_numbers": [6],
+            "raw_text": "1 Single door 107, VESTIBULE 145 FROM STAIR C 107 RHR\n914 x 2134 x 44 - HM DR x HM FR - 1.5HR"
+          }
+        },
+        {
+          "opening_tag": "142",
+          "hardware_set_refs": ["8"],
+          "description": "VESTIBULE 141 FROM STAIR A",
+          "opening_type": "SINGLE",
+          "handing": "RHR",
+          "dimensions": {
+            "width": 914,
+            "leaf_widths": null,
+            "height": 2134,
+            "thickness": 44,
+            "unit": null,
+            "raw_text": "914 x 2134 x 44"
+          },
+          "door_material": "HM",
+          "frame_material": "HM",
+          "notes": null,
+          "source": {
+            "page_numbers": [6],
+            "raw_text": "1 Single door 142, VESTIBULE 141 FROM STAIR A 142 RHR\n914 x 2134 x 44 - HM DR x HM FR - 1.5HR"
+          }
+        }
+      ],
+      "component_lines": [
+        {
+          "hardware_set_ref": "8",
+          "quantity": 6,
+          "quantity_unit": null,
+          "component_description": "Standard Hinge",
+          "manufacturer": null,
+          "product_code": "TA786",
+          "product_specification": "TA786 4 1/2\" x 4\" C26D",
+          "size": "4 1/2\" x 4\"",
+          "finish": "C26D",
+          "provided_by": null,
+          "notes": null,
+          "source": {
+            "page_numbers": [6],
+            "raw_text": "6 Standard Hinge TA786 4 1/2\" x 4\" C26D C26D"
+          }
+        },
+        {
+          "hardware_set_ref": "8",
+          "quantity": 2,
+          "quantity_unit": null,
+          "component_description": "Exit Device",
+          "manufacturer": null,
+          "product_code": "F-25-R-L-BE",
+          "product_specification": "F-25-R-L-BE 626 510L-BE LAT 626 RHR 914 x 2134 Door",
+          "size": null,
+          "finish": "626/626",
+          "provided_by": null,
+          "notes": null,
+          "source": {
+            "page_numbers": [6],
+            "raw_text": "2 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 914 x 2134 Door 626/626"
+          }
+        },
+        {
+          "hardware_set_ref": "8",
+          "quantity": 2,
+          "quantity_unit": null,
+          "component_description": "Surface Closer",
+          "manufacturer": null,
+          "product_code": "SC81A",
+          "product_specification": "SC81A Rw/ PA 689",
+          "size": null,
+          "finish": "689",
+          "provided_by": null,
+          "notes": null,
+          "source": {
+            "page_numbers": [6],
+            "raw_text": "2 Surface Closer SC81A Rw/ PA 689 689"
+          }
+        },
+        {
+          "hardware_set_ref": "8",
+          "quantity": 2,
+          "quantity_unit": null,
+          "component_description": "Overhead Door Stop",
+          "manufacturer": null,
+          "product_code": "104S",
+          "product_specification": "104S C26D",
+          "size": null,
+          "finish": "C26D",
+          "provided_by": null,
+          "notes": null,
+          "source": {
+            "page_numbers": [6],
+            "raw_text": "2 Overhead Door Stop 104S C26D C26D"
+          }
+        },
+        {
+          "hardware_set_ref": "8",
+          "quantity": 2,
+          "quantity_unit": null,
+          "component_description": "Kick Plate",
+          "manufacturer": null,
+          "product_code": "8400",
+          "product_specification": "8400 C32D 8x34",
+          "size": "8x34",
+          "finish": "C32D",
+          "provided_by": null,
+          "notes": null,
+          "source": {
+            "page_numbers": [6],
+            "raw_text": "2 Kick Plate 8400 C32D 8x34 C32D"
+          }
+        },
+        {
+          "hardware_set_ref": "8",
+          "quantity": 6,
+          "quantity_unit": null,
+          "component_description": "Door Silencer",
+          "manufacturer": null,
+          "product_code": "SR64",
+          "product_specification": "SR64 GRY",
+          "size": null,
+          "finish": "GRY",
+          "provided_by": null,
+          "notes": null,
+          "source": {
+            "page_numbers": [6],
+            "raw_text": "6 Door Silencer SR64 GRY GRY"
+          }
+        }
+      ]
+    }
+  ]
+}
