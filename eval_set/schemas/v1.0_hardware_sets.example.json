@@ -9,13 +9,17 @@
       "operational_description": null,
       "notes": null,
       "source": {
-        "page_numbers": [6],
+        "page_numbers": [
+          6
+        ],
         "raw_text": "Heading #8\n1 Single door 107, VESTIBULE 145 FROM STAIR C 107 RHR\n1 Single door 142, VESTIBULE 141 FROM STAIR A 142 RHR\n914 x 2134 x 44 - HM DR x HM FR - 1.5HR\n6 Standard Hinge TA786 4 1/2\" x 4\" C26D C26D\n2 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 914 x 2134 Door 626/626\n2 Surface Closer SC81A Rw/ PA 689 689\n2 Overhead Door Stop 104S C26D C26D\n2 Kick Plate 8400 C32D 8x34 C32D\n6 Door Silencer SR64 GRY GRY"
       },
       "openings": [
         {
           "opening_tag": "107",
-          "hardware_set_refs": ["8"],
+          "hardware_set_refs": [
+            "8"
+          ],
           "description": "VESTIBULE 145 FROM STAIR C",
           "opening_type": "SINGLE",
           "handing": "RHR",
@@ -31,13 +35,17 @@
           "frame_material": "HM",
           "notes": null,
           "source": {
-            "page_numbers": [6],
+            "page_numbers": [
+              6
+            ],
             "raw_text": "1 Single door 107, VESTIBULE 145 FROM STAIR C 107 RHR\n914 x 2134 x 44 - HM DR x HM FR - 1.5HR"
           }
         },
         {
           "opening_tag": "142",
-          "hardware_set_refs": ["8"],
+          "hardware_set_refs": [
+            "8"
+          ],
           "description": "VESTIBULE 141 FROM STAIR A",
           "opening_type": "SINGLE",
           "handing": "RHR",
@@ -53,11 +61,14 @@
           "frame_material": "HM",
           "notes": null,
           "source": {
-            "page_numbers": [6],
+            "page_numbers": [
+              6
+            ],
             "raw_text": "1 Single door 142, VESTIBULE 141 FROM STAIR A 142 RHR\n914 x 2134 x 44 - HM DR x HM FR - 1.5HR"
           }
         }
       ],
+      "opening_groups": [],
       "component_lines": [
         {
           "hardware_set_ref": "8",
@@ -72,7 +83,9 @@
           "provided_by": null,
           "notes": null,
           "source": {
-            "page_numbers": [6],
+            "page_numbers": [
+              6
+            ],
             "raw_text": "6 Standard Hinge TA786 4 1/2\" x 4\" C26D C26D"
           }
         },
@@ -89,7 +102,9 @@
           "provided_by": null,
           "notes": null,
           "source": {
-            "page_numbers": [6],
+            "page_numbers": [
+              6
+            ],
             "raw_text": "2 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 914 x 2134 Door 626/626"
           }
         },
@@ -106,7 +121,9 @@
           "provided_by": null,
           "notes": null,
           "source": {
-            "page_numbers": [6],
+            "page_numbers": [
+              6
+            ],
             "raw_text": "2 Surface Closer SC81A Rw/ PA 689 689"
           }
         },
@@ -123,7 +140,9 @@
           "provided_by": null,
           "notes": null,
           "source": {
-            "page_numbers": [6],
+            "page_numbers": [
+              6
+            ],
             "raw_text": "2 Overhead Door Stop 104S C26D C26D"
           }
         },
@@ -140,7 +159,9 @@
           "provided_by": null,
           "notes": null,
           "source": {
-            "page_numbers": [6],
+            "page_numbers": [
+              6
+            ],
             "raw_text": "2 Kick Plate 8400 C32D 8x34 C32D"
           }
         },
@@ -157,8 +178,111 @@
           "provided_by": null,
           "notes": null,
           "source": {
-            "page_numbers": [6],
+            "page_numbers": [
+              6
+            ],
             "raw_text": "6 Door Silencer SR64 GRY GRY"
+          }
+        }
+      ]
+    },
+    {
+      "hardware_set_ref": "89",
+      "hardware_set_label": "Heading #89",
+      "description": null,
+      "fire_rating_raw": null,
+      "quantity_basis": null,
+      "operational_description": null,
+      "notes": "Item #451 260 Elevations 1-260(DINING), SUITE TO DINING",
+      "source": {
+        "page_numbers": [
+          49
+        ],
+        "raw_text": "Heading #89\nItem #451 260 Elevations 1-260(DINING), SUITE TO DINING\n__ x __ x 38 - WD DR x WD FR\n780 Standard Hinge 1010RP F-626E -626E\n260 Latchset GLA101 MIL RDT US15\n260 Door Stop IVES 69 / 63 As Required US15"
+      },
+      "openings": [],
+      "opening_groups": [
+        {
+          "item_ref": "451",
+          "quantity": 260,
+          "group_type": "ELEVATIONS",
+          "range_raw": "1-260(DINING)",
+          "description": "SUITE TO DINING",
+          "handing": null,
+          "dimensions": {
+            "width": null,
+            "leaf_widths": null,
+            "height": null,
+            "thickness": 38,
+            "unit": null,
+            "raw_text": "__ x __ x 38"
+          },
+          "door_material": "WD",
+          "frame_material": "WD",
+          "source": {
+            "page_numbers": [
+              49
+            ],
+            "raw_text": "Item #451 260 Elevations 1-260(DINING), SUITE TO DINING\n__ x __ x 38 - WD DR x WD FR"
+          }
+        }
+      ],
+      "component_lines": [
+        {
+          "hardware_set_ref": "89",
+          "quantity": 780,
+          "quantity_unit": null,
+          "component_description": "Standard Hinge",
+          "manufacturer": null,
+          "product_code": "1010RP",
+          "product_specification": "1010RP F-626E",
+          "size": null,
+          "finish": "-626E",
+          "provided_by": null,
+          "notes": null,
+          "source": {
+            "page_numbers": [
+              49
+            ],
+            "raw_text": "780 Standard Hinge 1010RP F-626E -626E"
+          }
+        },
+        {
+          "hardware_set_ref": "89",
+          "quantity": 260,
+          "quantity_unit": null,
+          "component_description": "Latchset",
+          "manufacturer": null,
+          "product_code": "GLA101",
+          "product_specification": "GLA101 MIL RDT",
+          "size": null,
+          "finish": "US15",
+          "provided_by": null,
+          "notes": null,
+          "source": {
+            "page_numbers": [
+              49
+            ],
+            "raw_text": "260 Latchset GLA101 MIL RDT US15"
+          }
+        },
+        {
+          "hardware_set_ref": "89",
+          "quantity": 260,
+          "quantity_unit": null,
+          "component_description": "Door Stop",
+          "manufacturer": "IVES",
+          "product_code": null,
+          "product_specification": "IVES 69 / 63 As Required",
+          "size": null,
+          "finish": "US15",
+          "provided_by": null,
+          "notes": null,
+          "source": {
+            "page_numbers": [
+              49
+            ],
+            "raw_text": "260 Door Stop IVES 69 / 63 As Required US15"
           }
         }
       ]
