@@ -1,0 +1,1432 @@
+"hardware_set_id","hardware_set_ref","hardware_set_label","description","fire_rating_raw","quantity_basis","operational_description","notes","project_id","document_ref","document_revision","snapshot_id","extraction_run_id","source_json_path","source_page_numbers","source_raw_text"
+"hs_7291290d79f6d599c307846553add573db75dd8e0cd666f38540bfb5657d9a73","1","Heading #1","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/0","[3]","Heading #1
+Item #1 1 Single door 101, EXTERIOR FROM VESTIBULE 101 RHR
+965 x 2134 x 44 - HM DR x HM FR
+3 Standard Hinge T4A3386 5"" x 4 1/2"" C32D NRP C32D
+1 Exit Device 25-R-L-NL 622 510L-NL LAT 626 RHR 965 x 2134 Door 626/622
+1 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+1 Surface Closer SC71A Rw/ PA 689 689
+1 Weatherstripping W-50S-CA x 38""x84"" Opening CA
+1 Weatherstripping W-38S-CA x 38"" CA
+1 Threshold CT-45 x 38"""
+"hs_ea5cc662c1bdf8222ba1c61644cb6b166ee2ed29b0e7cd8ca815e82341275cec","2","Heading #2","\N","\N","\N","1 Door Opens Automatically w/ Auto Operator
+Both Doors Are Free Egress Out At All Times","Card Access Not Shown On Arch Drawings Or Door Schedule - Please Confirm
+No Electrical Drawings Seen At Time Of HRDW Schedule
+120V Power To Be Provided By Electrical Contractor - Push Side Of Active Door- Leading Edge Of Frame
+All Low Voltage Wiring For Auto Operator Devices By Auto Operator Supplier","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/1","[4]","Heading #2
+Item #2 1 Pair of doors 101A, EXTERIOR FROM VESTIBULE 101 LHRA
+965, 965 x 2147 x 50 - AL DR x AL FR
+Card Access Not Shown On Arch Drawings Or Door Schedule - Please Confirm
+No Electrical Drawings Seen At Time Of HRDW Schedule
+1 Continuous Hinge 112XY-83"" C28 EPT C28
+@ 42"" Top Down
+1 Continuous Hinge 112XY-83"" C28 C28
+1 Accessory EPT-10-689 689
+1 Electrified Exit Device RX-MEL-24-R-C 630 718C 626 LHR 4' LENGTH CON 965 x 2147 Door 626/630
+1 Exit Device 24-R L 630 RHR 4' LENGTH 965 x 2147 Door 630
+1 Cylinder 951 626 1 1/4"" G 6-Pin Open 626
+1 Removable Mullion KR-4023 689 84 17/32"" 689
+1 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+2 Door Pull 8145EZHD-18 C32D-316 C32D-316
+1 Card Access Card Reader & Fobs By Security Contractor
+2 Overhead Door Stop 104S C26D C26D
+1 Surface Closer SC71A Rw/ PA 689 SC70A-18 689
+1 Auto Operator Horton 4100 LHR Push Series US28
+2 Actuator 8310-813
+2 Mounting Box 9530-18 628 628
+1 Weatherstripping Weatherstrip Set By Door Supplier CA
+1 Threshold CT-65(Stock Size) x 76""
+2 Door Postion Switch 679-05HM
+1 Schematic Opening Schematic By Others
+1 Power Supply - By Security Contractor
+1 Door Opens Automatically w/ Auto Operator
+Both Doors Are Free Egress Out At All Times
+120V Power To Be Provided By Electrical Contractor - Push Side Of Active Door- Leading Edge Of Frame
+All Low Voltage Wiring For Auto Operator Devices By Auto Operator Supplier"
+"hs_679ef9a959ea752112e152e335726747d499a86fd5b012a46db70a294237613d","3","Heading #3","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/2","[4]","Heading #3
+Item #3 1 Single door 102, VESTIBULE 101 TO CACF 102 RH
+965 x 2134 x 44 - HM DR x HM FR
+3 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+1 Floor Door Stop S102LF C26D C26D
+3 Door Silencer SR64 GRY GRY"
+"hs_f8a2cb3f7fe25a1cc524ddd28f3aaeb5c45eeec2f54bd732ff3f457eb79abd7d","4","Heading #4","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/3","[5]","Heading #4
+Item #4 1 Single door 103, VESTIBULE 101 TO OFFICE 103 RH
+965 x 2134 x 44 - HM DR x HM FR
+3 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset W511 P6 LAT/LAT 626/626 G 626/626
+1 Wall Door Stop 63F-626E -626E
+3 Door Silencer SR64 GRY GRY"
+"hs_645363cebe4bdd347e3c4550acaca9b5f7c567d35a3cbf13130f7edb51e490b1","5","Heading #5","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/4","[5]","Heading #5
+Item #5 1 Single door 104, VESTIBULE 101 TO PARCEL 104 LH
+965 x 2134 x 44 - HM DR x HM FR
+3 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset T581 P6 LAT/LAT 626/626 G 23981152 626/626
+1 Electric Strike 6400- 24VDC-630 630
+1 Card Access Card Reader & Fobs By Security Contractor
+1 Door Postion Switch 679-05HM
+1 Floor Door Stop S102LF C26D C26D
+3 Door Silencer SR64 GRY GRY"
+"hs_14ed4ccb9d4cd72379cc1f32f15c6089428ee5d4786fccbdf4db00e9b2c6df4b","6","Heading #6","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/5","[5]","Heading #6
+Item #6 1 Single door 105, VESTIBULE 101 TO MAIL 105 LH
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Latchset T101 LAT/LAT 626/626 626/626
+1 Dead Lock B660 P6 626/626 KD C 626/626
+Final Keying By Canada Post
+1 Surface Closer SC81A Rw/ PA 689 689
+1 Floor Door Stop S102LF C26D C26D
+3 Door Silencer SR64 GRY GRY"
+"hs_0bea3fb2ec4c2f3b3429b3bf2c3e36271ce233e01ff94eec096a439ff9495c4a","7","Heading #7","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/6","[6]","Heading #7
+Item #7 1 Single door 106, VESTIBULE 101 TO ENTRANCE LOBBY 106 LH
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+1 Lockset MA581 P LTG/LTG 626/626 g LH 626/626
+1 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+1 Electric Strike 6400- 24VDC-630 630
+1 Entry Phone Visitor Entry Phone System By Security Contractor
+1 Door Postion Switch 679-05HM
+1 Auto Operator Horton 4100 RHR Push Series US28
+2 Actuator 8310-813
+2 Mounting Box 9530-18 628 628
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+1 Schematic Opening Schematic By Others"
+"hs_44d93e43d65458f3c81c8468fff1180582b6c9bd75f19341af2f1eb3574d5094","8","Heading #8","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/7","[6]","Heading #8
+Item #8 1 Single door 107, VESTIBULE 145 FROM STAIR C 107 RHR
+Item #9 1 Single door 142, VESTIBULE 141 FROM STAIR A 142 RHR
+914 x 2134 x 44 - HM DR x HM FR - 1.5HR
+6 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+2 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 914 x 2134 Door 626/626
+2 Surface Closer SC81A Rw/ PA 689 689
+2 Overhead Door Stop 104S C26D C26D
+2 Kick Plate 8400 C32D 8x34 C32D
+6 Door Silencer SR64 GRY GRY"
+"hs_58a9d827a7555c3db7aff050b7b8c17810f6ca582c180024350ad94ff1eef1aa","9","Heading #9","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/8","[7]","Heading #9
+Item #10 1 Pair of doors 108, EXTERIOR TO MOVE IN 108 RHA
+Item #11 1 Pair of doors 117, EXTERIOR TO MOVE IN 117 RHA
+965, 965 x 2134 x 44 - HM DR x HM FR
+12 Standard Hinge TA2314 4 1/2"" x 4 1/2"" C32D NRP C32D
+2 Lockset T561 P6 LAT/LAT 626/626 G 23981152 626/626
+2 Flush Bolt FB31P-12-MD C32D C32D
+2 Astragal W-8SP x 2150mm
+4 Surface Closer SC71A Rw/ PA 689 689
+4 Overhead Door Stop 104S C26D C26D
+4 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+2 Weatherstripping W-2050S-CA x 76"" CA
+4 Jamb Weatherstripping W-50S-CAx84"" Opening CA
+2 Threshold CT-65(Stock Size) x 76"""
+"hs_0ebfcc1107bb06b5ca4d3af4d055d803e643523e0f7957a821576d3b1e7e83d6","10","Heading #10","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/9","[7]","Heading #10
+Item #12 1 Pair of doors 108A, VESTIBULE 109 FROM MOVE IN 108 RHRA
+965, 965 x 2134 x 44 - HM DR x HM FR
+6 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset T561 P6 LAT/LAT 626/626 G 23981152 626/626
+1 Flush Bolt FB31P-12-MD C32D C32D
+1 Astragal W-8SP x 2150mm
+2 Surface Closer SC71A Rw/ PA 689 689
+2 Overhead Door Stop 104S C26D ADJ C26D
+2 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+2 Door Silencer SR64 GRY GRY"
+"hs_29e9b41795dc7283dc0cca40374b4cdd3ed73f638e30415e5de7e7244bf0e8be","11","Heading #11","\N","1 HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/10","[8]","Heading #11
+Item #13 1 Single door 109, VESTIBULE 109 TO ENTRANCE LOBBY 106 RH
+965 x 2134 x 44 - HM DR x HM FR - 1 HR
+3 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+1 Lockset MA581 P LTG/LTG 626/626 g RH 626/626
+1 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+1 Electric Strike 6400- 24VDC-630 630
+1 Entry Phone Visitor Entry Phone System By Security Contractor
+1 Door Postion Switch 679-05HM
+1 Auto Operator Horton 4100 LHR Push Series US28
+2 Actuator 8310-813
+2 Mounting Box 9530-18 628 628
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+1 Schematic Opening Schematic By Others"
+"hs_31ad75d77fb895d90617081abf75b84ab52ab412b2908e42639c7afb9fdd6bc9","12","Heading #12","\N","1 HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/11","[8]","Heading #12
+Item #14 1 Single door 109A, PARKING TO UNKNOWN VESTIBULE # LH
+965 x 2134 x 44 - HM DR x HM FR - 1 HR
+3 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+1 Latchset W101 LAT/LAT 626/626 626/626
+1 Electric Strike 6400- 24VDC-630 630
+1 Auto Operator Horton 4100 RHR Push Series US28
+2 Actuator 8310-813
+2 Mounting Box 9530-18 628 628
+1 Weatherstripping W-50S-CA x 38""x84"" Opening CA
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+1 Weatherstripping W-24S-CA x 38"" CA
+1 Threshold CT-65 x 38"""
+"hs_0b2a583d90edcbe829b70dc6dcabf05bbe481050175d344ab23478ba3ba68e23","13","Heading #13","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/12","[9]","Heading #13
+Item #15 1 Single door 110, PARKING TO ELEC RM 110 LH
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+1 Surface Closer SC81A Rw/ PA 689 689
+1 Floor Door Stop S102LF C26D C26D
+1 Weatherstripping W-50S-CA x 38""x84"" Opening CA
+1 Weatherstripping W-38S-CA x 38"" CA
+1 Threshold CT-65 x 38"""
+"hs_b9e27aae2eed4bc532badf43c11de93a142303dd3a0176bb3ccfe5df15bccf1e","14","Heading #14","\N","1 HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/13","[9]","Heading #14
+Item #16 1 Single door 111, PARKING TO GARBAGE ROOM 111 RH
+965 x 2134 x 44 - HM DR x HM FR - 1 HR
+3 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset T581 P6 LAT/LAT 626/626 G 23981152 626/626
+1 Surface Closer SC81A Rw/ PA 689 689
+1 Floor Door Stop S102LF C26D C26D
+1 Weatherstripping W-50S-CA x 38""x84"" Opening CA
+1 Weatherstripping W-38S-CA x 38"" CA
+1 Threshold CT-65 x 38"""
+"hs_12d4a419659454bf31d71b9c0ead97b5926b15d1821e78078b86222f8f0cb284","15","Heading #15","\N","1 HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/14","[9]","Heading #15
+Item #17 1 Pair of doors 111A, PARKING FROM GARBAGE ROOM 111 RHRA
+965, 965 x 2134 x 44 - HM DR x HM FR - 1 HR
+6 Standard Hinge TA2314 4 1/2"" x 4 1/2"" C32D NRP C32D
+1 Lockset T581 P6 LAT/LAT 626/626 G 23981152 626/626
+1 Flush Bolt FB31P-12-MD C32D C32D
+1 Astragal W-8SP x 2150mm
+2 Surface Closer SC71A Rw/ PA 689 689
+2 Overhead Door Stop 104S C26D C26D
+2 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+2 Weatherstripping W-38S-CA x 38"" CA
+1 Weatherstripping W-2050S-CA x 76"" CA
+2 Jamb Weatherstripping W-50S-CAx84"" Opening CA
+1 Threshold CT-65(Stock Size) x 76"""
+"hs_85d4f120334caf21951244edaa422ed63474b9513198b951514b224ed716143d","16","Heading #16","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/15","[10]","Heading #16
+Item #18 1 Single door 112, EXTERIOR FROM EXIT VESTIBULE 112 LHR
+Item #19 1 Single door 118, EXTERIOR FROM EXIT CORRIDOR 118 RHR
+Item #20 1 Single door 133, EXTERIOR FROM STAIR B 133 RHR
+914 x 2134 x 44 - HM DR x HM FR - 1.5HR
+9 Standard Hinge T4A3386 5"" x 4 1/2"" C32D NRP C32D
+1 Exit Device F-25-R EO 630 LHR 914 x 2134 Door 630
+2 Exit Device F-25-R EO 630 RHR 914 x 2134 Door 630
+3 Surface Closer SC71A Rw/ PA 689 689
+3 Kick Plate 8400 C32D 8x34 C32D
+3 Weatherstripping W-38S-CA x 36"" CA
+3 Weatherstripping W-2050S-CA x 36"" CA
+6 Jamb Weatherstripping W-50S-CAx84"" Opening CA
+3 Threshold CT-65 x 38"""
+"hs_5f8df8ad5d46390f31665170f3b08c23068db74948dfc7e3777c8b824e8cf27c","17","Heading #17","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/16","[11,12]","Heading #17
+Item #21 1 Single door 113, EXIT VESTIBULE 112 FROM STAIR D 113 LHR
+Item #22 1 Single door P249, STAIR D P249, P349, P449, P549, P649 FROM CORRIDOR P253, P353, P453, LHR
+Item #23 1 Single door P349, STAIR D P249, P349, P449, P549, P649 FROM CORRIDOR P253, P353, P453, LHR
+Item #24 1 Single door P449, STAIR D P249, P349, P449, P549, P649 FROM CORRIDOR P253, P353, P453, LHR
+Item #25 1 Single door P549, STAIR D P249, P349, P449, P549, P649 FROM CORRIDOR P253, P353, P453, LHR
+Item #26 1 Single door P649, STAIR D P249, P349, P449, P549, P649 FROM CORRIDOR P253, P353, P453, LHR
+Item #27 1 Single door A712, STAIR B A712 FROM CORRIDOR A700 LHR
+Item #28 1 Single door A714, STAIR A A714 FROM CORRIDOR A700 LHR
+Item #29 1 Single door C713, STAIR F C713 FROM CORRIDOR C700 LHR
+Item #30 1 Single door C715, STAIR E C715 FROM CORRIDOR C700 LHR
+Item #31 1 Single door A812, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #32 1 Single door A912, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #33 1 Single door A1012, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #34 1 Single door A1112, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #35 1 Single door A1212, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #36 1 Single door A1412, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #37 1 Single door A1512, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #38 1 Single door A1612, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #39 1 Single door A1712, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #40 1 Single door A1812, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #41 1 Single door A1912, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #42 1 Single door A2012, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #43 1 Single door A2112, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #44 1 Single door A2212, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #45 1 Single door A2312, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #46 1 Single door A2412, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #47 1 Single door A2512, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #48 1 Single door A2612, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #49 1 Single door A2712, STAIR B A812-A2712 FROM CORRIDOR A800-A2700 LHR
+Item #50 1 Single door A813, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #51 1 Single door A913, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #52 1 Single door A1013, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #53 1 Single door A1113, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #54 1 Single door A1213, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #55 1 Single door A1413, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #56 1 Single door A1513, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #57 1 Single door A1613, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #58 1 Single door A1713, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #59 1 Single door A1813, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #60 1 Single door A1913, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #61 1 Single door A2013, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #62 1 Single door A2113, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #63 1 Single door A2213, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #64 1 Single door A2313, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #65 1 Single door A2413, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #66 1 Single door A2513, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #67 1 Single door A2613, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #68 1 Single door A2713, STAIR A A813-2713 FROM CORRIDOR A800-A2700 LHR
+Item #69 1 Single door A2812, STIAR B A2812 FROM CORRIDOR A2800 LHR
+Item #70 1 Single door A2813, STAIR A A2813 FROM CORRIDOR A2800 LHR
+Item #71 1 Single door C813, STAIR F C813-C1613 FROM CORRIDOR C800-C1600 LHR
+Item #72 1 Single door C913, STAIR F C813-C1613 FROM CORRIDOR C800-C1600 LHR
+Item #73 1 Single door C1013, STAIR F C813-C1613 FROM CORRIDOR C800-C1600 LHR
+Item #74 1 Single door C1113, STAIR F C813-C1613 FROM CORRIDOR C800-C1600 LHR
+Item #75 1 Single door C1213, STAIR F C813-C1613 FROM CORRIDOR C800-C1600 LHR
+Item #76 1 Single door C1413, STAIR F C813-C1613 FROM CORRIDOR C800-C1600 LHR
+Item #77 1 Single door C1513, STAIR F C813-C1613 FROM CORRIDOR C800-C1600 LHR
+Item #78 1 Single door C1613, STAIR F C813-C1613 FROM CORRIDOR C800-C1600 LHR
+Item #79 1 Single door C814, STAIR E C814-C1614 FROM CORRIDOR C800-C1600 LHR
+Item #80 1 Single door C914, STAIR E C814-C1614 FROM CORRIDOR C800-C1600 LHR
+Item #81 1 Single door C1014, STAIR E C814-C1614 FROM CORRIDOR C800-C1600 LHR
+Item #82 1 Single door C1114, STAIR E C814-C1614 FROM CORRIDOR C800-C1600 LHR
+Item #83 1 Single door C1214, STAIR E C814-C1614 FROM CORRIDOR C800-C1600 LHR
+Item #84 1 Single door C1414, STAIR E C814-C1614 FROM CORRIDOR C800-C1600 LHR
+Item #85 1 Single door C1514, STAIR E C814-C1614 FROM CORRIDOR C800-C1600 LHR
+Item #86 1 Single door C1614, STAIR E C814-C1614 FROM CORRIDOR C800-C1600 LHR
+Item #87 1 Single door C1713, STAIR F C1713 FROM CORRIDOR C1700 LHR
+Item #88 1 Single door C1714, STAIR E C1714 FROM CORRIDOR C1700 LHR
+914 x 2134 x 44 - HM DR x HM FR - 1.5HR
+204 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+68 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 LHR 914 x 2134 Door 626/626
+68 Surface Closer SC81A Rw/ PA 689 689
+68 Wall Door Stop S120 C26D C26D
+68 Kick Plate 8400 C32D 8x34 C32D
+204 Door Silencer SR64 GRY GRY"
+"hs_30d74b98af0de1f8a6101864bbcfc3bdc108832f6bc48e04c993c8c529c0eced","18","Heading #18","\N","1 HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/17","[13]","Heading #18
+Item #89 1 Single door 114, EXTERIOR TO BICYCLE PARKING 114 LH
+Item #90 1 Single door 114A, EXTERIOR TO BICYCLE PARKING 114 LH
+965 x 2134 x 44 - HM DR x HM FR - 1 HR
+6 Standard Hinge TA2314 4 1/2"" x 4 1/2"" C32D NRP C32D
+2 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+2 Electric Strike 6400- 24VDC-630 630
+2 Card Access Card Reader & Fobs By Security Contractor
+2 Door Postion Switch 679-05HM
+2 Surface Closer SC81A Rw/ PA 689 689
+2 Overhead Door Stop 104S C26D ADJ C26D
+2 Weatherstripping KN Crowder W-16S 1/965 x 2/2134 CA
+2 Weatherstripping W-38S-CA x 38"" CA
+2 Threshold CT-65 x 38""
+2 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D"
+"hs_8e24c715163e2a27d6434989c9b25f05e1f1c190f953177446d1bb36100de996","19","Heading #19","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/18","[13]","Heading #19
+Item #91 1 Single door 115, EXTERIOR TO VESTIBULE 115 LH
+965 x 2134 x __ - AL DR x AL FR
+1 Continuous Hinge 112XY-83"" C28 C28
+1 Dead Lock 4531-35-101-628 - LH 628
+*Confirm Door Thickness
+1 Push Paddle Trim 4590-02-00-628 628
+*Confirm Door Thickness
+1 Cylinder 985 630 1 1/8"" G - Adams Rite MS CAM 6-Pin Open 630
+1 Dead Lock 4600-MD-612-32D 32D
+1 Electric Strike 7100-510-628-00 628
+1 Auto Operator Horton 4100 LH Pull Series US28
+2 Actuator 8310-813
+2 Mounting Box 9530-18 628 628
+1 Weatherstripping Weatherstrip Set By Door Supplier CA
+1 Weatherstripping W-24S-CA x 38"" CA
+1 Threshold CT-65 x 38"""
+"hs_6cf71ff9728235a8368fc31b5e353567e66bdf71797043816514cf4252b32a10","20","Heading #20","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/19","[14]","Heading #20
+Item #92 1 Single door 116, VESTIBULE 115 TO ENTRANCE LOBBY 116 LH
+965 x 2134 x 44 - HM DR x HM FR
+3 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+1 Lockset MA581 P LTG/LTG 626/626 g LH 626/626
+1 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+1 Electric Strike 6400- 24VDC-630 630
+1 Entry Phone Visitor Entry Phone System By Security Contractor
+1 Door Postion Switch 679-05HM
+1 Auto Operator Horton 4100 LH Pull Series US28
+2 Actuator 8310-813
+2 Mounting Box 9530-18 628 628
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+1 Schematic Opening Schematic By Others"
+"hs_076f147e95089e1542d492dd944070c668a7ca04d0ff14397b8c5049a89f0db5","21","Heading #21","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/20","[14]","Heading #21
+Item #93 1 Single door 117A, ENTRANCE LOBBY 116 FROM MOVE IN 117 LHR
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset W561 P6 LAT/LAT 626/626 G 626/626
+1 Surface Closer SC81A Rw/ PA 689 689
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D"
+"hs_33b47d77db81fe30bbbc562b5b5d8b32fedf7f7ebc6989e28627317ebc9267dc","22","Heading #22","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/21","[14]","Heading #22
+Item #94 1 Single door 119, EXIT CORRIDOR 118 FROM STAIR E 119 LHR
+914 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+1 Exit Device F-25-R-L-NL 626 510L-NL LAT 626 LHR 914 x 2134 Door 626/626
+1 Electric Strike 6300- 24VDC-630 630
+1 Card Access Card Reader & Fobs By Security Contractor
+1 Door Postion Switch 679-05HM
+1 Surface Closer SC81A Rw/ PA 689 689
+1 Wall Door Stop S120 C26D C26D
+1 Kick Plate 8400 C32D 8x34 C32D
+3 Door Silencer SR64 GRY GRY"
+"hs_c29145357f62249da7e2612ccbd722dc3c4cb9c38e0dc9ed08f80e67b57b065f","23","Heading #23","\N","1 HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/22","[15]","Heading #23
+Item #95 1 Single door 120, PARKING TO VESTIBULE 120 RH
+965 x 2134 x 44 - HM DR x HM FR - 1 HR
+3 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+1 Latchset T101 LAT/LAT 626/626 626/626
+1 Electric Strike 6400- 24VDC-630 630
+1 Auto Operator Horton 4100 RH Pull Series US28
+2 Actuator 8310-813
+2 Mounting Box 9530-18 628 628
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+1 Weatherstripping W-24S-CA x 38"" CA"
+"hs_09dc1faf683b597daded8214259b893ddf9b999fe0cc3df0e7eb4656fb77ba6c","24","Heading #24","\N","1 HR","\N","Card Access Required For Entry From Vestibule
+Free Egress From Parking Side At All Times","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/23","[15]","Heading #24
+Item #96 1 Single door 120A, EXTERIOR FROM VESTIBULE 120 RHR
+965 x 2134 x 44 - HM DR x HM FR - 1 HR
+3 Standard Hinge TA2314 4 1/2"" x 4 1/2"" C32D NRP C32D
+1 Exit Device F-25-R-L-NL 626 510L-NL LAT 626 RHR 965 x 2134 Door 626/626
+1 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+1 Surface Closer SC71A Rw/ PA 689 689
+1 Overhead Door Stop 104S C26D C26D
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+1 Weatherstripping W-2050S-CA x 38"" CA
+2 Jamb Weatherstripping W-50S-CAx84"" Opening CA
+1 Weatherstripping W-38S-CA x 38"" CA
+1 Threshold CT-65 x 38""
+Card Access Required For Entry From Vestibule
+Free Egress From Parking Side At All Times"
+"hs_70efb14d8d3156e682436aef311852376293767607ccf20cf1c828c1ff419ecc","25","Heading #25","\N","1 HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/24","[16]","Heading #25
+Item #97 1 Single door 120B, VESTIBULE 120 TO ENTRANCE LOBBY 116 LH
+965 x 2134 x 44 - HM DR x HM FR - 1 HR
+3 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+1 Exit Device F-25-R-L-NL 626 510L-NL LAT 626 LH 965 x 2134 Door 626/626
+1 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+1 Magnetic Lock Magnetic Lock - By Security Contractor
+1 REX Request To Exit By Security Division
+1 Electric Strike 6300- 24VDC-630 630
+1 Card Access Card Reader & Fobs By Security Contractor
+1 Auto Operator Horton 4100 RHR Push Series US28
+2 Actuator 8310-813
+2 Mounting Box 9530-18 628 628
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D"
+"hs_21089585216f3e100f106c8b9fdbbbd640d4d23e878bd1882458ec634f31fc49","26","Heading #26","\N","45MIN","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/25","[16]","Heading #26
+Item #98 1 Pair of doors 121, ENTRANCE LOBBY 116 TO MECHANICAL 121 RHA
+762, 762 x 2400 x 44 - HM DR x HM FR - 45MIN
+8 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+1 Flush Bolt FB31P-12-MD C32D C32D
+1 Weatherstripping W-8SP x 8'
+2 Surface Closer SC81A Rw/ PA 689 689
+2 Floor Door Stop S102LF C26D C26D
+2 Door Silencer SR64 GRY GRY"
+"hs_af16770fe708bf22e615183b0a193c636d75c91c26b936b651e0beceac31e132","27","Heading #27","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/26","[16]","Heading #27
+Item #99 1 Pair of doors 122, MECHANICAL 121 TO ELECTRICAL 122 RHA
+762, 762 x 2400 x 44 - HM DR x HM FR - 1.5HR
+8 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+1 Flush Bolt FB31P-12-MD C32D C32D
+1 Weatherstripping W-8SP x 8'
+2 Surface Closer SC81A Rw/ PA 689 689
+2 Floor Door Stop S102LF C26D C26D
+2 Door Silencer SR64 GRY GRY"
+"hs_617827c684f49fbe76d37dd9d4f2b9bfd385a5fe74337cd3c595cb31e474fbc7","28","Heading #28","\N","2 HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/27","[17]","Heading #28
+Item #100 1 Pair of doors 123, EXTERIOR FROM TRANSFORMER 123 RHRA
+Item #101 1 Pair of doors 124, EXTERIOR FROM VISTA ROOM 124 RHRA
+Item #102 1 Pair of doors 139, EXTERIOR FROM TRANSFORMER 139 RHRA
+1000, 1000 x 3000 x 44 - HM DR x HM FR - 2 HR
+6 Continuous Hinge 112XY-119"" C28 C28
+3 Lockset T581 P6 LAT/LAT 626/626 G 23981152 626/626
+3 Flush Bolt FB31T-12-MD C32D 36"" C32D
+3 Flush Bolt FB31B-12-MD C32D C32D
+3 Z Astragal Z Astragal Factory Applied By Door Manufacturer
+6 Surface Closer SC71A FA 689 689
+6 Overhead Door Stop 105S C32D C32D
+6 Kick Plate 8400 C32D 10x38 C32D
+6 Weatherstripping W-38S-CA x 40"" CA
+3 Weatherstripping W-2050S-CA x 78 3/4""x118 1/8"" Opening CA
+3 Threshold CT-65 x 78 3/4"""
+"hs_2337c077fa8d98dfd0cc7d05b496f01768bd2d6d616c6a3552c26d54fc058e89","29","Heading #29","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/28","[17]","Heading #29
+Item #103 1 Pair of doors 125, EXTERIOR FROM GARBAGE ROOM 125 RHRA
+Item #104 1 Pair of doors 126, EXTERIOR TO SPRINKLER ROOM 126 RHA
+1000, 1000 x 2134 x 44 - HM DR x HM FR
+4 Continuous Hinge 112XY-83"" C28 C28
+2 Lockset T581 P6 LAT/LAT 626/626 G 23981152 626/626
+2 Flush Bolt FB31P-12-MD C32D C32D
+2 Z Astragal Z Astragal Factory Applied By Door Manufacturer
+4 Surface Closer SC71A Rw/ PA 689 689
+4 Overhead Door Stop 105S C32D C32D
+4 Kick Plate 8400 C32D 10x38 C32D
+4 Weatherstripping W-38S-CA x 40"" CA
+2 Weatherstripping W-2050S-CA x 78 3/4""x84"" Opening CA
+2 Threshold CT-65 x 78 3/4"""
+"hs_742baccc3311a7e7e84a848511efcf9e5a5e33bcdd29e0f9c08c08d7b3950298","30","Heading #30","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/29","[18]","Heading #30
+Item #105 1 Single door 127A, EXTERIOR FROM VESTIBULE 127 LHR
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge T4A3386 5"" x 4 1/2"" C32D NRP C32D
+1 Exit Device F-25-R EO 630 LHR 965 x 2134 Door 630
+1 Surface Closer SC71A Rw/ PA 689 689
+1 Overhead Door Stop 104S C26D C26D
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+1 Weatherstripping W-38S-CA x 38"" CA
+1 Weatherstripping W-2050S-CA x 38"" CA
+2 Jamb Weatherstripping W-50S-CAx84"" Opening CA
+1 Threshold CT-65 x 38"""
+"hs_48bcfce169e453f696ceaffebb602995a745a3dad6a57b32702c22533321120c","31","Heading #31","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/30","[18]","Heading #31
+Item #106 1 Single door 127, VESTIBULE 127 FROM PARKING LHR
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+1 Exit Device F-25-R EO 630 LHR 965 x 2134 Door 630
+1 Surface Closer SC71A Rw/ PA 689 689
+1 Overhead Door Stop 104S C26D C26D
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+1 Weatherstripping W-2050S-CA x 38"" CA
+2 Jamb Weatherstripping W-50S-CAx84"" Opening CA
+1 Threshold CT-65 x 38"""
+"hs_b3b257559b20404a9dd342553b8cb0e9b1bedbd97445054c45d721e5f1e22e53","32","Heading #32","\N","1.5HR","\N","Card Access Required For Entry From Vestibule
+Free Egress From Parking Side At All Times","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/31","[19]","Heading #32
+Item #107 1 Single door 128, STAIR F 128 FROM VESTIBULE 127 RHR
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+1 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 965 x 2134 Door 626/626
+1 Electric Strike 6300- 24VDC-630 630
+1 Card Access Card Reader & Fobs By Security Contractor
+1 Door Postion Switch 679-05HM
+1 Surface Closer SC71A Rw/ PA 689 689
+1 Overhead Door Stop 104S C26D C26D
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+1 Threshold CT-65 x 38""
+Card Access Required For Entry From Vestibule
+Free Egress From Parking Side At All Times"
+"hs_53872ed7c6183708688347e89642b831855dfad61a5451108c105236f5af0fee","33","Heading #33","\N","1 HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/32","[19]","Heading #33
+Item #108 1 Single door 129, PARKING TO BICYCLE PARKING 129 RH
+965 x 2134 x 44 - HM DR x HM FR - 1 HR
+3 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+1 Electric Strike 6400- 24VDC-630 630
+1 Card Access Card Reader & Fobs By Security Contractor
+1 Door Postion Switch 679-05HM
+1 Surface Closer SC81A Rw/ PA 689 689
+1 Wall Door Stop S120 C26D C26D
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D"
+"hs_21cbb78b810a016e05053e9251a7469b87822dfd9e782864251470ffe30978ad","34","Heading #34","\N","\N","\N","1 Door Opens Automatically w/ Auto Operator
+Both Doors Are Free Egress Out At All Times","Card Access Not Shown On Arch Drawings Or Door Schedule - Please Confirm
+No Electrical Drawings Seen At Time Of HRDW Schedule
+120V Power To Be Provided By Electrical Contractor - Push Side Of Active Door- Leading Edge Of Frame
+All Low Voltage Wiring For Auto Operator Devices By Auto Operator Supplier","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/33","[20]","Heading #34
+Item #109 1 Pair of doors 130, EXTERIOR FROM VESTIBULE 130 LHRA
+965, 965 x 2134 x __ - AL DR x AL FR
+Card Access Not Shown On Arch Drawings Or Door Schedule - Please Confirm
+No Electrical Drawings Seen At Time Of HRDW Schedule
+1 Continuous Hinge 112XY-83"" C28 EPT C28
+@ 42"" Top Down
+1 Continuous Hinge 112XY-83"" C28 C28
+1 Accessory EPT-10-689 689
+1 Electrified Exit Device RX-MEL-24-R-C 630 718C 626 LHR 4' LENGTH CON 965 x 2134 Door 626/630
+1 Exit Device 24-R L 630 RHR 4' LENGTH 965 x 2134 Door 630
+1 Cylinder 951 626 1 1/4"" G 6-Pin Open 626
+1 Removable Mullion KR-4023 689 84 17/32"" 689
+1 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+2 Door Pull 8145EZHD-18 C32D-316 C32D-316
+1 Card Access Card Reader & Fobs By Security Contractor
+2 Overhead Door Stop 104S C26D C26D
+1 Surface Closer SC71A Rw/ PA 689 SC70A-18 689
+1 Auto Operator Horton 4100 LHR Push Series US28
+2 Actuator 8310-813
+2 Mounting Box 9530-18 628 628
+1 Weatherstripping Weatherstrip Set By Door Supplier CA
+1 Threshold CT-65(Stock Size) x 76""
+2 Door Postion Switch 679-05HM
+1 Schematic Opening Schematic By Others
+1 Power Supply - By Security Contractor
+1 Door Opens Automatically w/ Auto Operator
+Both Doors Are Free Egress Out At All Times
+120V Power To Be Provided By Electrical Contractor - Push Side Of Active Door- Leading Edge Of Frame
+All Low Voltage Wiring For Auto Operator Devices By Auto Operator Supplier"
+"hs_d34d853d740eb1df8030dc80a42f70cfcf2178b3e4d4e52829e3a77d20b3ebe8","35","Heading #35","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/34","[21]","Heading #35
+Item #110 1 Single door 131, VESTIBULE 130 TO ENTRANCE LOBBY 131 RHR
+965 x 2134 x 44 - HM DR x HM FR
+3 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+1 Lockset MA581 P LTG/LTG 626/626 g RHR 626/626
+1 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+1 Electric Strike 6400- 24VDC-630 630
+1 Entry Phone Visitor Entry Phone System By Security Contractor
+1 Door Postion Switch 679-05HM
+1 Auto Operator Horton 4100 LH Pull Series US28
+2 Actuator 8310-813
+2 Mounting Box 9530-18 628 628
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+1 Schematic Opening Schematic By Others"
+"hs_6df503b83405b11b2bb12a6b327f9aaaf4174a75b07e9830ccd5ff69b67e1f14","36","Heading #36","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/35","[21]","Heading #36
+Item #111 1 Pair of doors 132, ENTRANCE LOBBY 131 FROM MOVE IN 132 RHRA
+965, 965 x 2134 x 44 - HM DR x HM FR
+6 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset T561 P6 LAT/LAT 626/626 G 23981152 626/626
+1 Flush Bolt FB31P-12-MD C32D C32D
+1 Astragal W-8SP x 2150mm
+2 Surface Closer SC81A Rw/ PA 689 689
+2 Overhead Door Holder 104H C26D C26D
+2 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+2 Door Silencer SR64 GRY GRY"
+"hs_75284d475172558c61e4510efa47a6bbab2050b19ac1113f01cda5e2fc9bd4ad","37","Heading #37","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/36","[22]","Heading #37
+Item #112 1 Pair of doors 132A, EXTERIOR TO MOVE IN 132 LHA
+965, 965 x 2134 x 44 - HM DR x HM FR
+6 Standard Hinge TA2314 4 1/2"" x 4 1/2"" C32D NRP C32D
+1 Lockset T581 P6 LAT/LAT 626/626 G 23981152 626/626
+1 Flush Bolt FB31P-12-MD C32D C32D
+1 Z Astragal Z Astragal Factory Applied By Door Manufacturer
+2 Surface Closer SC71A Rw/ PA 689 689
+2 Overhead Door Holder 104H C26D C26D
+2 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+2 Weatherstripping W-38S-CA x 38"" CA
+1 Weatherstripping W-2050S-CA x 76"" CA
+2 Jamb Weatherstripping W-50S-CAx84"" Opening CA
+1 Threshold CT-65(Stock Size) x 76"""
+"hs_adae2037d3d167f7c1940e745d1d27aa3bb26f9e6cd6f59a871aa53a1af5bd1a","38","Heading #38","\N","45MIN","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/37","[22]","Heading #38
+Item #113 1 Single door 134, ENTRANCE LOBBY 131 TO JANITOR 134 RH
+965 x 2134 x 44 - HM DR x HM FR - 45MIN
+3 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset W561 P6 LAT/LAT 626/626 G 626/626
+1 Surface Closer SC81A Rw/ PA 689 689
+1 Wall Door Stop S120 C26D C26D
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D"
+"hs_e6ec93071d48dc9db19304be19b5184ba5c463fd58fc22550e1a7a4d53d3182f","39","Heading #39","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/38","[22]","Heading #39
+Item #114 1 Single door 135, ENTRANCE LOBBY 131 TO ELECTRICAL 135 LH
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+1 Surface Closer SC81A Rw/ PA 689 689
+1 Wall Door Stop S120 C26D C26D
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D"
+"hs_33c3ea752850a27f7b487dd0e1dfee1666629f8df14dfa27b07f9170796be313","40","Heading #40","\N","1HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/39","[23]","Heading #40
+Item #115 1 Single door 136, VESTIBULE 136 TO ENTRANCE LOBBY 131 RH
+965 x 2134 x 44 - HM DR x HM FR - 1HR
+3 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+1 Lockset MA581 P LTG/LTG 626/626 g RH 626/626
+1 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+1 Electric Strike 6400- 24VDC-630 630
+1 Entry Phone Visitor Entry Phone System By Security Contractor
+1 Door Postion Switch 679-05HM
+1 Auto Operator Horton 4100 RH Pull Series US28
+2 Actuator 8310-813
+2 Mounting Box 9530-18 628 628
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+1 Schematic Opening Schematic By Others"
+"hs_cc4b2b60c65e43da59fed1fa4593242bc6fa27867c74c0fd24f76a9894b37b9f","41","Heading #41","\N","1HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/40","[23]","Heading #41
+Item #116 1 Single door 136A, PARKING 100 TO VESTIBULE 136 LH
+965 x 2134 x 44 - HM DR x HM FR - 1HR
+3 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+1 Latchset W101 LAT/LAT 626/626 626/626
+1 Electric Strike 6400- 24VDC-630 630
+1 Auto Operator Horton 4100 RHR Push Series US28
+2 Actuator 8310-813
+2 Mounting Box 9530-18 628 628
+1 Weatherstripping W-50S-CA x 38""x84"" Opening CA
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+1 Weatherstripping W-24S-CA x 38"" CA
+1 Threshold CT-65 x 38"""
+"hs_4a00ba7ceae1385f759b51ce80d841246674ef8e36657f4ea952ef493db5698a","42","Heading #42","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/41","[24]","Heading #42
+Item #117 1 Single door 137, VESTIBULE 136 TO GARBAGE ROOM 137 RH
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge T2714 5"" x 4 1/2"" C26D C26D
+1 Lockset T581 P6 LAT/LAT 626/626 G 23981152 626/626
+1 Surface Closer SC81A Rw/ PA 689 689
+1 Wall Door Stop S120 C26D C26D
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D"
+"hs_4603928f3d4b714eda7fea2e02ce309735d5da7826b85f07111b8293bedcabe2","43","Heading #43","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/42","[24]","Heading #43
+Item #118 1 Pair of doors 137A, EXTERIOR FROM GARBAGE ROOM 137 RHRA
+965, 965 x 2134 x 44 - HM DR x HM FR
+6 Standard Hinge TA2314 4 1/2"" x 4 1/2"" C32D NRP C32D
+1 Lockset T581 P6 LAT/LAT 626/626 G 23981152 626/626
+1 Flush Bolt FB31P-12-MD C32D C32D
+1 Astragal W-8SP x 2150mm
+2 Surface Closer SC71A Rw/ PA 689 689
+2 Overhead Door Stop 104S C26D C26D
+2 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+2 Weatherstripping W-38S-CA x 38"" CA
+1 Weatherstripping W-2050S-CA x 76"" CA
+2 Jamb Weatherstripping W-50S-CAx84"" Opening CA
+1 Threshold CT-65(Stock Size) x 76"""
+"hs_8252489275a8c460b470701aa6097f45cdbdad4e89cd0ad9ed7300150cc2a50c","44","Heading #44","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/43","[24]","Heading #44
+Item #119 1 Single door 140, EXTERIOR FROM EXIT CORRIDOR 140 LHR
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge T4A3386 5"" x 4 1/2"" C32D NRP C32D
+1 Exit Device 25-R-L-NL 622 510L-NL LAT 626 LHR 965 x 2134 Door 626/622
+1 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+1 Surface Closer SC71A Rw/ PA 689 689
+1 Weatherstripping W-50S-CA x 38""x84"" Opening CA
+1 Weatherstripping W-38S-CA x 38"" CA
+1 Threshold CT-45 x 38"""
+"hs_79007118c4c8748c8615f83735e7e5123b2c89f9c86dc54c8a23e8fc796bb005","45","Heading #45","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/44","[25]","Heading #45
+Item #120 1 Single door 140A, VESTIBULE 101 FROM EXIT CORRIDOR 140 RHR
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+1 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 965 x 2134 Door 626/626
+1 Surface Closer SC81A Rw/ PA 689 689
+1 Overhead Door Stop 104S C26D C26D
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+3 Door Silencer SR64 GRY GRY"
+"hs_ede4dcdb02e26d85588a69d4cf8068c91c2fe95b3219820d5458d522fb613710","46","Heading #46","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/45","[25]","Heading #46
+Item #121 1 Single door 141, EXIT CORRIDOR 140 FROM VESTIBULE 141 RHR
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+1 Exit Device F-25-R EO 630 RHR 965 x 2134 Door 630
+1 Surface Closer SC81A Rw/ PA 689 689
+1 Overhead Door Stop 104S C26D C26D
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+3 Door Silencer SR64 GRY GRY"
+"hs_246e7b2cc2c7ab62c9b32a441c6fd4260eb4bb570f05574214d0700bb584bbcc","47","Heading #47","\N","\N","\N","1 Door Has Exterior Keyed Cylinder - Night Latching Device","Card Access Not Shown On Arch Drawings Or Door Schedule - Please Confirm
+No Electrical Drawings Seen At Time Of HRDW Schedule","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/46","[26]","Heading #47
+Item #122 1 Pair of doors 143, EXTERIOR FROM FUTURE COMM'L 143 RHRA
+Item #123 1 Pair of doors 143A, EXTERIOR FROM FUTURE COMM'L 143 RHRA
+Item #124 1 Pair of doors 143B, EXTERIOR FROM FUTURE COMM'L 143A RHRA
+Item #125 1 Pair of doors 143C, EXTERIOR FROM FUTURE COMM'L 143A RHRA
+965, 965 x 2134 x __ - AL DR x AL FR
+Card Access Not Shown On Arch Drawings Or Door Schedule - Please Confirm
+No Electrical Drawings Seen At Time Of HRDW Schedule
+8 Continuous Hinge 112XY-83"" C28 C28
+4 Exit Device 24-R-C 630 718C 626 RHR 4' LENGTH 965 x 2134 Door 626/630
+4 Exit Device 24-R L 630 LHR 4' LENGTH 965 x 2134 Door 630
+4 Cylinder 951 626 1 1/4"" G 6-Pin Open 626
+4 Removable Mullion KR-4023 689 84 17/32"" 689
+4 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+8 Door Pull 8145EZHD-18 C32D-316 C32D-316
+8 Overhead Door Stop 104S C26D C26D
+8 Surface Closer SC71A Rw/ PA 689 SC70A-18 689
+4 Weatherstripping Weatherstrip Set By Door Supplier CA
+8 Weatherstripping W-24S-CA x 38"" CA
+4 Threshold CT-65(Stock Size) x 76""
+1 Door Has Exterior Keyed Cylinder - Night Latching Device"
+"hs_ce5438ffb9bb2cf02a0f7e9a179a67eee6307bac198e8c743c6991151066b23e","48","Heading #48","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/47","[26]","Heading #48
+Item #126 1 Single door 143D, EXIT CORRIDOR 140 TO FUTURE COMM'L 143A LH
+Item #127 1 Single door 143F, EXIT CORRIDOR 140 TO FUTURE COMM'L 143A LH
+Item #128 1 Single door 143G, EXIT CORRIDOR 140 TO FUTURE COMM'L 143 RH
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+9 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+3 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+3 Surface Closer SC81A Rw/ PA 689 689
+3 Wall Door Stop S120 C26D C26D
+3 Gasketing W-22AL 1/965 x 2/2134
+3 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D"
+"hs_0196c13fe18d3415614024dcd9b9f1b6c2096e463490209067dc9e7e900a1a84","49","Heading #49","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/48","[27]","Heading #49
+Item #129 1 Single door 144, VESTIBULE 144A TO BICYCLE PARKING 144 RH
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+1 Electric Strike 6400- 24VDC-630 630
+1 Card Access Card Reader & Fobs By Security Contractor
+1 Door Postion Switch 679-05HM
+1 Surface Closer SC81A Rw/ PA 689 689
+1 Wall Door Stop S120 C26D C26D
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D"
+"hs_67dc3f9f5f34e63c9c95271df63054fa8561eea5230a28bb0eaf775f8baaf99d","50","Heading #50","\N","1HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/49","[27]","Heading #50
+Item #130 1 Single door 144A, VESTIBULE 144A FROM PARKING RHR
+965 x 2134 x 44 - HM DR x HM FR - 1HR
+3 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+1 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 965 x 2134 Door 626/626
+1 Surface Closer SC81A Rw/ PA 689 689
+1 Wall Door Stop S120 C26D C26D
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+3 Door Silencer SR64 GRY GRY"
+"hs_5cd4fb64911dfa9285c28fdf38704e67d83f18dca09a36bc98f17f48c5f486d1","51","Heading #51","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/50","[27]","Heading #51
+Item #131 1 Single door 144B, VESTIBULE 144A FROM EXIT CORRIDOR 140 LHR
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+1 Latchset T101 LAT/LAT 626/626 626/626
+1 Surface Closer SC81A Rw/ PA 689 689
+1 Wall Door Stop S120 C26D C26D
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+3 Door Silencer SR64 GRY GRY"
+"hs_2cf7fc22b2218a6a664b6ce41e3f192aaea4a1824089250801623e2775b68688","52","Heading #52","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/51","[28]","Heading #52
+Item #132 1 Single door 145, VESTIBULE 145 FROM PARKING RHR
+Item #133 1 Single door 145A, EXIT CORRIDOR 140 FROM VESTIBULE 145 RHR
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+6 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+2 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 965 x 2134 Door 626/626
+2 Surface Closer SC81A Rw/ PA 689 689
+2 Wall Door Stop S120 C26D C26D
+2 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+6 Door Silencer SR64 GRY GRY"
+"hs_bce2950e6e902e220ebeec02d6c81dda766841a481dd15050e97bb3772c63784","53","Heading #53","\N","1HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/52","[28]","Heading #53
+Item #134 1 Single door 146, PARKING TO BICYCLE PARKING 146 RH
+Item #135 1 Single door P244, PARKING TO BICYCLE PARKING P244, P344, P444, P544, P644 LH
+Item #136 1 Single door P344, PARKING TO BICYCLE PARKING P244, P344, P444, P544, P644 LH
+Item #137 1 Single door P444, PARKING TO BICYCLE PARKING P244, P344, P444, P544, P644 LH
+Item #138 1 Single door P544, PARKING TO BICYCLE PARKING P244, P344, P444, P544, P644 LH
+Item #139 1 Single door P644, PARKING TO BICYCLE PARKING P244, P344, P444, P544, P644 LH
+Item #140 1 Single door P245, PARKING TO BICYCLE PARKING P245, P345, P445, P545, P645 RH
+Item #141 1 Single door P345, PARKING TO BICYCLE PARKING P245, P345, P445, P545, P645 RH
+Item #142 1 Single door P445, PARKING TO BICYCLE PARKING P245, P345, P445, P545, P645 RH
+Item #143 1 Single door P545, PARKING TO BICYCLE PARKING P245, P345, P445, P545, P645 RH
+Item #144 1 Single door P645, PARKING TO BICYCLE PARKING P245, P345, P445, P545, P645 RH
+Item #145 1 Single door P251, PARKING TO BIKE PARKING P251, P351, P451, P551, P651 LH
+Item #146 1 Single door P351, PARKING TO BIKE PARKING P251, P351, P451, P551, P651 LH
+Item #147 1 Single door P451, PARKING TO BIKE PARKING P251, P351, P451, P551, P651 LH
+Item #148 1 Single door P551, PARKING TO BIKE PARKING P251, P351, P451, P551, P651 LH
+Item #149 1 Single door P651, PARKING TO BIKE PARKING P251, P351, P451, P551, P651 LH
+965 x 2134 x 44 - HM DR x HM FR - 1HR
+48 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+16 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+16 Electric Strike 6400- 24VDC-630 630
+16 Card Access Card Reader & Fobs By Security Contractor
+16 Door Postion Switch 679-05HM
+16 Surface Closer SC81A Rw/ PA 689 689
+16 Wall Door Stop S120 C26D C26D
+16 Gasketing W-22AL 1/965 x 2/2134
+16 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D"
+"hs_ffb8dddb5c730616a47a9be38cd1a1b7365d5b4f5b93e99ebd75c18866c5c6f4","54","Heading #54","\N","20MIN","\N","\N","Item #150 5 Single doors 1-5, CORRIDOR P253, P353, P453, P553, P653 TO BF SUITE LH
+Item #151 10 Single doors 1-10, CORRIDOR P253, P353, P453, P553, P653 TO BF SUITE RH
+Item #153 2 Single doors 1-2, CORRIDOR B700 TO BF SUITE LH
+Item #155 19 Single doors 1-19, CORRIDOR A800-A2700 TO BF SUITE LH
+Item #157 20 Single doors 1-20, CORRIDOR B800-1800 TO BF SUITE LH
+Item #160 8 Single doors 1-8, CORRIDOR C800-C1600 TO BF SUITE RH","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/53","[29]","Heading #54
+Item #150 5 Single doors 1-5, CORRIDOR P253, P353, P453, P553, P653 TO BF SUITE LH
+Item #151 10 Single doors 1-10, CORRIDOR P253, P353, P453, P553, P653 TO BF SUITE RH
+Item #152 1 Single door A706, CORRIDOR A700 TO BF SUITE LH
+Item #153 2 Single doors 1-2, CORRIDOR B700 TO BF SUITE LH
+Item #154 1 Single door C704, CORRIDOR C700 TO BF SUITE RH
+Item #155 19 Single doors 1-19, CORRIDOR A800-A2700 TO BF SUITE LH
+Item #156 1 Single door A2806, CORRIDOR A2800 TO BF SUITE LH
+Item #157 20 Single doors 1-20, CORRIDOR B800-1800 TO BF SUITE LH
+Item #158 1 Single door B1905, CORRIDOR B 1900 TO BF SUITE LH
+Item #159 1 Single door B1907, CORRIDOR B 1900 TO BF SUITE LH
+Item #160 8 Single doors 1-8, CORRIDOR C800-C1600 TO BF SUITE RH
+Item #161 1 Single door C1704, CORRIDOR C1700 TO BF SUITE RH
+965 x 2134 x 44 - WD DR x HM FR - 20MIN
+210 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+70 Electronic Locking Device SALTO Suite Entry Levers By Others 626
+70 Surface Closer 161BFxTPN 689 689
+140 Door Viewer U698B26D 26D
+70 Gasketing W-22AL 1/965 x 2/2134
+70 Threshold CT-65 x 38"""
+"hs_3088428b0d6900ffb2d02a036e5016bcac00e47c0ca4286c6ac7c43596506700","55","Heading #55","\N","20MIN","\N","\N","Item #162 65 Single doors 1-65, CORRIDOR P253, P353, P453, P553, P653 TO SUITE LH
+Item #163 65 Single doors 1-65, CORRIDOR P253, P353, P453, P553, P653 TO SUITE RH
+Item #164 3 Single doors 1-3, CORRIDOR A700 TO SUITE LH
+Item #165 5 Single doors 1-5, CORRIDOR A700 TO SUITE RH
+Item #166 5 Single doors 1-5, CORRIDOR B700 TO SUITE LH
+Item #167 3 Single doors 1-3, CORRIDOR B700 TO SUITE RH
+Item #168 5 Single doors 1-5, CORRIDOR C700 TO SUITE LH
+Item #169 3 Single doors 1-3, CORRIDOR C700 TO SUITE RH
+Item #170 57 Single doors 1-57, CORRIDOR A800-A2700 TO SUITE LH
+Item #171 95 Single doors 1-95, CORRIDOR A800-A2700 TO SUITE RH
+Item #180 50 Single doors 1-50, CORRIDOR B800-1800 TO SUITE LH
+Item #181 30 Single doors 1-30, CORRIDOR B800-1800 TO SUITE RH
+Item #190 48 Single doors 1-48, CORRIDOR C800-C1600 TO SUITE LH
+Item #191 24 Single doors 1-24, CORRIDOR C800-C1600 TO SUITE RH","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/54","[30,31]","Heading #55
+Item #162 65 Single doors 1-65, CORRIDOR P253, P353, P453, P553, P653 TO SUITE LH
+Item #163 65 Single doors 1-65, CORRIDOR P253, P353, P453, P553, P653 TO SUITE RH
+Item #164 3 Single doors 1-3, CORRIDOR A700 TO SUITE LH
+Item #165 5 Single doors 1-5, CORRIDOR A700 TO SUITE RH
+Item #166 5 Single doors 1-5, CORRIDOR B700 TO SUITE LH
+Item #167 3 Single doors 1-3, CORRIDOR B700 TO SUITE RH
+Item #168 5 Single doors 1-5, CORRIDOR C700 TO SUITE LH
+Item #169 3 Single doors 1-3, CORRIDOR C700 TO SUITE RH
+Item #170 57 Single doors 1-57, CORRIDOR A800-A2700 TO SUITE LH
+Item #171 95 Single doors 1-95, CORRIDOR A800-A2700 TO SUITE RH
+Item #172 1 Single door A2802, CORRIDOR A2800 TO SUITE LH
+Item #173 1 Single door A2803, CORRIDOR A2800 TO SUITE LH
+Item #174 1 Single door A2804, CORRIDOR A2800 TO SUITE LH
+Item #175 1 Single door A2801, CORRIDOR A2800 TO SUITE RH
+Item #176 1 Single door A2805, CORRIDOR A2800 TO SUITE RH
+Item #177 1 Single door A2807, CORRIDOR A2800 TO SUITE RH
+Item #178 1 Single door A2808, CORRIDOR A2800 TO SUITE RH
+Item #179 1 Single door A2809, CORRIDOR A2800 TO SUITE RH
+Item #180 50 Single doors 1-50, CORRIDOR B800-1800 TO SUITE LH
+Item #181 30 Single doors 1-30, CORRIDOR B800-1800 TO SUITE RH
+Item #182 1 Single door B1903, CORRIDOR B 1900 TO SUITE LH
+Item #183 1 Single door B1904, CORRIDOR B 1900 TO SUITE LH
+Item #184 1 Single door B1906, CORRIDOR B 1900 TO SUITE LH
+Item #185 1 Single door B1908, CORRIDOR B 1900 TO SUITE LH
+Item #186 1 Single door B1909, CORRIDOR B 1900 TO SUITE LH
+Item #187 1 Single door B1901, CORRIDOR B 1900 TO SUITE RH
+Item #188 1 Single door B1902, CORRIDOR B 1900 TO SUITE RH
+Item #189 1 Single door B1910, CORRIDOR B 1900 TO SUITE RH
+Item #190 48 Single doors 1-48, CORRIDOR C800-C1600 TO SUITE LH
+Item #191 24 Single doors 1-24, CORRIDOR C800-C1600 TO SUITE RH
+Item #192 1 Single door C1701, CORRIDOR C1700 TO SUITE LH
+Item #193 1 Single door C1702, CORRIDOR C1700 TO SUITE LH
+Item #194 1 Single door C1703, CORRIDOR C1700 TO SUITE LH
+Item #195 1 Single door C1707, CORRIDOR C1700 TO SUITE LH
+Item #196 1 Single door C1708, CORRIDOR C1700 TO SUITE LH
+Item #197 1 Single door C1709, CORRIDOR C1700 TO SUITE LH
+Item #198 1 Single door C1705, CORRIDOR C1700 TO SUITE RH
+Item #199 1 Single door C1706, CORRIDOR C1700 TO SUITE RH
+Item #200 1 Single door C1710, CORRIDOR C1700 TO SUITE RH
+965 x 2134 x 44 - WD DR x HM FR - 20MIN
+1449 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+483 Electronic Locking Device SALTO Suite Entry Levers By Others 626
+483 Surface Closer 161BFxTPN 689 689
+483 Door Viewer U698B26D 26D
+483 Gasketing W-22AL 1/965 x 2/2134
+483 Threshold CT-65 x 38"""
+"hs_13e4ae65fef4f9352185c1233be088d3a0ea0d5723f2eee1378d071e861580b2","56","Heading #56","\N","1.5HR","\N","Card Access Required For Entry From Vestibule","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/55","[31]","Heading #56
+Item #201 1 Single door P231, CORRIDOR P253, P353, P453, P553, P653 FROM STAIR F P231, P331, P431, RHR
+Item #202 1 Single door P331, CORRIDOR P253, P353, P453, P553, P653 FROM STAIR F P231, P331, P431, RHR
+Item #203 1 Single door P431, CORRIDOR P253, P353, P453, P553, P653 FROM STAIR F P231, P331, P431, RHR
+Item #204 1 Single door P531, CORRIDOR P253, P353, P453, P553, P653 FROM STAIR F P231, P331, P431, RHR
+Item #205 1 Single door P631, CORRIDOR P253, P353, P453, P553, P653 FROM STAIR F P231, P331, P431, RHR
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+15 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+5 Exit Device 25-R-L-NL 622 510L-NL LAT 626 RHR 965 x 2134 Door 626/622
+5 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+5 Electric Strike 6300- 24VDC-630 630
+5 Card Access Card Reader & Fobs By Security Contractor
+5 Surface Closer SC81A Rw/ PA 689 689
+5 Wall Door Stop S120 C26D C26D
+5 Gasketing W-22AL 1/965 x 2/2134
+5 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+Card Access Required For Entry From Vestibule"
+"hs_1707ca31dc4c8bb627b6775276f1cec9dbd4ff315013b50b9b5677ee938915c7","57","Heading #57","\N","1HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/56","[32]","Heading #57
+Item #206 1 Single door P232, VEST P232, P332, P432, P532 FROM PARKING LHR
+Item #207 1 Single door P332, VEST P232, P332, P432, P532 FROM PARKING LHR
+Item #208 1 Single door P432, VEST P232, P332, P432, P532 FROM PARKING LHR
+Item #209 1 Single door P532, VEST P232, P332, P432, P532 FROM PARKING LHR
+Item #210 1 Single door P632, VEST P232, P332, P432, P532 FROM PARKING LHR
+Item #211 1 Single door P239A, VEST P239, P339, P439, P539, P639 FROM PARKING LHR
+Item #212 1 Single door P339A, VEST P239, P339, P439, P539, P639 FROM PARKING LHR
+Item #213 1 Single door P439A, VEST P239, P339, P439, P539, P639 FROM PARKING LHR
+Item #214 1 Single door P539A, VEST P239, P339, P439, P539, P639 FROM PARKING LHR
+Item #215 1 Single door P639A, VEST P239, P339, P439, P539, P639 FROM PARKING LHR
+965 x 2134 x 44 - HM DR x HM FR - 1HR
+30 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+10 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 LHR 965 x 2134 Door 626/626
+10 Electric Strike 6300- 24VDC-630 630
+10 Auto Operator Horton 4100 LHR Push Series US28
+20 Actuator 8310-813
+20 Mounting Box 9530-18 628 628
+10 Gasketing W-22AL 1/965 x 2/2134
+10 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+10 Weatherstripping W-24S-CA x 38"" CA"
+"hs_5230ec5f1cc4bdd9fa87f7c8e2aad356f23d0edfd692ae9e4f306fbb5781b227","58","Heading #58","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/57","[32]","Heading #58
+Item #216 1 Single door P232A, STAIR F P231, P331, P431, P531, P631 FROM VEST P232, P332, P432, P532 RHR
+Item #217 1 Single door P332A, STAIR F P231, P331, P431, P531, P631 FROM VEST P232, P332, P432, P532 RHR
+Item #218 1 Single door P432A, STAIR F P231, P331, P431, P531, P631 FROM VEST P232, P332, P432, P532 RHR
+Item #219 1 Single door P532A, STAIR F P231, P331, P431, P531, P631 FROM VEST P232, P332, P432, P532 RHR
+Item #220 1 Single door P632A, STAIR F P231, P331, P431, P531, P631 FROM VEST P232, P332, P432, P532 RHR
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+15 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+5 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 965 x 2134 Door 626/626
+5 Electric Strike 6300- 24VDC-630 630
+5 Auto Operator Horton 4100 RHR Push Series US28
+10 Actuator 8310-813
+10 Mounting Box 9530-18 628 628
+5 Gasketing W-22AL 1/965 x 2/2134
+5 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+5 Weatherstripping W-24S-CA x 38"" CA"
+"hs_adda4acb5642456370077ee945a1639879bbba17251079140c503cc9a5d54329","59","Heading #59","\N","45MIN","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/58","[33,34]","Heading #59
+Item #221 1 Single door P233, CORRIDOR P253, P353, P453, P553, P653 TO WASTE P233, P333, P433, LH
+Item #222 1 Single door P333, CORRIDOR P253, P353, P453, P553, P653 TO WASTE P233, P333, P433, LH
+Item #223 1 Single door P433, CORRIDOR P253, P353, P453, P553, P653 TO WASTE P233, P333, P433, LH
+Item #224 1 Single door P533, CORRIDOR P253, P353, P453, P553, P653 TO WASTE P233, P333, P433, LH
+Item #225 1 Single door P633, CORRIDOR P253, P353, P453, P553, P653 TO WASTE P233, P333, P433, LH
+Item #226 1 Single door P238, CORRIDOR P253, P353, P453, P553, P653 TO WASTE P238, P328, P428, RH
+Item #227 1 Single door P328, CORRIDOR P253, P353, P453, P553, P653 TO WASTE P238, P328, P428, RH
+Item #228 1 Single door P428, CORRIDOR P253, P353, P453, P553, P653 TO WASTE P238, P328, P428, RH
+Item #229 1 Single door P528, CORRIDOR P253, P353, P453, P553, P653 TO WASTE P238, P328, P428, RH
+Item #230 1 Single door P628, CORRIDOR P253, P353, P453, P553, P653 TO WASTE P238, P328, P428, RH
+Item #231 1 Single door P247, CORRIDOR P253, P353, P453, P553, P653 TO WASTE P247, P347, P447, LH
+Item #232 1 Single door P347, CORRIDOR P253, P353, P453, P553, P653 TO WASTE P247, P347, P447, LH
+Item #233 1 Single door P447, CORRIDOR P253, P353, P453, P553, P653 TO WASTE P247, P347, P447, LH
+Item #234 1 Single door P547, CORRIDOR P253, P353, P453, P553, P653 TO WASTE P247, P347, P447, LH
+Item #235 1 Single door P647., CORRIDOR P253, P353, P453, P553, P653 TO WASTE P247, P347, P447, LH
+Item #236 1 Single door A710, CORRIDOR A700 TO WASTE A710 RH
+Item #237 1 Single door B714, CORRIDOR B700 TO WASTE B714 LH
+Item #238 1 Single door C712, CORRIDOR C700 TO WASTE C712 LH
+Item #239 1 Single door A810, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #240 1 Single door A910, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #241 1 Single door A1010, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #242 1 Single door A1110, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #243 1 Single door A1210, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #244 1 Single door A1410, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #245 1 Single door A1510, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #246 1 Single door A1610, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #247 1 Single door A1710, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #248 1 Single door A1810, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #249 1 Single door A1910, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #250 1 Single door A2010, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #251 1 Single door A2110, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #252 1 Single door A2210, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #253 1 Single door A2310, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #254 1 Single door A2410, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #255 1 Single door A2510, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #256 1 Single door A2610, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #257 1 Single door A2710, CORRIDOR A800-A2700 TO WASTE A810-A2710 RH
+Item #258 1 Single door A2810, CORRIDOR A2800 TO WASTE A2810 RH
+Item #259 1 Single door B813, CORRIDOR B800-1800 TO WASTE B813-B1813 LH
+Item #260 1 Single door B913, CORRIDOR B800-1800 TO WASTE B813-B1813 LH
+Item #261 1 Single door B1013, CORRIDOR B800-1800 TO WASTE B813-B1813 LH
+Item #262 1 Single door B1113, CORRIDOR B800-1800 TO WASTE B813-B1813 LH
+Item #263 1 Single door B1213, CORRIDOR B800-1800 TO WASTE B813-B1813 LH
+Item #264 1 Single door B1413, CORRIDOR B800-1800 TO WASTE B813-B1813 LH
+Item #265 1 Single door B1513, CORRIDOR B800-1800 TO WASTE B813-B1813 LH
+Item #266 1 Single door B1613, CORRIDOR B800-1800 TO WASTE B813-B1813 LH
+Item #267 1 Single door B1713, CORRIDOR B800-1800 TO WASTE B813-B1813 LH
+Item #268 1 Single door B1813, CORRIDOR B800-1800 TO WASTE B813-B1813 LH
+Item #269 1 Single door B1913, CORRIDOR B 1900 TO WASTE B1913 LH
+Item #270 1 Single door C812, CORRIDOR C800-C1600 TO WASTE C812-C1612 LH
+Item #271 1 Single door C912, CORRIDOR C800-C1600 TO WASTE C812-C1612 LH
+Item #272 1 Single door C1012, CORRIDOR C800-C1600 TO WASTE C812-C1612 LH
+Item #273 1 Single door C1112, CORRIDOR C800-C1600 TO WASTE C812-C1612 LH
+Item #274 1 Single door C1212, CORRIDOR C800-C1600 TO WASTE C812-C1612 LH
+Item #275 1 Single door C1412, CORRIDOR C800-C1600 TO WASTE C812-C1612 LH
+Item #276 1 Single door C1512, CORRIDOR C800-C1600 TO WASTE C812-C1612 LH
+Item #277 1 Single door C1612, CORRIDOR C800-C1600 TO WASTE C812-C1612 LH
+Item #278 1 Single door C1712, CORRIDOR C1700 TO WASTE C1712 LH
+965 x 2134 x 44 - HM DR x HM FR - 45MIN
+174 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+58 Latchset W101 LAT/LAT 626/626 626/626
+58 Surface Closer SC81A Rw/ PA 689 689
+58 Wall Door Stop S120 C26D C26D
+58 Gasketing W-22AL 1/965 x 2/2134
+58 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D"
+"hs_900d2bc790408e40b440dbb4f6262ae3c0b1059b1397a1c5b18b6561722bae20","60","Heading #60","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/59","[35,36]","Heading #60
+Item #279 1 Pair of doors P234, CORRIDOR P253, P353, P453, P553, P653 FROM ELEC. P234, P334, P434, RHRA
+Item #280 1 Pair of doors P334, CORRIDOR P253, P353, P453, P553, P653 FROM ELEC. P234, P334, P434, RHRA
+Item #281 1 Pair of doors P434, CORRIDOR P253, P353, P453, P553, P653 FROM ELEC. P234, P334, P434, RHRA
+Item #282 1 Pair of doors P534, CORRIDOR P253, P353, P453, P553, P653 FROM ELEC. P234, P334, P434, RHRA
+Item #283 1 Pair of doors P634, CORRIDOR P253, P353, P453, P553, P653 FROM ELEC. P234, P334, P434, RHRA
+Item #284 1 Pair of doors P237, CORRIDOR P253, P353, P453, P553, P653 FROM ELEC. P237, P327, P427, RHRA
+Item #285 1 Pair of doors P327, CORRIDOR P253, P353, P453, P553, P653 FROM ELEC. P237, P327, P427, RHRA
+Item #286 1 Pair of doors P427, CORRIDOR P253, P353, P453, P553, P653 FROM ELEC. P237, P327, P427, RHRA
+Item #287 1 Pair of doors P527, CORRIDOR P253, P353, P453, P553, P653 FROM ELEC. P237, P327, P427, RHRA
+Item #288 1 Pair of doors P627, CORRIDOR P253, P353, P453, P553, P653 FROM ELEC. P237, P327, P427, RHRA
+Item #289 1 Pair of doors P246, CORRIDOR P253, P353, P453, P553, P653 FROM ELEC P246, P346, P446, RHRA
+Item #290 1 Pair of doors P346, CORRIDOR P253, P353, P453, P553, P653 FROM ELEC P246, P346, P446, RHRA
+Item #291 1 Pair of doors P446, CORRIDOR P253, P353, P453, P553, P653 FROM ELEC P246, P346, P446, RHRA
+Item #292 1 Pair of doors P546, CORRIDOR P253, P353, P453, P553, P653 FROM ELEC P246, P346, P446, RHRA
+Item #293 1 Pair of doors P646, CORRIDOR P253, P353, P453, P553, P653 FROM ELEC P246, P346, P446, RHRA
+Item #294 1 Pair of doors A711, CORRIDOR A700 FROM ELEC A711 RHRA
+Item #295 1 Pair of doors B713, CORRIDOR B700 FROM ELEC B713 RHRA
+Item #296 1 Pair of doors C711, CORRIDOR C700 FROM ELEC C711 RHRA
+Item #297 1 Pair of doors A811, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #298 1 Pair of doors A911, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #299 1 Pair of doors A1011, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #300 1 Pair of doors A1111, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #301 1 Pair of doors A1211, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #302 1 Pair of doors A1411, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #303 1 Pair of doors A1511, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #304 1 Pair of doors A1611, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #305 1 Pair of doors A1711, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #306 1 Pair of doors A1811, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #307 1 Pair of doors A1911, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #308 1 Pair of doors A2011, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #309 1 Pair of doors A2111, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #310 1 Pair of doors A2211, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #311 1 Pair of doors A2311, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #312 1 Pair of doors A2411, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #313 1 Pair of doors A2511, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #314 1 Pair of doors A2611, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #315 1 Pair of doors A2711, CORRIDOR A800-A2700 FROM ELEC A811-A2711 RHRA
+Item #316 1 Pair of doors A2811, CORRIDOR A2800 FROM ELEC A2811 RHRA
+Item #317 1 Pair of doors B812, CORRIDOR B800-1800 FROM ELEC B812-B1812 RHRA
+Item #318 1 Pair of doors B912, CORRIDOR B800-1800 FROM ELEC B812-B1812 RHRA
+Item #319 1 Pair of doors B1012, CORRIDOR B800-1800 FROM ELEC B812-B1812 RHRA
+Item #320 1 Pair of doors B1112, CORRIDOR B800-1800 FROM ELEC B812-B1812 RHRA
+Item #321 1 Pair of doors B1212, CORRIDOR B800-1800 FROM ELEC B812-B1812 RHRA
+Item #322 1 Pair of doors B1412, CORRIDOR B800-1800 FROM ELEC B812-B1812 RHRA
+Item #323 1 Pair of doors B1512, CORRIDOR B800-1800 FROM ELEC B812-B1812 RHRA
+Item #324 1 Pair of doors B1612, CORRIDOR B800-1800 FROM ELEC B812-B1812 RHRA
+Item #325 1 Pair of doors B1712, CORRIDOR B800-1800 FROM ELEC B812-B1812 RHRA
+Item #326 1 Pair of doors B1812, CORRIDOR B800-1800 FROM ELEC B812-B1812 RHRA
+Item #327 1 Pair of doors B1912, CORRIDOR B 1900 FROM ELEC B1912 RHRA
+Item #328 1 Pair of doors C811, CORRIDOR C800-C1600 FROM ELEC C811-C1611 RHRA
+Item #329 1 Pair of doors C911, CORRIDOR C800-C1600 FROM ELEC C811-C1611 RHRA
+Item #330 1 Pair of doors C1011, CORRIDOR C800-C1600 FROM ELEC C811-C1611 RHRA
+Item #331 1 Pair of doors C1111, CORRIDOR C800-C1600 FROM ELEC C811-C1611 RHRA
+Item #332 1 Pair of doors C1211, CORRIDOR C800-C1600 FROM ELEC C811-C1611 RHRA
+Item #333 1 Pair of doors C1411, CORRIDOR C800-C1600 FROM ELEC C811-C1611 RHRA
+Item #334 1 Pair of doors C1511, CORRIDOR C800-C1600 FROM ELEC C811-C1611 RHRA
+Item #335 1 Pair of doors C1611, CORRIDOR C800-C1600 FROM ELEC C811-C1611 RHRA
+Item #336 1 Pair of doors C1711, CORRIDOR C1700 FROM ELEC C1711 RHRA
+914, 914 x 2134 x 44 - HM DR x HM FR - 1.5HR
+348 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+58 Lockset T581 P6 LAT/LAT 626/626 G 23981152 626/626
+58 Flush Bolt FB31P-12-MD C32D C32D
+58 Astragal W-8SP x 2150mm
+116 Surface Closer SC61A Rw/ PA 689 689
+58 Coordinator COR72 C26D C26D
+58 Gasketing W-22AL 1/1930 x 2/2134"
+"hs_113ffdaf65490a8d81460c3e71dae71a450162e273870ad0349518b521aca4db","61","Heading #61","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/60","[36]","Heading #61
+Item #337 1 Single door P235, STAIR E P235, P325, P425, P525, P625 FROM CORRIDOR P253, P353, P453, LHR
+Item #338 1 Single door P335, STAIR E P235, P325, P425, P525, P625 FROM CORRIDOR P253, P353, P453, LHR
+Item #339 1 Single door P435, STAIR E P235, P325, P425, P525, P625 FROM CORRIDOR P253, P353, P453, LHR
+Item #340 1 Single door P535, STAIR E P235, P325, P425, P525, P625 FROM CORRIDOR P253, P353, P453, LHR
+Item #341 1 Single door P635, STAIR E P235, P325, P425, P525, P625 FROM CORRIDOR P253, P353, P453, LHR
+Item #342 1 Single door P236, STAIR B P236, P326, P426, P526, P626 FROM CORRIDOR P253, P353, P453, LHR
+Item #343 1 Single door P326, STAIR B P236, P326, P426, P526, P626 FROM CORRIDOR P253, P353, P453, LHR
+Item #344 1 Single door P426, STAIR B P236, P326, P426, P526, P626 FROM CORRIDOR P253, P353, P453, LHR
+Item #345 1 Single door P526, STAIR B P236, P326, P426, P526, P626 FROM CORRIDOR P253, P353, P453, LHR
+Item #346 1 Single door P626, STAIR B P236, P326, P426, P526, P626 FROM CORRIDOR P253, P353, P453, LHR
+914 x 2134 x 44 - HM DR x HM FR - 1.5HR
+30 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+10 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 LHR 914 x 2134 Door 626/626
+10 Surface Closer SC81A Rw/ PA 689 689
+10 Wall Door Stop S120 C26D C26D
+10 Kick Plate 8400 C32D 8x34 C32D
+30 Door Silencer SR64 GRY GRY"
+"hs_32958fa78a31fdb196666f5ccf24cb6b2df05da6530e8b9447da743f7fed00de","62","Heading #62","\N","1HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/61","[37]","Heading #62
+Item #347 1 Single door P239, VEST P239, P339, P439, P539, P639 FROM CORRIDOR P253, P353, P453, LHR
+Item #348 1 Single door P329, VEST P239, P339, P439, P539, P639 FROM CORRIDOR P253, P353, P453, LHR
+Item #349 1 Single door P429, VEST P239, P339, P439, P539, P639 FROM CORRIDOR P253, P353, P453, LHR
+Item #350 1 Single door P529, VEST P239, P339, P439, P539, P639 FROM CORRIDOR P253, P353, P453, LHR
+Item #351 1 Single door P629, VEST P239, P339, P439, P539, P639 FROM CORRIDOR P253, P353, P453, LHR
+965 x 2134 x 44 - HM DR x HM FR - 1HR
+15 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+5 Exit Device 25-R-L-NL 622 510L-NL LAT 626 LHR 965 x 2134 Door 626/622
+5 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+5 Electric Strike 6300- 24VDC-630 630
+5 Card Access Card Reader & Fobs By Security Contractor
+5 Auto Operator Horton 4100 LHR Push Series US28
+10 Actuator 8310-813
+10 Mounting Box 9530-18 628 628
+5 Gasketing W-22AL 1/965 x 2/2134
+5 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D"
+"hs_afaca9063952bb6d1e4bf94e618c5f96c7b0bfd5df726b57f2346a5627914e0b","63","Heading #63","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/62","[38]","Heading #63
+Item #352 1 Single door P240, STAIR A P240, P340, P440, P540, P640 FROM VEST P239, P339, P439, P539, RHR
+Item #353 1 Single door P340, STAIR A P240, P340, P440, P540, P640 FROM VEST P239, P339, P439, P539, RHR
+Item #354 1 Single door P440, STAIR A P240, P340, P440, P540, P640 FROM VEST P239, P339, P439, P539, RHR
+Item #355 1 Single door P540, STAIR A P240, P340, P440, P540, P640 FROM VEST P239, P339, P439, P539, RHR
+Item #356 1 Single door P640, STAIR A P240, P340, P440, P540, P640 FROM VEST P239, P339, P439, P539, RHR
+Item #357 1 Single door P242, STAIR C P242, P342, P442, P542, P642 FROM CORRIDOR P253, P353, P453, RHR
+Item #358 1 Single door P342, STAIR C P242, P342, P442, P542, P642 FROM CORRIDOR P253, P353, P453, RHR
+Item #359 1 Single door P442, STAIR C P242, P342, P442, P542, P642 FROM CORRIDOR P253, P353, P453, RHR
+Item #360 1 Single door P542, STAIR C P242, P342, P442, P542, P642 FROM CORRIDOR P253, P353, P453, RHR
+Item #361 1 Single door P642, STAIR C P242, P342, P442, P542, P642 FROM CORRIDOR P253, P353, P453, RHR
+Item #362 1 Single door B711, STAIR C B711 FROM CORRIDOR B700 RHR
+Item #363 1 Single door B715, STAIR D B715 FROM CORRIDOR B700 RHR
+Item #364 1 Single door B811, STAIR C B811-1811 FROM CORRIDOR B800-1800 RHR
+Item #365 1 Single door B911, STAIR C B811-1811 FROM CORRIDOR B800-1800 RHR
+Item #366 1 Single door B1011, STAIR C B811-1811 FROM CORRIDOR B800-1800 RHR
+Item #367 1 Single door B1111, STAIR C B811-1811 FROM CORRIDOR B800-1800 RHR
+Item #368 1 Single door B1211, STAIR C B811-1811 FROM CORRIDOR B800-1800 RHR
+Item #369 1 Single door B1411, STAIR C B811-1811 FROM CORRIDOR B800-1800 RHR
+Item #370 1 Single door B1511, STAIR C B811-1811 FROM CORRIDOR B800-1800 RHR
+Item #371 1 Single door B1611, STAIR C B811-1811 FROM CORRIDOR B800-1800 RHR
+Item #372 1 Single door B1711, STAIR C B811-1811 FROM CORRIDOR B800-1800 RHR
+Item #373 1 Single door B1811, STAIR C B811-1811 FROM CORRIDOR B800-1800 RHR
+Item #374 1 Single door B814, STAIR D P814-P1814 FROM CORRIDOR B800-1800 RHR
+Item #375 1 Single door B914, STAIR D P814-P1814 FROM CORRIDOR B800-1800 RHR
+Item #376 1 Single door B1014, STAIR D P814-P1814 FROM CORRIDOR B800-1800 RHR
+Item #377 1 Single door B1114, STAIR D P814-P1814 FROM CORRIDOR B800-1800 RHR
+Item #378 1 Single door B1214, STAIR D P814-P1814 FROM CORRIDOR B800-1800 RHR
+Item #379 1 Single door B1414, STAIR D P814-P1814 FROM CORRIDOR B800-1800 RHR
+Item #380 1 Single door B1514, STAIR D P814-P1814 FROM CORRIDOR B800-1800 RHR
+Item #381 1 Single door B1614, STAIR D P814-P1814 FROM CORRIDOR B800-1800 RHR
+Item #382 1 Single door B1714, STAIR D P814-P1814 FROM CORRIDOR B800-1800 RHR
+Item #383 1 Single door B1814, STAIR D P814-P1814 FROM CORRIDOR B800-1800 RHR
+Item #384 1 Single door B1911, STAIR C B1911 FROM CORRIDOR B 1900 RHR
+Item #385 1 Single door B1914, STAIR D B1914 FROM CORRIDOR B 1900 RHR
+Item #386 1 Single door B2002, VEST B2001 FROM TOWER B MPH B2002 RHR
+914 x 2134 x 44 - HM DR x HM FR - 1.5HR
+105 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+35 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 914 x 2134 Door 626/626
+35 Surface Closer SC81A Rw/ PA 689 689
+35 Wall Door Stop S120 C26D C26D
+35 Kick Plate 8400 C32D 8x34 C32D
+105 Door Silencer SR64 GRY GRY"
+"hs_1b168d4f2f35f7486ff09e624994013aaadc69a3c7e200e9c0b1c7e2fe5f8d63","64","Heading #64","\N","45MIN","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/63","[39]","Heading #64
+Item #387 1 Single door P241, CORRIDOR P253, P353, P453, P553, P653 TO STORAGE/LOCKERS P241, RH
+Item #388 1 Single door P341, CORRIDOR P253, P353, P453, P553, P653 TO STORAGE/LOCKERS P241, RH
+Item #389 1 Single door P441, CORRIDOR P253, P353, P453, P553, P653 TO STORAGE/LOCKERS P241, RH
+Item #390 1 Single door P541, CORRIDOR P253, P353, P453, P553, P653 TO STORAGE/LOCKERS P241, RH
+Item #391 1 Single door P641, CORRIDOR P253, P353, P453, P553, P653 TO STORAGE/LOCKERS P241, RH
+Item #392 1 Single door P248, CORRIDOR P253, P353, P453, P553, P653 TO STORAGE? P248, P348, P448, LH
+Item #393 1 Single door P348, CORRIDOR P253, P353, P453, P553, P653 TO STORAGE? P248, P348, P448, LH
+Item #394 1 Single door P448, CORRIDOR P253, P353, P453, P553, P653 TO STORAGE? P248, P348, P448, LH
+Item #395 1 Single door P548, CORRIDOR P253, P353, P453, P553, P653 TO STORAGE? P248, P348, P448, LH
+Item #396 1 Single door P648, CORRIDOR P253, P353, P453, P553, P653 TO STORAGE? P248, P348, P448, LH
+965 x 2134 x 44 - HM DR x HM FR - 45MIN
+30 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+10 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+10 Surface Closer SC81A Rw/ PA 689 689
+10 Wall Door Stop S120 C26D C26D
+10 Gasketing W-22AL 1/965 x 2/2134
+10 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D"
+"hs_6ca1e531f36d1f792f308eaa9f41e3edadaf173c03f97493631c11fbcbc89ef2","65","Heading #65","\N","1HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/64","[39]","Heading #65
+Item #397 1 Single door P243, VEST P243, P343, P443, P543, P643 TO CORRIDOR P253, P353, P453, P553, RH
+Item #398 1 Single door P343, VEST P243, P343, P443, P543, P643 TO CORRIDOR P253, P353, P453, P553, RH
+Item #399 1 Single door P443, VEST P243, P343, P443, P543, P643 TO CORRIDOR P253, P353, P453, P553, RH
+Item #400 1 Single door P543, VEST P243, P343, P443, P543, P643 TO CORRIDOR P253, P353, P453, P553, RH
+Item #401 1 Single door P643, VEST P243, P343, P443, P543, P643 TO CORRIDOR P253, P353, P453, P553, RH
+965 x 2134 x 44 - HM DR x HM FR - 1HR
+15 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+5 Lockset MA581 P LTG/LTG 626/626 g RH 626/626
+5 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+5 Electric Strike 6400- 24VDC-630 630
+5 Card Access Card Reader & Fobs By Security Contractor
+5 Door Postion Switch 679-05HM
+5 Auto Operator Horton 4100 RH Pull Series US28
+10 Actuator 8310-813
+10 Mounting Box 9530-18 628 628
+5 Gasketing W-22AL 1/965 x 2/2134
+5 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+5 Schematic Opening Schematic By Others"
+"hs_4287c19335d969d23a00299a3e021322e82f68126956d7b52c58124bee8b09f2","66","Heading #66","\N","1HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/65","[40]","Heading #66
+Item #402 1 Single door P243A, PARKING TO VEST P243, P343, P443, P543, P643 LH
+Item #403 1 Single door P343A, PARKING TO VEST P243, P343, P443, P543, P643 LH
+Item #404 1 Single door P443A, PARKING TO VEST P243, P343, P443, P543, P643 LH
+Item #405 1 Single door P543A, PARKING TO VEST P243, P343, P443, P543, P643 LH
+Item #406 1 Single door P643A, PARKING TO VEST P243, P343, P443, P543, P643 LH
+965 x 2134 x 44 - HM DR x HM FR - 1HR
+15 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+5 Latchset MA101 LTG/LTG 626/626 LH 626/626
+5 Electric Strike 6400- 24VDC-630 630
+5 Auto Operator Horton 4100 RHR Push Series US28
+10 Actuator 8310-813
+10 Mounting Box 9530-18 628 628
+5 Gasketing W-22AL 1/965 x 2/2134
+5 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+5 Weatherstripping W-24S-CA x 38"" CA"
+"hs_eabec8d4cb7836f9f9eb91a08346ba1a87328829ee2a07ac2b1d4735a6e9cfd8","67","Heading #67","\N","1.5HR","\N","Card Access Required For Entry From Vestibule
+Free Egress From Parking Side At All Times","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/66","[40]","Heading #67
+Item #407 1 Single door P249A, STAIR D P249, P349, P449, P549, P649 FROM VEST P250, P350, P450, RHR
+Item #408 1 Single door P349A, STAIR D P249, P349, P449, P549, P649 FROM VEST P250, P350, P450, RHR
+Item #409 1 Single door P449A, STAIR D P249, P349, P449, P549, P649 FROM VEST P250, P350, P450, RHR
+Item #410 1 Single door P549A, STAIR D P249, P349, P449, P549, P649 FROM VEST P250, P350, P450, RHR
+Item #411 1 Single door P649A, STAIR D P249, P349, P449, P549, P649 FROM VEST P250, P350, P450, RHR
+914 x 2134 x 44 - HM DR x HM FR - 1.5HR
+15 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+5 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 914 x 2134 Door 626/626
+5 Surface Closer SC71A Rw/ PA 689 689
+5 Overhead Door Stop 104S C26D C26D
+5 Gasketing W-22AL 1/965 x 2/2134
+5 Kick Plate 8400 C32D 8x34 C32D
+Card Access Required For Entry From Vestibule
+Free Egress From Parking Side At All Times"
+"hs_15b75b7cb1c2ab8d0274b98631c79a0e4ac3aada99ff27dd949f9909aac0a00c","68","Heading #68","\N","1HR","\N","Card Access Required For Entry From Vestibule
+Free Egress From Parking Side At All Times","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/67","[41]","Heading #68
+Item #412 1 Single door P250, VEST P250, P350, P450, P550, P650 FROM PARKING RHR
+Item #413 1 Single door P350, VEST P250, P350, P450, P550, P650 FROM PARKING RHR
+Item #414 1 Single door P450, VEST P250, P350, P450, P550, P650 FROM PARKING RHR
+Item #415 1 Single door P550, VEST P250, P350, P450, P550, P650 FROM PARKING RHR
+Item #416 1 Single door P650, VEST P250, P350, P450, P550, P650 FROM PARKING RHR
+914 x 2134 x 44 - HM DR x HM FR - 1HR
+15 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+5 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 914 x 2134 Door 626/626
+5 Surface Closer SC71A Rw/ PA 689 689
+5 Overhead Door Stop 104S C26D C26D
+5 Gasketing W-22AL 1/965 x 2/2134
+5 Kick Plate 8400 C32D 8x34 C32D
+Card Access Required For Entry From Vestibule
+Free Egress From Parking Side At All Times"
+"hs_f4d5225c47421227463056553896850554c99df0ecfcce3d0ef25d075e7faa00","69","Heading #69","\N","1HR","\N","Card Access Required For Entry From Vestibule
+Free Egress From Parking Side At All Times","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/68","[41]","Heading #69
+Item #417 1 Single door P252, VEST P252, P352, P452, P552, P652 FROM PARKING RHR
+Item #418 1 Single door P352, VEST P252, P352, P452, P552, P652 FROM PARKING RHR
+Item #419 1 Single door P452, VEST P252, P352, P452, P552, P652 FROM PARKING RHR
+Item #420 1 Single door P552, VEST P252, P352, P452, P552, P652 FROM PARKING RHR
+Item #421 1 Single door P652, VEST P252, P352, P452, P552, P652 FROM PARKING RHR
+965 x 2134 x 44 - HM DR x HM FR - 1HR
+15 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+5 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 965 x 2134 Door 626/626
+5 Electric Strike 6300- 24VDC-630 630
+5 Card Access Card Reader & Fobs By Security Contractor
+5 Door Postion Switch 679-05HM
+5 Surface Closer SC71A Rw/ PA 689 689
+5 Overhead Door Stop 104S C26D C26D
+5 Gasketing W-22AL 1/965 x 2/2134
+5 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+5 Threshold CT-65 x 38""
+Card Access Required For Entry From Vestibule
+Free Egress From Parking Side At All Times"
+"hs_6bf438f1a0b706bdd3bed9f45c494712f736a10889fb6294121d517fac6bb190","70","Heading #70","\N","1HR","\N","Card Access Required For Entry From Vestibule
+Free Egress From Parking Side At All Times","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/69","[42]","Heading #70
+Item #422 1 Single door P252A, CORRIDOR P253, P353, P453, P553, P653 FROM VEST P252, P352, P452, RHR
+Item #423 1 Single door P352A, CORRIDOR P253, P353, P453, P553, P653 FROM VEST P252, P352, P452, RHR
+Item #424 1 Single door P452A, CORRIDOR P253, P353, P453, P553, P653 FROM VEST P252, P352, P452, RHR
+Item #425 1 Single door P552A, CORRIDOR P253, P353, P453, P553, P653 FROM VEST P252, P352, P452, RHR
+Item #426 1 Single door P652A, CORRIDOR P253, P353, P453, P553, P653 FROM VEST P252, P352, P452, RHR
+965 x 2134 x 44 - HM DR x HM FR - 1HR
+15 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+5 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 965 x 2134 Door 626/626
+5 Surface Closer SC71A Rw/ PA 689 689
+5 Overhead Door Stop 104S C26D C26D
+5 Gasketing W-22AL 1/965 x 2/2134
+5 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+Card Access Required For Entry From Vestibule
+Free Egress From Parking Side At All Times"
+"hs_dc983e0c1fdaa6f61126b31da465dec53d7effd7420b5fa0c0b4971603afdbae","71","Heading #71","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/70","[42]","Heading #71
+Item #427 1 Single door A713, VEST A713 FROM CORRIDOR A700 RHR
+Item #428 1 Single door C714, CORRIDOR C700 FROM VEST C714 RHR
+965 x 2134 x 44 - HM DR x HM FR
+6 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+2 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 RHR 965 x 2134 Door 626/626
+2 Electric Strike 6300- 24VDC-630 630
+2 Overhead Door Stop 104S C26D C26D
+2 Auto Operator Horton 4100 RHR Push Series US28
+4 Actuator 8310-813
+4 Mounting Box 9530-18 628 628
+2 Gasketing W-22AL 1/965 x 2/2134
+2 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D"
+"hs_d4220133745399d2125e5f333e2287076046bcd0775c0341a7699e4555785aa9","72","Heading #72","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/71","[43]","Heading #72
+Item #429 1 Single door A713A, VEST A713 FROM EXTERIOR RHR
+Item #430 1 Single door C71A, VEST C714 FROM EXTERIOR RHR
+965 x 2134 x __ - AL DR x AL FR
+2 Continuous Hinge 112XY-83"" C28 EPT C28
+@ 42"" Top Down
+2 Accessory EPT-10-689 689
+2 Exit Device MEL-24-R-L-BE 630 712L-BE LAT 626 RHR 4' LENGTH 965 x 2134 626/630
+2 Power Supply - By Security Contractor
+2 Overhead Door Stop 104S C26D C26D
+2 Auto Operator Horton 4100 LH Pull Series US28
+4 Actuator 8310-813
+4 Mounting Box 9530-18 628 628
+2 Weatherstripping Weatherstrip Set By Door Supplier CA
+2 Weatherstripping W-24S-CA x 38"" CA
+2 Threshold CT-65 x 38"""
+"hs_1a0c47d2a908b71f47d67b343f63f2596cac250d20b2a3ed72245597ad6c54ba","73","Heading #73","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/72","[43]","Heading #73
+Item #431 1 Single door B712, CORRIDOR B700 FROM VEST B712 LHR
+965 x 2134 x 44 - HM DR x HM FR
+3 Standard Hinge TA786 5"" x 4 1/2"" C26D C26D
+1 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 LHR 965 x 2134 Door 626/626
+1 Electric Strike 6300- 24VDC-630 630
+1 Overhead Door Stop 104S C26D C26D
+1 Auto Operator Horton 4100 LHR Push Series US28
+2 Actuator 8310-813
+2 Mounting Box 9530-18 628 628
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D"
+"hs_28ff441dfbb05cc29476813c0d945b6a270771f05663e71f88ace63e457dac9d","74","Heading #74","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/73","[44]","Heading #74
+Item #432 1 Single door B712A, VEST B712 FROM EXTERIOR LHR
+965 x 2134 x __ - AL DR x AL FR
+1 Continuous Hinge 112XY-83"" C28 EPT C28
+@ 42"" Top Down
+1 Accessory EPT-10-689 689
+1 Exit Device MEL-24-R-L-BE 630 712L-BE LAT 626 LHR 4' LENGTH 965 x 2134 626/630
+1 Power Supply - By Security Contractor
+1 Overhead Door Stop 104S C26D C26D
+1 Auto Operator Horton 4100 RH Pull Series US28
+2 Actuator 8310-813
+2 Mounting Box 9530-18 628 628
+1 Weatherstripping Weatherstrip Set By Door Supplier CA
+1 Weatherstripping W-24S-CA x 38"" CA
+1 Threshold CT-65 x 38"""
+"hs_87adb82578fc2678a0c83c23b90645b338d820f6c627d11257bcbdf6c1fdb41e","75","Heading #75","\N","20MIN","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/74","[44]","Heading #75
+Item #433 1 Single door C709, CORRIDOR C700 TO PARTY ROOM C709 RH
+965 x 2134 x 44 - WD DR x HM FR - 20MIN
+3 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+1 Electric Strike 6400- 24VDC-630 630
+1 Card Access Card Reader & Fobs By Security Contractor
+1 Door Postion Switch 679-05HM
+1 Auto Operator Horton 7900 RH Pull Series US28
+2 Actuator 8310-813
+2 Mounting Box 9530-18 628 628
+1 Door Viewer U698B26D 26D
+1 Gasketing W-22AL 1/965 x 2/2134
+1 Threshold CT-65 x 38"""
+"hs_96a087105f7ff0ee02a3b0c1cfad82e5634efee3562867390904bb4bc190a707","76","Heading #76","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/75","[45]","Heading #76
+Item #434 1 Single door C716, PARTY ROOM C709 TO UNIV WR C716 RH
+965 x 2134 x 44 - HM DR x HM FR
+3 Standard Hinge TA714 4 1/2"" x 4"" C26D C26D
+1 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+1 Electric Strike 6400- 24VDC-630 630
+1 Auto Operator Horton 7900 RH Pull Series US28
+1 Emergency Call Kit CX-WEC10
+1 Push To Lock Kit CX-WC13XFM
+1 Logic Relay CX-33
+1 Wall Door Stop 63F-626E -626E
+1 Gasketing W-22AL 1/965 x 2/2134"
+"hs_58cb2dc49c4d99606fc0e75a06c11e1f58ed5e81c4dedef145a354802ebb0041","77","Heading #77","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/76","[45]","Heading #77
+Item #435 1 Single door C717, PARTY ROOM C709 FROM CLOSET LHR
+762 x 2032 x 38 - WD DR x WD FR
+3 Standard Hinge 1010RP F-626E -626E
+1 Latchset GLA101 MIL RDT US15
+1 Door Stop IVES 69 / 63 As Required US15"
+"hs_0d31573686378386bea375138e64ec4bab58ecdeaa2f8a647073613b0ee52cab","78","Heading #78","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/77","[45]","Heading #78
+Item #436 1 Single door A2900, STAIR A 2900 FROM VESTIBULE A2901 LHR
+Item #437 1 Single door B2000, STAIR D B200 FROM VEST B2001 RHR
+914 x 2134 x 44 - HM DR x HM FR - 1.5HR
+6 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+1 Exit Device 25-R-L-NL 622 510L-NL LAT 626 LHR 914 x 2134 Door 626/622
+1 Exit Device 25-R-L-NL 622 510L-NL LAT 626 RHR 914 x 2134 Door 626/622
+2 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+2 Surface Closer SC81A Rw/ PA 689 689
+2 Wall Door Stop S120 C26D C26D
+2 Kick Plate 8400 C32D 8x34 C32D
+6 Door Silencer SR64 GRY GRY"
+"hs_ed8f1c0802443ed00fe48ad6b374945619943a15dc57f23490b2b4e812578586","79","Heading #79","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/78","[46]","Heading #79
+Item #438 1 Single door A2901, VEST A2901 FROM TOWER A MPH A2902 LHR
+Item #439 1 Single door C1801, VESTIBULE C1801 FROM TOWER C MPH LHR
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+6 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+2 Exit Device F-25-R-L-BE 626 510L-BE LAT 626 LHR 965 x 2134 Door 626/626
+2 Surface Closer SC81A Rw/ PA 689 689
+2 Wall Door Stop S120 C26D C26D
+2 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+6 Door Silencer SR64 GRY GRY"
+"hs_382a0466fa027efc5be82a0b9bf2c13717297f211af7dd974941cb968459ab68","80","Heading #80","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/79","[46]","Heading #80
+Item #440 1 Single door A2902, TOWER A MPH A2902 TO ROOFTOP RH
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge TA2314 4 1/2"" x 4 1/2"" C32D NRP C32D
+1 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+1 Surface Closer SC71A Rw/ PA 689 689
+1 Weatherstripping W-2050S-CA x 38"" CA
+2 Jamb Weatherstripping W-50S-CAx84"" Opening CA
+1 Weatherstripping W-38S-CA x 38"" CA
+1 Threshold CT-65 x 38"""
+"hs_7112fad2add4ea1b0ad9c6ac82ee04b0bfa75d66b50c4677022efb958ce742d2","81","Heading #81","\N","45MIN","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/80","[46]","Heading #81
+Item #441 1 Pair of doors A2903, TOWER A MPH A2902 FROM ELEV CLOSET A2903 RHRA
+Item #442 1 Pair of doors B2003, TOWER B MPH B2002 FROM ELEV CLOSET B2003 RHRA
+Item #443 1 Pair of doors C1803, TOWER C MPH FROM ELEV CLOSET C1803 RHRA
+1194, 1194 x 2134 x 44 - HM DR x HM FR - 45MIN
+6 Continuous Hinge 112XY-83"" C28 C28
+3 Lockset T581 P6 LAT/LAT 626/626 G 23981152 626/626
+3 Flush Bolt FB31P-12-MD C32D C32D
+3 Astragal W-8SP x 2150mm
+6 Surface Closer SC81A Rw/ PA 689 689
+3 Coordinator COR72 C26D C26D
+3 Gasketing W-22AL 1/2400 x 2/2134"
+"hs_8a72e873690283a9f3c4c60d908753c5b6d13bd52f69cbaec25691c7a58e9a25","82","Heading #82","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/81","[47]","Heading #82
+Item #444 1 Single door B2001, VEST B2001 TO ROOFTOP RH
+914 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge TA2314 4 1/2"" x 4 1/2"" C32D NRP C32D
+1 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+1 Surface Closer SC71A Rw/ PA 689 689
+1 Weatherstripping W-2050S-CA x 38"" CA
+2 Jamb Weatherstripping W-50S-CAx84"" Opening CA
+1 Weatherstripping W-38S-CA x 38"" CA
+1 Threshold CT-65 x 38"""
+"hs_47ff41fa1bb25f2e34ac21ac13ef32a12e37e453660cec856f3caf7e464c2cf5","83","Heading #83","\N","1.5HR","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/82","[47]","Heading #83
+Item #445 1 Single door C1800, STAIR F C1800 FROM VESTIBULE C1801 LHR
+965 x 2134 x 44 - HM DR x HM FR - 1.5HR
+3 Standard Hinge TA786 4 1/2"" x 4"" C26D C26D
+1 Exit Device 25-R-L-NL 622 510L-NL LAT 626 LHR 965 x 2134 Door 626/622
+1 Cylinder 985 626 1 1/4"" G 6-Pin Open 626
+1 Surface Closer SC81A Rw/ PA 689 689
+1 Wall Door Stop S120 C26D C26D
+1 Kick Plate 8400 C32D 8"" x 36 1/2"" C32D
+3 Door Silencer SR64 GRY GRY"
+"hs_b5d8a19e74e070d11c0cb0686115a477fff3419f6c51c0fe39fda8261c55d344","84","Heading #84","\N","\N","\N","\N","\N","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/83","[47]","Heading #84
+Item #446 1 Single door C1802, VESTIBULE C1801 TO ROOFTOP LH
+965 x 2134 x 44 - HM DR x HM FR
+3 Standard Hinge TA2314 4 1/2"" x 4 1/2"" C32D NRP C32D
+1 Lockset W581 P6 LAT/LAT 626/626 G 626/626
+1 Surface Closer SC71A Rw/ PA 689 689
+1 Weatherstripping W-2050S-CA x 38"" CA
+2 Jamb Weatherstripping W-50S-CAx84"" Opening CA
+1 Weatherstripping W-38S-CA x 38"" CA
+1 Threshold CT-65 x 38"""
+"hs_6f0844c4d09e1cf37f4e7e82454797bba80f38caad4ffadd133aa858734eeb5a","85","Heading #85","\N","\N","\N","\N","Item #447 857 Elevations 1-857(CLOSET), SUITE FROM CLOSET","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/84","[48]","Heading #85
+Item #447 857 Elevations 1-857(CLOSET), SUITE FROM CLOSET
+__ x __ x 38 - WD DR x WD FR
+2571 Standard Hinge 1010RP F-626E -626E
+857 Latchset GLA101 MIL RDT US15
+857 Door Stop IVES 69 / 63 As Required US15"
+"hs_9fb61d4ecf8b593a87929ab5c25c84a3998511b4eeddd4a5dd3b2da8f5cb2476","86","Heading #86","\N","\N","\N","\N","Item #448 437 Elevations 1-437(LAUNDRY), SUITE FROM LAUNDRY","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/85","[48]","Heading #86
+Item #448 437 Elevations 1-437(LAUNDRY), SUITE FROM LAUNDRY
+__ x __ x 38 - WD DR x WD FR
+1311 Standard Hinge 1010RP F-626E -626E
+437 Latchset GLA101 MIL RDT US15
+437 Door Stop IVES 69 / 63 As Required US15"
+"hs_c8ef65ff865755448605300ffb377b9e7773dd161d8d5609b72db620bf2e0ef7","87","Heading #87","\N","\N","\N","\N","Item #449 796 Elevations 1-796(BATHROOM), SUITE TO BATHROOM","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/86","[48]","Heading #87
+Item #449 796 Elevations 1-796(BATHROOM), SUITE TO BATHROOM
+__ x __ x 38 - WD DR x WD FR
+2388 Standard Hinge 1010RP F-626E -626E
+796 Lockset GLA331 MIL RDT US15
+796 Door Stop IVES 69 / 63 As Required US15"
+"hs_8e902029988bf69c19e4dfe71f79e10816fb31329650f8cd91c9ef88293f3fc0","88","Heading #88","\N","\N","\N","\N","Item #450 545 Elevations 1-545(BEDROOM), SUITE TO BEDROOM","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/87","[48]","Heading #88
+Item #450 545 Elevations 1-545(BEDROOM), SUITE TO BEDROOM
+__ x __ x 38 - WD DR x WD FR
+1635 Standard Hinge 1010RP F-626E -626E
+545 Latchset GLA101 MIL RDT US15
+545 Door Stop IVES 69 / 63 As Required US15"
+"hs_c43b7e2941fab1fa38ca17b63e3dadbf7bf8ea838f838534ae93c8ef580b0bbb","89","Heading #89","\N","\N","\N","\N","Item #451 260 Elevations 1-260(DINING), SUITE TO DINING","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/88","[49]","Heading #89
+Item #451 260 Elevations 1-260(DINING), SUITE TO DINING
+__ x __ x 38 - WD DR x WD FR
+780 Standard Hinge 1010RP F-626E -626E
+260 Latchset GLA101 MIL RDT US15
+260 Door Stop IVES 69 / 63 As Required US15"
+"hs_732c60626f7db0e890a4befacba0d11681a26f42c53d9deb07a9c90a26c3f67f","90","Heading #90","\N","\N","\N","\N","Item #452 12 Elevations 1-12(LINEN), SUITE FROM LINEN","bridgeport","eval_set/bridgeport/Bridgeport - 08-70-00-Hardware-Schedule - REF.pdf","\N","snap_fd64b71f9e84d16739e3fe0e4c001648d9cf33e7a95d4f9c194dca991a7d4f43","\N","/hardware_sets/89","[49]","Heading #90
+Item #452 12 Elevations 1-12(LINEN), SUITE FROM LINEN
+__ x __ x 38 - WD DR x WD FR
+36 Standard Hinge 1010RP F-626E -626E
+12 Latchset GLA101 MIL RDT US15
+12 Door Stop IVES 69 / 63 As Required US15"

@@ -1,0 +1,50 @@
+[
+  {
+    "eval_run_id": "v1-84de467ac22fa9fcae18",
+    "timestamp_utc": "2026-12-23T20:34:40+00:00",
+    "evaluator_version": "1.0.0",
+    "contract_schema_version": "1.0.0",
+    "normalization": {
+      "collapse_whitespace": true,
+      "numeric_equivalence": true,
+      "unordered_set_refs": true,
+      "casefold_fields": [],
+      "convert_dimension_units": false
+    },
+    "projects": [
+      {
+        "project_id": "bridgeport",
+        "semantic_status": "complete",
+        "gold": {
+          "path": "eval_run/../eval_set/bridgeport/v1.0_eval_bridgeport.json",
+          "sha256": "5b379a6d73105bdaf83b0d757a331b7d566aecf6974806207eb9a497e95e0a00",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "contract_valid": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "issues": []
+        },
+        "predicted": {
+          "path": "eval_run/../predicted_set/v1.0_bridgeport-1.json",
+          "sha256": "14092de1e60c6cf69944d4d77d9f03d4a24c117100b8ddcdff91153b7327178d",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "contract_valid": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "issues": []
+        },
+        "pdf_page_count": 49,
+        "metadata": {
+          "prediction_run_id": null,
+          "gold_dataset_version": null,
+          "model": null,
+          "prompt_version": null,
+          "schema_version": null,
+          "notes": "The supplied prediction used the gold extraction as a starting point and was checked against the source PDF. This run measures agreement with the supplied reference. Independent parser benchmarking requires a prediction generated without access to gold."
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "projects": [
+    {
+      "project_id": "bridgeport",
+      "gold": "../eval_set/bridgeport/v1.0_eval_bridgeport.json",
+      "predicted": "../predicted_set/v1.0_bridgeport-1.json",
+      "pdf_page_count": 49,
+      "metadata": {
+        "notes": "The supplied prediction used the gold extraction as a starting point and was checked against the source PDF. This run measures agreement with the supplied reference. Independent parser benchmarking requires a prediction generated without access to gold."
+      }
+    }
+  ]
+}
