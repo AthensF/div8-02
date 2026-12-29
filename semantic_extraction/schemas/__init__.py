@@ -1,0 +1,1 @@
+"""Versioned hardware schedule contracts."""

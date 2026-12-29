@@ -45,11 +45,15 @@ def _rows(cursor):
     return [dict(zip((col.name.lower() for col in cursor.description), row)) for row in cursor.fetchall()]
 
 
-def preflight(cursor):
+def assert_target_session(cursor):
     cursor.execute("select current_database(), current_schema(), current_warehouse(), current_role()")
     expected = (DATABASE, SCHEMA, os.environ["SNOWFLAKE_WAREHOUSE"], os.environ["SNOWFLAKE_ROLE"])
     if tuple((value or "").upper() for value in cursor.fetchone()) != tuple(v.upper() for v in expected):
         raise ValueError(f"Unexpected Snowflake session context; expected {NAMESPACE} and configured warehouse/role")
+
+
+def preflight(cursor):
+    assert_target_session(cursor)
     for kind, name, comment in (
         ("STAGES", STAGE_NAME, LANDING_COMMENT),
         ("FILE FORMATS", FORMAT_NAME, LANDING_COMMENT),
