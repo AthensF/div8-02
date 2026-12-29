@@ -1,0 +1,39 @@
+models:
+  - name: document_markdown_pages
+    description: "Division 08 Markdown landing: one row per physical PDF page per conversion."
+    columns:
+      - name: page_id
+        description: Conversion ID and physical page number.
+        data_tests:
+          - unique
+          - not_null
+      - name: project_id
+        description: Pilot project identifier.
+      - name: document_id
+        description: Logical source document identifier.
+      - name: source_pdf_filename
+        description: Filename of the arriving reference PDF.
+      - name: source_pdf_sha256
+        description: Checksum of the original PDF bytes.
+      - name: conversion_id
+        description: Deterministic ID for this document and conversion result.
+        data_tests:
+          - not_null
+      - name: renderer
+        description: PDF-to-Markdown conversion tool.
+      - name: renderer_version
+        description: Installed PyMuPDF4LLM toolchain version.
+      - name: pdf_page_number
+        description: Physical, one-based PDF page number, not the printed footer.
+        data_tests:
+          - not_null
+      - name: pdf_page_count
+        description: Number of physical pages in the source PDF.
+        data_tests:
+          - not_null
+      - name: markdown
+        description: Markdown emitted by the converter for this physical page.
+        data_tests:
+          - not_null
+      - name: staged_filename
+        description: Name of the staged JSONL input.

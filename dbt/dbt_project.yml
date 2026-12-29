@@ -1,0 +1,7 @@
+name: div8
+version: "1.0.0"
+profile: div8
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]

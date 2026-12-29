@@ -1,2 +1,14 @@
 /papers
 .DS_Store
+__pycache__/
+/.div8/
+/.venv/
+/airflow/.astro/*
+!/airflow/.astro/config.yaml
+/airflow/.env
+/airflow/.venv/
+/dbt/logs/
+/dbt/target/
+/dbt/dbt/logs/
+/dbt/dbt/target/
+/dbt/profiles.yml
