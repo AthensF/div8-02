@@ -15,6 +15,8 @@ STAGE_NAME = "SEMANTIC_EXTRACTION_STAGE"
 REGISTRY_NAME = "SEMANTIC_EXTRACTION_REGISTRY"
 STAGE = f"@{NAMESPACE}.{STAGE_NAME}"
 REGISTRY = f"{NAMESPACE}.{REGISTRY_NAME}"
+BATCH_REGISTRY_NAME = "SEMANTIC_EXTRACTION_BATCH_REGISTRY"
+BATCH_REGISTRY = f"{NAMESPACE}.{BATCH_REGISTRY_NAME}"
 STAGE_COMMENT = "Semantic extraction: validated JSON artifacts"
 REGISTRY_COMMENT = "Semantic extraction: one row per extraction attempt"
 
@@ -24,6 +26,15 @@ REGISTRY_COLUMNS = (
     "schema_version", "schema_sha256", "provider", "model", "provider_settings",
     *USAGE_FIELDS, "cost_usd", "stage_path", "artifact_sha256", "status", "error_code",
     "created_at", "started_at", "finished_at",
+)
+BATCH_COLUMNS = (
+    "batch_id", "extraction_id", "airflow_run_id", "markdown_conversion_id",
+    "mode", "batch_size", "batch_ordinal", "first_set_ref", "last_set_ref", "set_refs",
+    "fingerprint", "markdown_sha256", "prompt_version", "prompt_template_sha256", "prompt_sha256",
+    "schema_version", "schema_sha256", "provider_schema_sha256", "provider", "model",
+    "provider_settings", *USAGE_FIELDS, "cost_usd", "expected", "observed",
+    "raw_json_bytes", "validated_json_bytes", "elapsed_seconds", "artifact_sha256",
+    "reused_from", "status", "error_code", "initial_validation_error", "started_at", "finished_at",
 )
 
 
@@ -67,6 +78,62 @@ class SnowflakeStore:
 
     def preflight(self, *, require):
         _check_objects(self.cursor, require)
+
+    def batch_preflight(self):
+        self.preflight(require=True)
+        self.cursor.execute(f"show objects like '{BATCH_REGISTRY_NAME}' in schema {NAMESPACE}")
+        matches = [row for row in _rows(self.cursor) if row["name"] == BATCH_REGISTRY_NAME]
+        if len(matches) != 1 or matches[0]["kind"] != "TABLE":
+            raise ExtractionError("batch_landing_not_bootstrapped")
+
+    def batch_upsert(self, record, entry, state):
+        self.batch_preflight()
+        self.cursor.execute(
+            f"select fingerprint, status, artifact_sha256 from {BATCH_REGISTRY} where batch_id = %s",
+            (entry["id"],),
+        )
+        existing = self.cursor.fetchall()
+        if len(existing) > 1 or existing and existing[0][0] != entry["fingerprint"]:
+            raise ExtractionError("batch_registry_identity_mismatch")
+        if existing and existing[0][1] == "succeeded":
+            if state["status"] != "succeeded" or existing[0][2] != state.get("artifact_sha256"):
+                raise ExtractionError("batch_registry_artifact_mismatch")
+            return
+        usage = state.get("usage") or {}
+        values = dict(
+            batch_id=entry["id"], extraction_id=record["extraction_id"] if record["mode"] == "document" else None,
+            airflow_run_id=record["airflow_run_id"], markdown_conversion_id=record["markdown_conversion_id"],
+            mode=record["mode"], batch_size=record["batch_size"], batch_ordinal=entry["ordinal"],
+            first_set_ref=entry["refs"][0], last_set_ref=entry["refs"][-1],
+            set_refs=json_bytes(entry["refs"]).decode().strip(), fingerprint=entry["fingerprint"],
+            markdown_sha256=entry["context_sha256"], prompt_version=record["prompt_version"],
+            prompt_template_sha256=record["prompt_template_sha256"], prompt_sha256=entry["prompt_sha256"],
+            schema_version=record["schema_version"], schema_sha256=record["schema_sha256"],
+            provider_schema_sha256=entry["provider_schema_sha256"], provider=record["provider"],
+            model=record["model"], provider_settings=json_bytes(record["provider_settings"]["cli"]).decode().strip(),
+            cost_usd=state.get("cost_usd"), expected=json_bytes(entry["expected"]).decode().strip(),
+            observed=json_bytes(state["observed"]).decode().strip() if state.get("observed") else None,
+            raw_json_bytes=state.get("raw_json_bytes"),
+            validated_json_bytes=state.get("validated_json_bytes"),
+            elapsed_seconds=state.get("elapsed_seconds"), artifact_sha256=state.get("artifact_sha256"),
+            reused_from=state.get("reused_from"), status=state["status"], error_code=state.get("error_code"),
+            initial_validation_error=state.get("initial_validation_error"),
+            started_at=state.get("started_at"), finished_at=state.get("finished_at"), **{
+                key: usage.get(key) for key in USAGE_FIELDS
+            },
+        )
+        source = ", ".join(f"%s as {column}" for column in BATCH_COLUMNS)
+        updates = ", ".join(f"{column} = incoming.{column}" for column in BATCH_COLUMNS
+                            if column not in ("batch_id", "started_at"))
+        names = ", ".join(BATCH_COLUMNS)
+        fields = ", ".join(f"incoming.{column}" for column in BATCH_COLUMNS)
+        self.cursor.execute(
+            f"""merge into {BATCH_REGISTRY} as registry
+                using (select {source}) as incoming on registry.batch_id = incoming.batch_id
+                when matched and registry.status != 'succeeded' then update set {updates}
+                when not matched then insert ({names}) values ({fields})""",
+            tuple(values[column] for column in BATCH_COLUMNS),
+        )
 
     def read_markdown(self, conversion):
         if not conversion_id_valid(conversion):

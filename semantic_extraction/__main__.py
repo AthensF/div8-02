@@ -72,12 +72,24 @@ def main():
         "action", choices=(
             "export_schema", "smoke_test", "check_landing", "retrieve_markdown", "semantic_extract", "validate_extraction",
             "upload_raw_extraction", "register_extraction", "verify",
+            "batch_retrieve", "batch_build", "batch_process", "batch_merge",
+            "batch_publish", "batch_finalize", "batch_report", "batch_verify",
         ),
     )
     parser.add_argument("--run-id", default=os.getenv("SEMANTIC_RUN_ID"))
+    parser.add_argument("--compare-run-ids", nargs="+")
+    parser.add_argument("--recovery-run-id", action="append")
     parser.add_argument("--require-objects", action="store_true")
     parser.add_argument("--schema-version", default="1.0.0", choices=SCHEMAS)
     args = parser.parse_args()
+    if args.action.startswith("batch_"):
+        from .batch_attempt import batch_main
+        try:
+            batch_main(args)
+        except (ExtractionError, ProviderFailure, SnowflakeError, OSError, ValueError, KeyError) as error:
+            code = str(error) if isinstance(error, ExtractionError) else f"batch_{type(error).__name__.lower()}"
+            parser.exit(1, f"{args.action}: {code}\n")
+        return
     attempt = None
     try:
         if args.action == "export_schema":

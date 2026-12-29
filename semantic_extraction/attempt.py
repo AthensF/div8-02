@@ -33,11 +33,11 @@ def utc_now():
 
 
 class Attempt:
-    def __init__(self, run_id, workspace=WORKSPACE):
+    def __init__(self, run_id, workspace=WORKSPACE, *, dag_id=DAG_ID):
         if not isinstance(run_id, str) or not run_id.strip() or len(run_id) > 250:
             raise ExtractionError("invalid_airflow_run_id")
         self.run_id = run_id
-        self.id = digest(json_bytes([DAG_ID, run_id]))
+        self.id = digest(json_bytes([dag_id, run_id]))
         self.root = Path(workspace) / self.id
 
     def _write(self, name, data):

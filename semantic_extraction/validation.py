@@ -78,14 +78,24 @@ def validate_shape(raw_json, model):
         raise ExtractionError("invalid_or_incomplete_json") from None
 
 
-def validate_schedule(raw_json, model, markdown):
+def validate_schedule(raw_json, model, markdown, *, expected_refs=None, allowed_refs=None, evidence=None):
     schedule = validate_shape(raw_json, model)
     pages = marked_pages(markdown)
-    evidence = source_coverage(pages)
-    if Counter(x.hardware_set_ref for x in schedule.hardware_sets) != Counter(evidence.keys()):
+    source = source_coverage(pages)
+    if evidence is None:
+        evidence = source
+    refs = list(source if expected_refs is None else expected_refs)
+    if Counter(x.hardware_set_ref for x in schedule.hardware_sets) != Counter(refs):
         raise ExtractionError("hardware_set_coverage_mismatch")
+    if expected_refs is not None and [x.hardware_set_ref for x in schedule.hardware_sets] != refs:
+        raise ExtractionError("hardware_set_order_mismatch")
+    allowed_refs = set(source) if allowed_refs is None else set(allowed_refs)
 
     uncovered = set()
+
+    def group_ref(value):
+        match = re.fullmatch(r"(?:Item[ \t]*#[ \t]*)?([0-9]+)", value, re.IGNORECASE)
+        return match[1] if match else value
 
     def check_source(source, allowed):
         cited = set(source.page_numbers)
@@ -97,13 +107,18 @@ def validate_schedule(raw_json, model, markdown):
 
     for hardware_set in schedule.hardware_sets:
         ref = hardware_set.hardware_set_ref
-        parent_pages = check_source(hardware_set.source, pages.keys())
-        if evidence[ref].heading_page not in parent_pages or SET_HEADING.findall(hardware_set.hardware_set_label) != [ref]:
+        item = evidence[ref]
+        allowed_pages = set(item["pages"]) if isinstance(item, dict) else set(pages)
+        heading_page = item["heading_page"] if isinstance(item, dict) else item.heading_page
+        parent_pages = check_source(hardware_set.source, allowed_pages)
+        if heading_page not in parent_pages or SET_HEADING.findall(hardware_set.hardware_set_label) != [ref]:
             raise ExtractionError("set_heading_citation_mismatch")
+        if isinstance(item, dict) and not set(item["required_pages"]) <= parent_pages:
+            raise ExtractionError("continuation_page_not_cited")
         for opening in hardware_set.openings:
             check_source(opening.source, parent_pages)
             refs = set(opening.hardware_set_refs)
-            if ref not in refs or not refs <= evidence.keys() or len(refs) != len(opening.hardware_set_refs):
+            if ref not in refs or not refs <= allowed_refs or len(refs) != len(opening.hardware_set_refs):
                 raise ExtractionError("invalid_opening_set_references")
         for group in hardware_set.opening_groups:
             check_source(group.source, parent_pages)
@@ -112,12 +127,25 @@ def validate_schedule(raw_json, model, markdown):
             if component.hardware_set_ref != ref:
                 raise ExtractionError("component_set_reference_mismatch")
 
-        item = evidence[hardware_set.hardware_set_ref]
-        if len(hardware_set.component_lines) < item.quantified_rows:
+        rows = item["quantified_rows"] if isinstance(item, dict) else item.quantified_rows
+        tags = set(item["opening_tags"]) if isinstance(item, dict) else item.opening_tags
+        groups = set(item["group_item_refs"]) if isinstance(item, dict) else item.group_item_refs
+        standalone = item.get("standalone", []) if isinstance(item, dict) else []
+        if len(hardware_set.component_lines) < rows + len(standalone):
             uncovered.add("component_lines")
-        if not item.opening_tags <= {opening.opening_tag for opening in hardware_set.openings}:
+        for page, quantity, label, detail in standalone:
+            if not any(component.quantity == quantity and page in component.source.page_numbers
+                       and label.casefold() in " ".join(filter(None, (
+                           component.component_description, component.product_specification,
+                           component.source.raw_text,
+                       ))).casefold()
+                       and (not detail or detail.casefold() in " ".join(filter(None, (
+                           component.product_specification, component.source.raw_text,
+                       ))).casefold()) for component in hardware_set.component_lines):
+                uncovered.add("standalone_components")
+        if not tags <= {opening.opening_tag for opening in hardware_set.openings}:
             uncovered.add("openings")
-        if not item.group_item_refs <= {group.item_ref for group in hardware_set.opening_groups}:
+        if not groups <= {group_ref(group.item_ref) for group in hardware_set.opening_groups}:
             uncovered.add("opening_groups")
     if uncovered:
         raise ExtractionError(f"extraction_coverage_mismatch:{','.join(sorted(uncovered))}")
