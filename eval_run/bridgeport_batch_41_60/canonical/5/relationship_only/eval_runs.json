@@ -1,0 +1,52 @@
+[
+  {
+    "eval_run_id": "v1-4c010f0f28b75dd0fe11",
+    "timestamp_utc": "2026-12-29T21:58:55+00:00",
+    "evaluator_version": "1.0.0",
+    "contract_schema_version": "1.0.0",
+    "normalization": {
+      "collapse_whitespace": true,
+      "numeric_equivalence": true,
+      "unordered_set_refs": true,
+      "casefold_fields": [],
+      "convert_dimension_units": false
+    },
+    "projects": [
+      {
+        "project_id": "bridgeport",
+        "semantic_status": "complete",
+        "gold": {
+          "path": "/Users/athens/devin/div8-02/eval_run/bridgeport_batch_41_60/canonical/artifacts/gold_scoped.json",
+          "sha256": "76f0444ef9867edeab1b517ed47470a0f0bf8f3c9c9eccb37ea1dd0f55c12da7",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "contract_valid": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "issues": []
+        },
+        "predicted": {
+          "path": "/Users/athens/devin/div8-02/eval_run/bridgeport_batch_41_60/canonical/artifacts/pred_5.json",
+          "sha256": "a8ade9332b8924aa46f348ad7a6d0a8daa1db206b512ba8394671ea030d6a723",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "contract_valid": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "issues": []
+        },
+        "pdf_page_count": 49,
+        "metadata": {
+          "prediction_run_id": "bridgeport_batch_5_resume_20261229",
+          "gold_dataset_version": "40ddb40038f84422399938540229124406a8b43133a33d17e5a45b5bc30f6d71",
+          "model": "gpt-6.2-sol",
+          "prompt_version": "1.0.0",
+          "schema_version": "1.0.0",
+          "notes": "Post-normalization V1 rule 1.0.0; original prediction SHA-256: be8ccd3086276651adb59a9a1db688e27875340333507f153a732e2a45f44f59. No gold or canonical JSON was used in model inference."
+        }
+      }
+    ],
+    "matching_mode": "relationship_only",
+    "matching_diagnostic_version": "1.0.0"
+  }
+]

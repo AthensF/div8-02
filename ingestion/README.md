@@ -131,5 +131,8 @@ dbt build --project-dir dbt --profiles-dir dbt --select document_markdown_pages 
   nearby fragments. For example, page 3 splits `EXTERIOR` across table
   columns. The pilot does not repair or interpret these fragments.
 
+To run the next phase on a landed conversion, see the
+[semantic extraction runbook](../semantic_extraction/README.md).
+
 Review the PyMuPDF/MuPDF AGPL or commercial licensing before using
 the toolchain in a proprietary deployment.

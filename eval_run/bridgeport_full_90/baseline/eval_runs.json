@@ -1,0 +1,50 @@
+[
+  {
+    "eval_run_id": "v1-91b47c8baed63f24a8ea",
+    "timestamp_utc": "2026-12-30T00:24:47+00:00",
+    "evaluator_version": "1.0.0",
+    "contract_schema_version": "1.0.0",
+    "normalization": {
+      "collapse_whitespace": true,
+      "numeric_equivalence": true,
+      "unordered_set_refs": true,
+      "casefold_fields": [],
+      "convert_dimension_units": false
+    },
+    "projects": [
+      {
+        "project_id": "bridgeport",
+        "semantic_status": "complete",
+        "gold": {
+          "path": "/Users/athens/devin/div8-02/eval_run/bridgeport_full_90/artifacts/gold_full.json",
+          "sha256": "23b821b5fbe3833667ffedc29dbf61566747e38a28d211cbd0bf519f8105e9cf",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "contract_valid": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "issues": []
+        },
+        "predicted": {
+          "path": "/Users/athens/devin/div8-02/eval_run/bridgeport_full_90/artifacts/pred_full.json",
+          "sha256": "9586adafc4ba4cf5e9d12b52346bc727bbe5b6944c2e5c3ecc8f6639d09e50e6",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "contract_valid": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "issues": []
+        },
+        "pdf_page_count": 49,
+        "metadata": {
+          "prediction_run_id": "bridgeport_document_20_resume_1908_20261229",
+          "gold_dataset_version": "40ddb40038f84422399938540229124406a8b43133a33d17e5a45b5bc30f6d71",
+          "model": "gpt-6.2-sol",
+          "prompt_version": "1.0.0",
+          "schema_version": "1.0.0",
+          "notes": "Retrospective offline evaluation; canonical rule 1.0.0. Predictions came only from the verified published raw document."
+        }
+      }
+    ]
+  }
+]

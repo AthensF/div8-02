@@ -1,0 +1,328 @@
+{
+  "source_commit": "78e9902",
+  "full_gold_sha256": "40ddb40038f84422399938540229124406a8b43133a33d17e5a45b5bc30f6d71",
+  "scoped_gold_sha256": "378ff85377a441df55767331032c40e241abc34564aeaf1d11d5f0c30397a623",
+  "set_refs": [
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "58",
+    "59",
+    "60"
+  ],
+  "assignments": {
+    "2": {
+      "gold": 201,
+      "predicted": 201,
+      "detected": 200,
+      "detection_precision": 0.9950248756218906,
+      "detection_recall": 0.9950248756218906,
+      "detection_f1": 0.9950248756218906,
+      "assignment_assessed": 200,
+      "correct_assignments": 200,
+      "assignment_accuracy": 1.0,
+      "end_to_end_assigned_recall": 0.9950248756218906,
+      "ambiguous_tags": [],
+      "moved": [],
+      "missing_tags": [
+        "P647."
+      ],
+      "unexpected_tags": [
+        "P647"
+      ]
+    },
+    "5": {
+      "gold": 201,
+      "predicted": 201,
+      "detected": 201,
+      "detection_precision": 1.0,
+      "detection_recall": 1.0,
+      "detection_f1": 1.0,
+      "assignment_assessed": 201,
+      "correct_assignments": 201,
+      "assignment_accuracy": 1.0,
+      "end_to_end_assigned_recall": 1.0,
+      "ambiguous_tags": [],
+      "moved": [],
+      "missing_tags": [],
+      "unexpected_tags": []
+    },
+    "10": {
+      "gold": 201,
+      "predicted": 201,
+      "detected": 201,
+      "detection_precision": 1.0,
+      "detection_recall": 1.0,
+      "detection_f1": 1.0,
+      "assignment_assessed": 201,
+      "correct_assignments": 201,
+      "assignment_accuracy": 1.0,
+      "end_to_end_assigned_recall": 1.0,
+      "ambiguous_tags": [],
+      "moved": [],
+      "missing_tags": [],
+      "unexpected_tags": []
+    },
+    "20": {
+      "gold": 201,
+      "predicted": 201,
+      "detected": 201,
+      "detection_precision": 1.0,
+      "detection_recall": 1.0,
+      "detection_f1": 1.0,
+      "assignment_assessed": 201,
+      "correct_assignments": 201,
+      "assignment_accuracy": 1.0,
+      "end_to_end_assigned_recall": 1.0,
+      "ambiguous_tags": [],
+      "moved": [],
+      "missing_tags": [],
+      "unexpected_tags": []
+    }
+  },
+  "usage": {
+    "2": {
+      "calls": 10,
+      "usage": {
+        "input_tokens": 132654,
+        "cached_input_tokens": 19968,
+        "output_tokens": 46913,
+        "reasoning_output_tokens": 0
+      },
+      "raw_json_bytes": 150047,
+      "validated_json_bytes": 150057,
+      "provider_seconds": 965.287,
+      "slowest_batch_seconds": 287.454,
+      "attempt_wall_seconds": [
+        1091.388,
+        115.552
+      ],
+      "first_attempt_failures": [
+        {
+          "refs": [
+            "53",
+            "54"
+          ],
+          "error": "extraction_coverage_mismatch:opening_groups"
+        },
+        {
+          "refs": [
+            "55",
+            "56"
+          ],
+          "error": "extraction_coverage_mismatch:opening_groups"
+        },
+        {
+          "refs": [
+            "59",
+            "60"
+          ],
+          "error": "extraction_coverage_mismatch:component_lines,standalone_components"
+        }
+      ]
+    },
+    "5": {
+      "calls": 4,
+      "usage": {
+        "input_tokens": 59834,
+        "cached_input_tokens": 0,
+        "output_tokens": 46906,
+        "reasoning_output_tokens": 0
+      },
+      "raw_json_bytes": 150243,
+      "validated_json_bytes": 150247,
+      "provider_seconds": 958.941,
+      "slowest_batch_seconds": 422.283,
+      "attempt_wall_seconds": [
+        301.445,
+        786.549
+      ],
+      "first_attempt_failures": [
+        {
+          "refs": [
+            "51",
+            "52",
+            "53",
+            "54",
+            "55"
+          ],
+          "error": "codex_usage_limit"
+        },
+        {
+          "refs": [
+            "56",
+            "57",
+            "58",
+            "59",
+            "60"
+          ],
+          "error": "provider_shared_failure_blocked"
+        }
+      ]
+    },
+    "10": {
+      "calls": 2,
+      "usage": {
+        "input_tokens": 35569,
+        "cached_input_tokens": 0,
+        "output_tokens": 48294,
+        "reasoning_output_tokens": 52
+      },
+      "raw_json_bytes": 155762,
+      "validated_json_bytes": 155764,
+      "provider_seconds": 973.148,
+      "slowest_batch_seconds": 744.899,
+      "attempt_wall_seconds": [
+        1024.839
+      ],
+      "first_attempt_failures": []
+    },
+    "20": {
+      "calls": 1,
+      "usage": {
+        "input_tokens": 23425,
+        "cached_input_tokens": 0,
+        "output_tokens": 48249,
+        "reasoning_output_tokens": 58
+      },
+      "raw_json_bytes": 155520,
+      "validated_json_bytes": 155502,
+      "provider_seconds": 968.704,
+      "slowest_batch_seconds": 968.704,
+      "attempt_wall_seconds": [
+        1007.728
+      ],
+      "first_attempt_failures": []
+    }
+  },
+  "collisions": {
+    "2": [],
+    "5": [],
+    "10": [],
+    "20": []
+  },
+  "continuations": {
+    "2": {
+      "set_55_pages": [
+        30,
+        31
+      ],
+      "page_31_threshold": true,
+      "set_59_pages": [
+        33,
+        34
+      ],
+      "set_60_pages": [
+        35,
+        36
+      ]
+    },
+    "5": {
+      "set_55_pages": [
+        30,
+        31
+      ],
+      "page_31_threshold": true,
+      "set_59_pages": [
+        33,
+        34
+      ],
+      "set_60_pages": [
+        35,
+        36
+      ]
+    },
+    "10": {
+      "set_55_pages": [
+        30,
+        31
+      ],
+      "page_31_threshold": true,
+      "set_59_pages": [
+        33,
+        34
+      ],
+      "set_60_pages": [
+        35,
+        36
+      ]
+    },
+    "20": {
+      "set_55_pages": [
+        30,
+        31
+      ],
+      "page_31_threshold": true,
+      "set_59_pages": [
+        33,
+        34
+      ],
+      "set_60_pages": [
+        35,
+        36
+      ]
+    }
+  },
+  "experiments": {
+    "2": {
+      "run_ids": [
+        "bridgeport_batch_2_20261229",
+        "bridgeport_batch_2_revalidate_20261229"
+      ],
+      "artifact_sha256": "888dd81493b5396571a8e0b30773ff5d50ad04d82da79fc63b71822279e8634f",
+      "artifact_path_local_only": "/Users/athens/devin/div8-02/.div8/semantic/f2f69c6aee19b3e830e33c33e7338a6fce4323a1b01d9574d30760db4fd32eca/hardware_schedule.json",
+      "source_markdown_sha256": "dd0453f1de9a8c70b884b5bedd6ff9c3ad257f6e75eb1cf563b822e3683242f5",
+      "model": "gpt-6.2-sol",
+      "prompt_version": "1.0.0",
+      "schema_version": "1.0.0"
+    },
+    "5": {
+      "run_ids": [
+        "bridgeport_batch_5_20261229",
+        "bridgeport_batch_5_resume_20261229"
+      ],
+      "artifact_sha256": "be8ccd3086276651adb59a9a1db688e27875340333507f153a732e2a45f44f59",
+      "artifact_path_local_only": "/Users/athens/devin/div8-02/.div8/semantic/ad972246f19bce2f9b6b0bd4b1b2011c5ccd073bf64fac461af3d1b35103b1da/hardware_schedule.json",
+      "source_markdown_sha256": "dd0453f1de9a8c70b884b5bedd6ff9c3ad257f6e75eb1cf563b822e3683242f5",
+      "model": "gpt-6.2-sol",
+      "prompt_version": "1.0.0",
+      "schema_version": "1.0.0"
+    },
+    "10": {
+      "run_ids": [
+        "bridgeport_batch_10_20261229"
+      ],
+      "artifact_sha256": "fa3038a54300448321cc82d94675d83be0916815d4f787dec85b444400a58764",
+      "artifact_path_local_only": "/Users/athens/devin/div8-02/.div8/semantic/5aa23c0f934dcda32c8e4edfc1fab830c4a5fae3dfc9d338359550651498879a/hardware_schedule.json",
+      "source_markdown_sha256": "dd0453f1de9a8c70b884b5bedd6ff9c3ad257f6e75eb1cf563b822e3683242f5",
+      "model": "gpt-6.2-sol",
+      "prompt_version": "1.0.0",
+      "schema_version": "1.0.0"
+    },
+    "20": {
+      "run_ids": [
+        "bridgeport_batch_20_20261229"
+      ],
+      "artifact_sha256": "cde8ea18736f350ba663d86cd3250d5db4fe349379d1d28a60e49eeb522c0ae1",
+      "artifact_path_local_only": "/Users/athens/devin/div8-02/.div8/semantic/c6debb67ea034213348119afe444543458b6ebb69a4548728c0db105ac258d22/hardware_schedule.json",
+      "source_markdown_sha256": "dd0453f1de9a8c70b884b5bedd6ff9c3ad257f6e75eb1cf563b822e3683242f5",
+      "model": "gpt-6.2-sol",
+      "prompt_version": "1.0.0",
+      "schema_version": "1.0.0"
+    }
+  }
+}
