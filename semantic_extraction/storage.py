@@ -1,5 +1,7 @@
 """Stage JSON artifacts and MERGE metadata in the configured Snowflake schema."""
 
+import re
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -19,6 +21,7 @@ BATCH_REGISTRY_NAME = "SEMANTIC_EXTRACTION_BATCH_REGISTRY"
 BATCH_REGISTRY = f"{NAMESPACE}.{BATCH_REGISTRY_NAME}"
 STAGE_COMMENT = "Semantic extraction: validated JSON artifacts"
 REGISTRY_COMMENT = "Semantic extraction: one row per extraction attempt"
+STAGE_FILE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*\.json")
 
 REGISTRY_COLUMNS = (
     "extraction_id", "markdown_conversion_id", "airflow_run_id", "project_id", "document_id",
@@ -78,6 +81,38 @@ class SnowflakeStore:
 
     def preflight(self, *, require):
         _check_objects(self.cursor, require)
+
+    def upload_stage_file(self, directory, filename, payload):
+        """PUT one immutable JSON file below the extraction stage and verify its bytes."""
+        if (not isinstance(directory, str) or not directory.startswith(f"{STAGE}/")
+                or not STAGE_FILE_NAME.fullmatch(filename)):
+            raise ExtractionError("invalid_stage_file_path")
+        self.preflight(require=True)
+        with BytesIO(payload) as stream:
+            self.cursor.execute(
+                f"put file:///upload/{filename} {directory}/ "
+                "auto_compress=false overwrite=false",
+                file_stream=stream,
+            )
+            result = _rows(self.cursor)
+        if len(result) != 1 or result[0]["status"].upper() not in {"UPLOADED", "SKIPPED"}:
+            raise ExtractionError("semantic_stage_file_upload_failed")
+        path = f"{directory}/{filename}"
+        self.verify_stage_file(path, filename, digest(payload))
+        return path
+
+    def verify_stage_file(self, path, filename, expected_sha256):
+        if (not isinstance(path, str) or not path.startswith(f"{STAGE}/")
+                or not conversion_id_valid(expected_sha256)
+                or not STAGE_FILE_NAME.fullmatch(filename)):
+            raise ExtractionError("invalid_stage_file_path")
+        self.cursor.execute(f"list {path}")
+        if len(self.cursor.fetchall()) != 1:
+            raise ExtractionError("semantic_stage_file_not_found")
+        staged = _get_file(self.cursor, path, filename)
+        if digest(staged) != expected_sha256:
+            raise ExtractionError("staged_file_hash_mismatch")
+        return staged
 
     def batch_preflight(self):
         self.preflight(require=True)

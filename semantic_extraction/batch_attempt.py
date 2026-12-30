@@ -66,7 +66,11 @@ class BatchRun(Attempt):
         self.root.mkdir(exist_ok=True, mode=0o700)
         if (self.root / MANIFEST).exists():
             record = self.manifest()
-            if any(record.get(key) != value for key, value in config.items()):
+            legacy = (record.get("mode") == "document"
+                      and record.get("batch_size_policy_version") is None
+                      and config.get("batch_size_source") == "explicit")
+            if any(record.get(key) != value for key, value in config.items()
+                   if not legacy or key not in {"batch_size_policy_version", "batch_size_source"}):
                 raise ExtractionError("run_config_changed_use_new_run")
             for name, key in ((CONTEXT, "markdown_sha256"), (TEMPLATE, "prompt_template_sha256"),
                               (SCHEMA, "schema_sha256")):
@@ -87,6 +91,8 @@ class BatchRun(Attempt):
             "provider_settings": {"cli": settings, "strategy": "hardware_set_batches",
                                   "batch_size": config["batch_size"], "mode": config["mode"],
                                   "resume_from_run_id": config["resume_from_run_id"],
+                                  "batch_size_policy_version": config.get("batch_size_policy_version"),
+                                  "batch_size_source": config.get("batch_size_source"),
                                   "validation_version": VERSION},
         }
         for name, data in ((CONTEXT, source), (TEMPLATE, template), (SCHEMA, schema)):

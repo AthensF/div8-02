@@ -1,0 +1,388 @@
+{
+  "rules_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "input_sha256": "3ed20d92bb63fb84b6a4804e3c99a8083ebfde3fe7324149cb2551e1db2ceb45",
+  "canonical_sha256": "9586adafc4ba4cf5e9d12b52346bc727bbe5b6944c2e5c3ecc8f6639d09e50e6",
+  "derivation_id": "ab6af04bc3c29dd58a34e8f0400d6074d9f922dbfac4a1463d798f7c97685ffa",
+  "candidates": [
+    {
+      "json_path": "/hardware_sets/53/opening_groups/0/item_ref",
+      "hardware_set_ref": "54",
+      "status": "transformed",
+      "original": "Item #150",
+      "canonical": "150",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/53/opening_groups/1/item_ref",
+      "hardware_set_ref": "54",
+      "status": "transformed",
+      "original": "Item #151",
+      "canonical": "151",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/53/opening_groups/2/item_ref",
+      "hardware_set_ref": "54",
+      "status": "transformed",
+      "original": "Item #153",
+      "canonical": "153",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/53/opening_groups/3/item_ref",
+      "hardware_set_ref": "54",
+      "status": "transformed",
+      "original": "Item #155",
+      "canonical": "155",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/53/opening_groups/4/item_ref",
+      "hardware_set_ref": "54",
+      "status": "transformed",
+      "original": "Item #157",
+      "canonical": "157",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/53/opening_groups/5/item_ref",
+      "hardware_set_ref": "54",
+      "status": "transformed",
+      "original": "Item #160",
+      "canonical": "160",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/0/item_ref",
+      "hardware_set_ref": "55",
+      "status": "transformed",
+      "original": "Item #162",
+      "canonical": "162",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/1/item_ref",
+      "hardware_set_ref": "55",
+      "status": "transformed",
+      "original": "Item #163",
+      "canonical": "163",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/2/item_ref",
+      "hardware_set_ref": "55",
+      "status": "transformed",
+      "original": "Item #164",
+      "canonical": "164",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/3/item_ref",
+      "hardware_set_ref": "55",
+      "status": "transformed",
+      "original": "Item #165",
+      "canonical": "165",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/4/item_ref",
+      "hardware_set_ref": "55",
+      "status": "transformed",
+      "original": "Item #166",
+      "canonical": "166",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/5/item_ref",
+      "hardware_set_ref": "55",
+      "status": "transformed",
+      "original": "Item #167",
+      "canonical": "167",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/6/item_ref",
+      "hardware_set_ref": "55",
+      "status": "transformed",
+      "original": "Item #168",
+      "canonical": "168",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/7/item_ref",
+      "hardware_set_ref": "55",
+      "status": "transformed",
+      "original": "Item #169",
+      "canonical": "169",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/8/item_ref",
+      "hardware_set_ref": "55",
+      "status": "transformed",
+      "original": "Item #170",
+      "canonical": "170",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/9/item_ref",
+      "hardware_set_ref": "55",
+      "status": "transformed",
+      "original": "Item #171",
+      "canonical": "171",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/10/item_ref",
+      "hardware_set_ref": "55",
+      "status": "transformed",
+      "original": "Item #180",
+      "canonical": "180",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/11/item_ref",
+      "hardware_set_ref": "55",
+      "status": "transformed",
+      "original": "Item #181",
+      "canonical": "181",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/12/item_ref",
+      "hardware_set_ref": "55",
+      "status": "transformed",
+      "original": "Item #190",
+      "canonical": "190",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/13/item_ref",
+      "hardware_set_ref": "55",
+      "status": "transformed",
+      "original": "Item #191",
+      "canonical": "191",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/84/opening_groups/0/item_ref",
+      "hardware_set_ref": "85",
+      "status": "transformed",
+      "original": "Item #447",
+      "canonical": "447",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/85/opening_groups/0/item_ref",
+      "hardware_set_ref": "86",
+      "status": "transformed",
+      "original": "Item #448",
+      "canonical": "448",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/86/opening_groups/0/item_ref",
+      "hardware_set_ref": "87",
+      "status": "transformed",
+      "original": "Item #449",
+      "canonical": "449",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/87/opening_groups/0/item_ref",
+      "hardware_set_ref": "88",
+      "status": "transformed",
+      "original": "Item #450",
+      "canonical": "450",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/88/opening_groups/0/item_ref",
+      "hardware_set_ref": "89",
+      "status": "unrecognized",
+      "original": "Item #451\nItem #452",
+      "canonical": "Item #451\nItem #452",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/89/opening_groups/0/item_ref",
+      "hardware_set_ref": "90",
+      "status": "unrecognized",
+      "original": "Heading #90",
+      "canonical": "Heading #90",
+      "rule_id": "opening_group.item_ref.printed_item"
+    }
+  ],
+  "transformations": [
+    {
+      "json_path": "/hardware_sets/53/opening_groups/0/item_ref",
+      "hardware_set_ref": "54",
+      "before": "Item #150",
+      "after": "150",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/53/opening_groups/1/item_ref",
+      "hardware_set_ref": "54",
+      "before": "Item #151",
+      "after": "151",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/53/opening_groups/2/item_ref",
+      "hardware_set_ref": "54",
+      "before": "Item #153",
+      "after": "153",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/53/opening_groups/3/item_ref",
+      "hardware_set_ref": "54",
+      "before": "Item #155",
+      "after": "155",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/53/opening_groups/4/item_ref",
+      "hardware_set_ref": "54",
+      "before": "Item #157",
+      "after": "157",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/53/opening_groups/5/item_ref",
+      "hardware_set_ref": "54",
+      "before": "Item #160",
+      "after": "160",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/0/item_ref",
+      "hardware_set_ref": "55",
+      "before": "Item #162",
+      "after": "162",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/1/item_ref",
+      "hardware_set_ref": "55",
+      "before": "Item #163",
+      "after": "163",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/2/item_ref",
+      "hardware_set_ref": "55",
+      "before": "Item #164",
+      "after": "164",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/3/item_ref",
+      "hardware_set_ref": "55",
+      "before": "Item #165",
+      "after": "165",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/4/item_ref",
+      "hardware_set_ref": "55",
+      "before": "Item #166",
+      "after": "166",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/5/item_ref",
+      "hardware_set_ref": "55",
+      "before": "Item #167",
+      "after": "167",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/6/item_ref",
+      "hardware_set_ref": "55",
+      "before": "Item #168",
+      "after": "168",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/7/item_ref",
+      "hardware_set_ref": "55",
+      "before": "Item #169",
+      "after": "169",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/8/item_ref",
+      "hardware_set_ref": "55",
+      "before": "Item #170",
+      "after": "170",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/9/item_ref",
+      "hardware_set_ref": "55",
+      "before": "Item #171",
+      "after": "171",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/10/item_ref",
+      "hardware_set_ref": "55",
+      "before": "Item #180",
+      "after": "180",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/11/item_ref",
+      "hardware_set_ref": "55",
+      "before": "Item #181",
+      "after": "181",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/12/item_ref",
+      "hardware_set_ref": "55",
+      "before": "Item #190",
+      "after": "190",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/54/opening_groups/13/item_ref",
+      "hardware_set_ref": "55",
+      "before": "Item #191",
+      "after": "191",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/84/opening_groups/0/item_ref",
+      "hardware_set_ref": "85",
+      "before": "Item #447",
+      "after": "447",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/85/opening_groups/0/item_ref",
+      "hardware_set_ref": "86",
+      "before": "Item #448",
+      "after": "448",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/86/opening_groups/0/item_ref",
+      "hardware_set_ref": "87",
+      "before": "Item #449",
+      "after": "449",
+      "rule_id": "opening_group.item_ref.printed_item"
+    },
+    {
+      "json_path": "/hardware_sets/87/opening_groups/0/item_ref",
+      "hardware_set_ref": "88",
+      "before": "Item #450",
+      "after": "450",
+      "rule_id": "opening_group.item_ref.printed_item"
+    }
+  ],
+  "collisions": []
+}

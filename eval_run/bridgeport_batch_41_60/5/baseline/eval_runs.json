@@ -1,0 +1,50 @@
+[
+  {
+    "eval_run_id": "v1-d7b14a605bdc90a62a49",
+    "timestamp_utc": "2026-12-29T21:35:28+00:00",
+    "evaluator_version": "1.0.0",
+    "contract_schema_version": "1.0.0",
+    "normalization": {
+      "collapse_whitespace": true,
+      "numeric_equivalence": true,
+      "unordered_set_refs": true,
+      "casefold_fields": [],
+      "convert_dimension_units": false
+    },
+    "projects": [
+      {
+        "project_id": "bridgeport",
+        "semantic_status": "complete",
+        "gold": {
+          "path": "/Users/athens/devin/div8-02/eval_run/bridgeport_batch_41_60/gold_scoped.json",
+          "sha256": "378ff85377a441df55767331032c40e241abc34564aeaf1d11d5f0c30397a623",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "contract_valid": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "issues": []
+        },
+        "predicted": {
+          "path": "/Users/athens/devin/div8-02/.div8/semantic/ad972246f19bce2f9b6b0bd4b1b2011c5ccd073bf64fac461af3d1b35103b1da/hardware_schedule.json",
+          "sha256": "be8ccd3086276651adb59a9a1db688e27875340333507f153a732e2a45f44f59",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "contract_valid": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "issues": []
+        },
+        "pdf_page_count": 49,
+        "metadata": {
+          "prediction_run_id": "bridgeport_batch_5_resume_20261229",
+          "gold_dataset_version": "40ddb40038f84422399938540229124406a8b43133a33d17e5a45b5bc30f6d71",
+          "model": "gpt-6.2-sol",
+          "prompt_version": "1.0.0",
+          "schema_version": "1.0.0",
+          "notes": "Independent 20-set experiment; no gold data in model input."
+        }
+      }
+    ]
+  }
+]

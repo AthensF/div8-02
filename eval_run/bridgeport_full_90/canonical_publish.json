@@ -1,0 +1,32 @@
+{
+  "verified": true,
+  "stage_directory": "@BOOTCAMP.STUDENT_MOMO98_DIV8.SEMANTIC_EXTRACTION_STAGE/bridgeport/4e544be1d0b52b63cd710162b6f3566b0d18b8fd56545cf4c990b9e674de4092/1.0.0/1.0.0/b630e9084d1fb9568f2721a606ade4af12a774df4378518478a7f89a7b55fb7f/canonical/1.0.0/9586adafc4ba4cf5e9d12b52346bc727bbe5b6944c2e5c3ecc8f6639d09e50e6",
+  "stage_path": "@BOOTCAMP.STUDENT_MOMO98_DIV8.SEMANTIC_EXTRACTION_STAGE/bridgeport/4e544be1d0b52b63cd710162b6f3566b0d18b8fd56545cf4c990b9e674de4092/1.0.0/1.0.0/b630e9084d1fb9568f2721a606ade4af12a774df4378518478a7f89a7b55fb7f/canonical/1.0.0/9586adafc4ba4cf5e9d12b52346bc727bbe5b6944c2e5c3ecc8f6639d09e50e6/hardware_schedule.json",
+  "artifact_sha256": "9586adafc4ba4cf5e9d12b52346bc727bbe5b6944c2e5c3ecc8f6639d09e50e6",
+  "lineage_stage_path": "@BOOTCAMP.STUDENT_MOMO98_DIV8.SEMANTIC_EXTRACTION_STAGE/bridgeport/4e544be1d0b52b63cd710162b6f3566b0d18b8fd56545cf4c990b9e674de4092/1.0.0/1.0.0/b630e9084d1fb9568f2721a606ade4af12a774df4378518478a7f89a7b55fb7f/canonical/1.0.0/9586adafc4ba4cf5e9d12b52346bc727bbe5b6944c2e5c3ecc8f6639d09e50e6/lineage.json",
+  "lineage_sha256": "b66fa29b284d012530f7e4d735ce0ba485a304caeb4caca7f19800b7851d31d8",
+  "rules_version": "1.0.0",
+  "raw_parent": {
+    "stage_path": "@BOOTCAMP.STUDENT_MOMO98_DIV8.SEMANTIC_EXTRACTION_STAGE/bridgeport/4e544be1d0b52b63cd710162b6f3566b0d18b8fd56545cf4c990b9e674de4092/1.0.0/1.0.0/b630e9084d1fb9568f2721a606ade4af12a774df4378518478a7f89a7b55fb7f/hardware_schedule.json",
+    "artifact_sha256": "3ed20d92bb63fb84b6a4804e3c99a8083ebfde3fe7324149cb2551e1db2ceb45",
+    "extraction_id": "b630e9084d1fb9568f2721a606ade4af12a774df4378518478a7f89a7b55fb7f",
+    "airflow_run_id": "bridgeport_document_20_resume_1908_20261229",
+    "markdown_conversion_id": "4e544be1d0b52b63cd710162b6f3566b0d18b8fd56545cf4c990b9e674de4092",
+    "prompt_version": "1.0.0",
+    "schema_version": "1.0.0",
+    "provider": "codex_cli",
+    "model": "gpt-6.2-sol",
+    "batch_size": 20,
+    "batch_size_policy_version": "bridgeport-document-v1",
+    "finished_at": "2026-12-30T00:22:28.083856+00:00"
+  },
+  "normalization": {
+    "source_sha256": "3ed20d92bb63fb84b6a4804e3c99a8083ebfde3fe7324149cb2551e1db2ceb45",
+    "canonical_sha256": "9586adafc4ba4cf5e9d12b52346bc727bbe5b6944c2e5c3ecc8f6639d09e50e6",
+    "derivation_id": "ab6af04bc3c29dd58a34e8f0400d6074d9f922dbfac4a1463d798f7c97685ffa",
+    "transformed": 24,
+    "already_canonical": 0,
+    "unrecognized": 2
+  },
+  "hardware_set_count": 90
+}
