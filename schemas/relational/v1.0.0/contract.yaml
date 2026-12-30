@@ -1,0 +1,233 @@
+# ============================================================================
+# V1 Relational Schema Contract — machine-readable mapping & validation rules
+#
+# Authority split: SQL DDL files own the physical column definitions; this
+# file owns mapping and validation semantics. It deliberately does NOT
+# restate every column — see the numbered .sql files for physical structure.
+# ============================================================================
+
+contract:
+  name: div8_relational_schema
+  version: "1.0.0"
+  status: proposed
+
+compatibility:
+  # Extraction artifacts must validate against one of these Pydantic schema
+  # versions before relationalisation.
+  extraction_schema_versions: ["1.0.0"]
+  # Canonical artifacts may additionally carry these rules versions.
+  normalization_rules_versions: ["1.0.0"]
+
+storage:
+  pattern: stage_and_pointer
+  # Artifact bytes live only in a Snowflake stage; the registry row points at
+  # them. Persistent payload duplication into a table column is prohibited.
+  payload_column: prohibited
+
+tables:
+  EXTRACTION_ARTIFACT_REGISTRY:
+    role: artifact_registry
+    ddl: 01_artifact_registry.sql
+    grain: one row per immutable artifact
+    primary_key: [artifact_id]
+    foreign_keys:
+      - columns: [parent_artifact_id]
+        references: EXTRACTION_ARTIFACT_REGISTRY(artifact_id)
+        note: canonical -> raw parent; null for raw artifacts
+    discriminators:
+      artifact_kind: [raw, canonical]
+      source_kind: [document, experiment, fixture_gold, fixture_prediction]
+    lineage_columns: [artifact_sha256, raw_artifact_sha256, artifact_bytes,
+                      extraction_schema_version, rules_version,
+                      markdown_conversion_id, extraction_id, airflow_run_id,
+                      prompt_version, provider, model, registered_by,
+                      registered_at]
+    notes: >
+      prompt_version/provider/model are lineage only — no contract rule,
+      model or test may branch on them.
+
+  RELATIONALISATION_RUN:
+    role: operational_run
+    ddl: 02_relationalisation_run.sql
+    grain: one row per relationalisation run
+    primary_key: [run_id]
+    foreign_keys:
+      - columns: [artifact_id]
+        references: EXTRACTION_ARTIFACT_REGISTRY(artifact_id)
+    structural_metadata:
+      input_counts: [input_hw_set_count, input_opening_count,
+                     input_opening_group_count, input_component_line_count]
+      output_counts: [output_hw_set_rows, output_opening_rows,
+                      output_opening_group_rows, output_component_line_rows]
+      semantics: structural and operational metadata, not extracted domain facts
+    code_lineage: [relational_schema_version, git_sha, dbt_invocation_id, runner]
+
+  RAW_HW_SETS:
+    role: raw_entity
+    ddl: 03_raw_hw_sets.sql
+    grain: one row per hardware set occurrence per artifact
+    source_entity_path: /hardware_sets/{set_ordinal}
+    primary_key: [artifact_id, source_json_path]
+    business_key: [artifact_id, hardware_set_ref]
+    foreign_keys:
+      - columns: [artifact_id]
+        references: EXTRACTION_ARTIFACT_REGISTRY(artifact_id)
+      - columns: [run_id]
+        references: RELATIONALISATION_RUN(run_id)
+    field_mapping:
+      # All columns not listed map 1:1 to same-named V1 leaf fields, verbatim.
+      source_page_numbers: source.page_numbers   # array verbatim, order preserved
+      source_raw_text: source.raw_text
+    structural_derivations:
+      source_json_path: RFC 6901 pointer to the entity object
+      set_ordinal: zero-based index within /hardware_sets
+
+  RAW_OPENINGS:
+    role: raw_entity
+    ddl: 04_raw_openings.sql
+    grain: one row per tagged opening occurrence per artifact
+    source_entity_path: /hardware_sets/{set_ordinal}/openings/{opening_ordinal}
+    primary_key: [artifact_id, source_json_path]
+    business_key: [artifact_id, opening_tag]
+    foreign_keys:
+      - columns: [artifact_id]
+        references: EXTRACTION_ARTIFACT_REGISTRY(artifact_id)
+      - columns: [run_id]
+        references: RELATIONALISATION_RUN(run_id)
+    field_mapping:
+      parent_hardware_set_ref: derived — hardware_set_ref of the enclosing
+        set; independent of the declared hardware_set_refs array
+      hardware_set_refs: hardware_set_refs    # array verbatim, order preserved
+      dim_width: dimensions.width
+      dim_leaf_widths: dimensions.leaf_widths  # array verbatim
+      dim_height: dimensions.height
+      dim_thickness: dimensions.thickness
+      dim_unit: dimensions.unit
+      dim_raw_text: dimensions.raw_text
+      source_page_numbers: source.page_numbers
+      source_raw_text: source.raw_text
+    structural_derivations:
+      source_json_path: RFC 6901 pointer to the entity object
+      opening_ordinal: zero-based index within the enclosing openings array
+
+  RAW_OPENING_GROUPS:
+    role: raw_entity
+    ddl: 05_raw_opening_groups.sql
+    grain: one row per opening group occurrence per artifact
+    source_entity_path: /hardware_sets/{set_ordinal}/opening_groups/{group_ordinal}
+    primary_key: [artifact_id, source_json_path]
+    business_key: [artifact_id, parent_hardware_set_ref, item_ref]
+    foreign_keys:
+      - columns: [artifact_id]
+        references: EXTRACTION_ARTIFACT_REGISTRY(artifact_id)
+      - columns: [run_id]
+        references: RELATIONALISATION_RUN(run_id)
+    field_mapping:
+      parent_hardware_set_ref: derived — hardware_set_ref of the enclosing set
+      item_ref: item_ref            # verbatim; never canonicalised here
+      dim_width: dimensions.width
+      dim_leaf_widths: dimensions.leaf_widths
+      dim_height: dimensions.height
+      dim_thickness: dimensions.thickness
+      dim_unit: dimensions.unit
+      dim_raw_text: dimensions.raw_text
+      source_page_numbers: source.page_numbers
+      source_raw_text: source.raw_text
+    structural_derivations:
+      source_json_path: RFC 6901 pointer to the entity object
+      group_ordinal: zero-based index within the enclosing opening_groups array
+
+  RAW_COMPONENT_LINES:
+    role: raw_entity
+    ddl: 06_raw_component_lines.sql
+    grain: one row per component line occurrence per artifact
+    source_entity_path: /hardware_sets/{set_ordinal}/component_lines/{line_ordinal}
+    primary_key: [artifact_id, source_json_path]
+    business_key: none  # lines have no natural key; ordinal/path is identity
+    foreign_keys:
+      - columns: [artifact_id]
+        references: EXTRACTION_ARTIFACT_REGISTRY(artifact_id)
+      - columns: [run_id]
+        references: RELATIONALISATION_RUN(run_id)
+    field_mapping:
+      parent_hardware_set_ref: derived — hardware_set_ref of the enclosing set
+      hardware_set_ref: hardware_set_ref  # declared field, verbatim; may
+        # disagree with parent_hardware_set_ref — preserved, not corrected
+      source_page_numbers: source.page_numbers
+      source_raw_text: source.raw_text
+    structural_derivations:
+      source_json_path: RFC 6901 pointer to the entity object
+      line_ordinal: zero-based index within the enclosing component_lines array
+
+lineage_requirements:
+  artifact_registry: [artifact_id, artifact_kind, source_kind,
+                      artifact_sha256, stage_path, registered_at]
+  every_raw_row: [artifact_id, artifact_sha256, run_id, source_json_path,
+                  entity_ordinal]
+  run: [run_id, artifact_id, artifact_sha256, relational_schema_version,
+        code_lineage, status, timestamps]
+
+permitted_transformations:
+  - Flattening nested arrays into rows (LATERAL FLATTEN or equivalent).
+  - Exploding the dimensions and source objects into columns.
+  - Generating source_json_path pointers and array ordinals.
+  - Deriving parent_hardware_set_ref from positional enclosure.
+  - Recording array cardinalities as RELATIONALISATION_RUN metadata.
+
+prohibited_transformations:
+  - Identifier canonicalisation (e.g. "Item #150" -> "150").
+  - Opening group expansion into openings.
+  - Missing quantity inference.
+  - Quantity basis inference.
+  - Component identity resolution.
+  - Business-key deduplication.
+  - Procurement quantity calculations (incl. quantity x opening count).
+  - Additional semantic classification.
+  - Calculated coverage metrics inside domain tables.
+
+validation_expectations:
+  # Implemented as dbt generic/singular tests; gold fixture is the first
+  # regression input.
+  - name: pk_uniqueness
+    check: (artifact_id, source_json_path) unique per raw table
+  - name: source_json_path_uniqueness
+    check: no two rows share a pointer within an artifact
+  - name: referential_integrity
+    check: artifact_id and run_id resolve; parent_hardware_set_ref resolves
+      to a RAW_HW_SETS.hardware_set_ref within the same artifact
+  - name: cardinality_reconciliation
+    check: RELATIONALISATION_RUN input_*_count equals output_*_rows per
+      entity kind, and output rows equal the source array lengths
+  - name: per_set_child_coverage
+    check: child row count per (artifact_id, parent_hardware_set_ref) equals
+      the source child array length
+  - name: value_reconciliation
+    check: field values equal source leaves, including preserved nulls
+      (no zero/empty-string substitution)
+  - name: array_ordering
+    check: "entity *_ordinal ordering reconstructs input array order"
+  - name: duplicate_preservation
+    check: duplicate business identifiers in the source appear as duplicate
+      rows; duplicates are surfaced, never removed
+  - name: json_reconstruction
+    check: where practical, ordering-aware reconstruction of the document
+      from raw rows is structurally equivalent to the staged JSON
+    severity: advisory
+  - name: declared_ref_mismatch
+    check: component hardware_set_ref != parent_hardware_set_ref and opening
+      parents missing from hardware_set_refs are surfaced as warnings
+    severity: warn  # extracted facts about the document, not load failures
+
+fixtures:
+  bridgeport_gold:
+    path: eval_set/bridgeport/v1.0_eval_bridgeport.json
+    sha256: 40ddb40038f84422399938540229124406a8b43133a33d17e5a45b5bc30f6d71
+    source_kind: fixture_gold
+    artifact_kind: raw
+    expected_counts:
+      hardware_sets: 90
+      openings: 426
+      opening_groups: 26
+      component_lines: 731
+    note: Fixture-specific regression expectations; never production
+      assumptions or model inputs.
