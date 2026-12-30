@@ -11,6 +11,8 @@ from .context import (
 from .validation import QUANTIFIED_ROW, source_coverage, validate_schedule, validate_shape
 
 VERSION = "1"
+DOCUMENT_BATCH_SIZE = 20
+DOCUMENT_BATCH_POLICY_VERSION = "bridgeport-document-v1"
 EXPERIMENT_REFS = tuple(str(n) for n in range(41, 61))
 PAGE_ONLY = re.compile(
     r"^\s*(?:<mark>Item\s*#[^<]*</mark>|<mark>Page\s+[0-9]+[^<]*</mark>|<!--.*?-->)?\s*$",
@@ -30,11 +32,13 @@ def parse_batch_conf(conf):
         raise ExtractionError("invalid_batch_config")
     if not conversion_id_valid(conf.get("markdown_conversion_id")):
         raise ExtractionError("invalid_markdown_conversion_id")
-    size = conf.get("batch_size")
+    mode = conf.get("mode")
+    if mode not in ("experiment", "document"):
+        raise ExtractionError("invalid_batch_mode")
+    explicit_size = "batch_size" in conf
+    size = conf["batch_size"] if explicit_size else DOCUMENT_BATCH_SIZE if mode == "document" else None
     if type(size) is not int or not 1 <= size <= 90:
         raise ExtractionError("invalid_batch_size")
-    if conf.get("mode") not in ("experiment", "document"):
-        raise ExtractionError("invalid_batch_mode")
     prompt, schema = conf.get("prompt_version", DEFAULT_VERSION), conf.get("schema_version", DEFAULT_VERSION)
     if prompt not in PROMPT_FILES or schema not in SCHEMAS:
         raise ExtractionError("unknown_extraction_version")
@@ -43,8 +47,12 @@ def parse_batch_conf(conf):
         raise ExtractionError("invalid_resume_run_id")
     if isinstance(resume, str) and not re.fullmatch(r"[A-Za-z0-9_.~:+-]{1,250}", resume):
         raise ExtractionError("invalid_resume_run_id")
-    return dict(markdown_conversion_id=conf["markdown_conversion_id"], batch_size=size, mode=conf["mode"],
-                prompt_version=prompt, schema_version=schema, resume_from_run_id=resume)
+    result = dict(markdown_conversion_id=conf["markdown_conversion_id"], batch_size=size, mode=mode,
+                  prompt_version=prompt, schema_version=schema, resume_from_run_id=resume)
+    if mode == "document":
+        result.update(batch_size_policy_version=DOCUMENT_BATCH_POLICY_VERSION,
+                      batch_size_source="explicit" if explicit_size else "document_default")
+    return result
 
 
 def split_sets(markdown):

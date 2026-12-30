@@ -98,16 +98,52 @@ the recovery outcomes in the local comparison:
   --recovery-run-id bridgeport_batch_5_resume_20261229
 ```
 
-**Provisional recommendation: five complete sets per batch** for a future
-full-document pilot. In this challenging excerpt, it validated after the
-account allowance reset, had a manageable 20,909-token maximum output per
-call, and avoided repeating two completed calls during recovery. Two sets
-spent substantially more input tokens and created ten attempts; ten and
-twenty sets had longer individual calls (up to 12.4 and 16.1 minutes), so a
-failure would lose more work. Total model-generation time was similar
-across sizes. This single 20-set window does not establish the best size
-for all 90 sets, and it does not justify automatically publishing a
-document; keep `batch_size` explicit.
+**Decision for the full-document run: 20 complete sets per batch.** The
+subsequent [canonical evaluation](../eval_run/bridgeport_batch_41_60/canonical/report.md)
+(`report.md` SHA-256
+`5cea327d13757966e352b9877b8ebcb4bf1912c03f223c547feb818d9849dd1a`)
+found 98.5% strict field accuracy excluding `source.raw_text` for size 20,
+versus 97.9% at size 10, 80.7% at size 5 and 77.0% at size 2. Entity
+coverage was complete except for one size-2 opening tag; the size-20 pilot
+used the fewest input tokens and succeeded on its first call. These are
+one-run observations, not a reliability estimate. A failed 20-set call
+would require a larger retry, so checkpoint and recovery controls remain
+important. The user approved 20 for the 90-set run and retrospective eval.
+Document mode resolves omitted `batch_size` to 20 under policy
+`bridgeport-document-v1`, while an explicit positive size overrides it;
+experiment mode still requires an explicit size. The resolved size and
+policy are frozen in the document manifest. The approved run supplies
+`"batch_size":20` explicitly for auditability.
+
+After verified publication, reproduce the retrospective quality report
+without another model call:
+
+```sh
+.venv/bin/python -B -m eval_run.full_document '<published_document_run_id>'
+```
+
+The evaluator verifies the successful registry row and staged bytes against
+the immutable raw document hash. It derives separately hashed full-90
+canonical gold and prediction artifacts under the same versioned rule and
+scores literal/global and separately set-scoped opening matching. The report
+keeps both original field metrics and the view excluding `source.raw_text`.
+Every remaining strict field discrepancy appears in
+`baseline/field_discrepancies.md` with separately cited **physical PDF pages**
+for gold and prediction, plus line links into readable canonical copies;
+`business_field_discrepancies.md` omits only `source.raw_text`. JSONL retains
+both JSON pointers and page arrays. Extraction prompts never contain gold or
+evaluation data.
+
+Publish the canonical prediction separately after the same raw document has
+been verified. It is staged under the raw document's
+`canonical/<rules_version>/<canonical_sha256>/` directory together with a
+deterministic `lineage.json` naming the raw parent, hashes, versions, model,
+run, and normalization audit; `eval_run/bridgeport_full_90/canonical_publish.json`
+is the local verified receipt:
+
+```sh
+.venv/bin/python -B -m eval_run.canonical_publish '<published_document_run_id>'
+```
 
 Once a size is selected, use `"mode":"document"` with that size for the
 full 90-set schedule. Only a completely validated document is uploaded to

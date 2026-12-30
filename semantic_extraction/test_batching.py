@@ -152,10 +152,23 @@ class BatchBoundaryTest(unittest.TestCase):
     def test_strict_configuration(self):
         base = {"markdown_conversion_id": "a" * 64, "batch_size": 5, "mode": "experiment"}
         self.assertEqual(parse_batch_conf(base)["batch_size"], 5)
+        with self.assertRaisesRegex(ExtractionError, "invalid_batch_size"):
+            parse_batch_conf({"markdown_conversion_id": "a" * 64, "mode": "experiment"})
         for mutation in ({"batch_size": True}, {"batch_size": 0}, {"batch_size": "5"},
                          {"mode": "partial"}, {"gold": True}, {"resume_from_run_id": ""}):
             with self.subTest(mutation=mutation), self.assertRaises(ExtractionError):
                 parse_batch_conf({**base, **mutation})
+
+    def test_document_default_and_explicit_override_are_frozen(self):
+        base = {"markdown_conversion_id": "a" * 64, "mode": "document"}
+        default = parse_batch_conf(base)
+        self.assertEqual(default["batch_size"], 20)
+        self.assertEqual(default["batch_size_source"], "document_default")
+        self.assertEqual(default["batch_size_policy_version"], "bridgeport-document-v1")
+        override = parse_batch_conf({**base, "batch_size": 10})
+        self.assertEqual(override["batch_size"], 10)
+        self.assertEqual(override["batch_size_source"], "explicit")
+        self.assertEqual(parse_batch_conf({**base, "batch_size": 20})["batch_size"], 20)
 
     def test_rejects_missing_or_ambiguous_headings(self):
         for damaged in (self.source.replace("Heading #55", "Heading #55 Heading #56"),

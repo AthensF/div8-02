@@ -141,6 +141,8 @@ class BatchAttemptTest(unittest.TestCase):
         conf = {**self.conf, "mode": "document", "batch_size": 20}
         run = BatchRun("document", self.workspace)
         run.retrieve(conf, "test-model", self.provider, self.store)
+        self.assertEqual(run.manifest()["batch_size_policy_version"], "bridgeport-document-v1")
+        self.assertEqual(run.manifest()["batch_size_source"], "explicit")
         mapping = run.build(self.store)
         self.assertEqual(len(mapping), 5)
         self.store.reserve.assert_called_once()
@@ -162,6 +164,22 @@ class BatchAttemptTest(unittest.TestCase):
         self.assertEqual(self.provider.extract.call_count, 5)
         self.assertEqual(self.store.register.call_count, 2)
         self.assertTrue(all(call.args[1] is True for call in self.store.register.call_args_list))
+
+    def test_document_default_is_pinned_and_explicit_override_cannot_drift(self):
+        conf = {"markdown_conversion_id": "a" * 64, "mode": "document"}
+        run = BatchRun("document_default", self.workspace)
+        run.retrieve(conf, "test-model", self.provider, self.store)
+        self.assertEqual(run.manifest()["batch_size"], 20)
+        self.assertEqual(run.manifest()["batch_size_source"], "document_default")
+        self.assertEqual(len(run.build(self.store)), 5)
+        run.retrieve(conf, "test-model", self.provider, self.store)
+        with self.assertRaisesRegex(ExtractionError, "run_config_changed"):
+            run.retrieve({**conf, "batch_size": 20}, "test-model", self.provider, self.store)
+        with self.assertRaisesRegex(ExtractionError, "run_config_changed"):
+            run.retrieve({**conf, "batch_size": 10}, "test-model", self.provider, self.store)
+        override = BatchRun("document_override", self.workspace)
+        override.retrieve({**conf, "batch_size": 10}, "test-model", self.provider, self.store)
+        self.assertEqual(len(override.build(self.store)), 9)
 
 
 class BatchRegistryTest(unittest.TestCase):

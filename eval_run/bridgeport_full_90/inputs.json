@@ -1,0 +1,419 @@
+{
+  "raw_gold_sha256": "40ddb40038f84422399938540229124406a8b43133a33d17e5a45b5bc30f6d71",
+  "raw_prediction_sha256": "3ed20d92bb63fb84b6a4804e3c99a8083ebfde3fe7324149cb2551e1db2ceb45",
+  "canonical_gold": {
+    "source_sha256": "40ddb40038f84422399938540229124406a8b43133a33d17e5a45b5bc30f6d71",
+    "canonical_sha256": "23b821b5fbe3833667ffedc29dbf61566747e38a28d211cbd0bf519f8105e9cf",
+    "derivation_id": "caf942d199f63dcecfec36aa2e61dc58ead7d1d30c5f4cceef9066dcae00d301",
+    "transformed": 0,
+    "already_canonical": 26,
+    "unrecognized": 0
+  },
+  "canonical_prediction": {
+    "source_sha256": "3ed20d92bb63fb84b6a4804e3c99a8083ebfde3fe7324149cb2551e1db2ceb45",
+    "canonical_sha256": "9586adafc4ba4cf5e9d12b52346bc727bbe5b6944c2e5c3ecc8f6639d09e50e6",
+    "derivation_id": "ab6af04bc3c29dd58a34e8f0400d6074d9f922dbfac4a1463d798f7c97685ffa",
+    "transformed": 24,
+    "already_canonical": 0,
+    "unrecognized": 2
+  },
+  "readable_gold_sha256": "40ddb40038f84422399938540229124406a8b43133a33d17e5a45b5bc30f6d71",
+  "readable_prediction_sha256": "11d0c178ada0c3c11e639c773770e1de5c3b5607e6e364f042aaee1b66e6e5f5",
+  "rules_version": "1.0.0",
+  "run_id": "bridgeport_document_20_resume_1908_20261229",
+  "extraction_id": "b630e9084d1fb9568f2721a606ade4af12a774df4378518478a7f89a7b55fb7f",
+  "stage_path": "@BOOTCAMP.STUDENT_MOMO98_DIV8.SEMANTIC_EXTRACTION_STAGE/bridgeport/4e544be1d0b52b63cd710162b6f3566b0d18b8fd56545cf4c990b9e674de4092/1.0.0/1.0.0/b630e9084d1fb9568f2721a606ade4af12a774df4378518478a7f89a7b55fb7f/hardware_schedule.json",
+  "published": true,
+  "schema_version": "1.0.0",
+  "prompt_version": "1.0.0",
+  "prompt_template_sha256": "8938412963a5d83eb8cf6967d59defba44e23ce505e073ed4a103e2eb3038a90",
+  "batch_size": 20,
+  "batch_policy_version": "bridgeport-document-v1",
+  "batch_manifest_sha256": "b8895f430eca02a3ae39068d7c0d8b6fa7b74a1da6ceddc7fa9115cb2879dd3c",
+  "usage": {
+    "calls": 5,
+    "usage": {
+      "input_tokens": 95355,
+      "cached_input_tokens": 0,
+      "output_tokens": 153312,
+      "reasoning_output_tokens": 138
+    },
+    "raw_json_bytes": 496569,
+    "validated_json_bytes": 496487,
+    "provider_seconds": 3079.258,
+    "slowest_batch_seconds": 1076.096,
+    "attempt_wall_seconds": [
+      7415.419,
+      913.153
+    ],
+    "first_attempt_failures": [
+      {
+        "refs": [
+          "61",
+          "62",
+          "63",
+          "64",
+          "65",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70",
+          "71",
+          "72",
+          "73",
+          "74",
+          "75",
+          "76",
+          "77",
+          "78",
+          "79",
+          "80"
+        ],
+        "error": "codex_usage_limit"
+      },
+      {
+        "refs": [
+          "81",
+          "82",
+          "83",
+          "84",
+          "85",
+          "86",
+          "87",
+          "88",
+          "89",
+          "90"
+        ],
+        "error": "provider_shared_failure_blocked"
+      }
+    ]
+  },
+  "assignments": {
+    "gold": 426,
+    "predicted": 426,
+    "detected": 426,
+    "detection_precision": 1.0,
+    "detection_recall": 1.0,
+    "detection_f1": 1.0,
+    "assignment_assessed": 426,
+    "correct_assignments": 426,
+    "assignment_accuracy": 1.0,
+    "end_to_end_assigned_recall": 1.0,
+    "ambiguous_tags": [],
+    "moved": [],
+    "missing_tags": [],
+    "unexpected_tags": []
+  },
+  "attempts": [
+    {
+      "run_id": "bridgeport_document_20_20261229",
+      "status": "failed",
+      "wall_seconds": 7415.419,
+      "batches": [
+        {
+          "refs": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20"
+          ],
+          "status": "succeeded",
+          "error_code": null,
+          "reused_from": null,
+          "usage": {
+            "input_tokens": 19725,
+            "cached_input_tokens": 0,
+            "output_tokens": 34183,
+            "reasoning_output_tokens": 0
+          },
+          "provider_seconds": 686.481
+        },
+        {
+          "refs": [
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40"
+          ],
+          "status": "succeeded",
+          "error_code": null,
+          "reused_from": null,
+          "usage": {
+            "input_tokens": 17928,
+            "cached_input_tokens": 0,
+            "output_tokens": 24389,
+            "reasoning_output_tokens": 0
+          },
+          "provider_seconds": 490.438
+        },
+        {
+          "refs": [
+            "41",
+            "42",
+            "43",
+            "44",
+            "45",
+            "46",
+            "47",
+            "48",
+            "49",
+            "50",
+            "51",
+            "52",
+            "53",
+            "54",
+            "55",
+            "56",
+            "57",
+            "58",
+            "59",
+            "60"
+          ],
+          "status": "succeeded",
+          "error_code": null,
+          "reused_from": null,
+          "usage": {
+            "input_tokens": 23430,
+            "cached_input_tokens": 0,
+            "output_tokens": 53676,
+            "reasoning_output_tokens": 78
+          },
+          "provider_seconds": 1076.096
+        },
+        {
+          "refs": [
+            "61",
+            "62",
+            "63",
+            "64",
+            "65",
+            "66",
+            "67",
+            "68",
+            "69",
+            "70",
+            "71",
+            "72",
+            "73",
+            "74",
+            "75",
+            "76",
+            "77",
+            "78",
+            "79",
+            "80"
+          ],
+          "status": "failed",
+          "error_code": "codex_usage_limit",
+          "reused_from": null,
+          "usage": null,
+          "provider_seconds": 1.768
+        },
+        {
+          "refs": [
+            "81",
+            "82",
+            "83",
+            "84",
+            "85",
+            "86",
+            "87",
+            "88",
+            "89",
+            "90"
+          ],
+          "status": "failed",
+          "error_code": "provider_shared_failure_blocked",
+          "reused_from": null,
+          "usage": null,
+          "provider_seconds": null
+        }
+      ]
+    },
+    {
+      "run_id": "bridgeport_document_20_resume_1908_20261229",
+      "status": "succeeded",
+      "wall_seconds": 913.153,
+      "batches": [
+        {
+          "refs": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20"
+          ],
+          "status": "succeeded",
+          "error_code": null,
+          "reused_from": "1ed21e6c61f4384322320f3f0a994fd2d6422fd654851ad10debd0fc6716f195",
+          "usage": null,
+          "provider_seconds": 0
+        },
+        {
+          "refs": [
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40"
+          ],
+          "status": "succeeded",
+          "error_code": null,
+          "reused_from": "33c9f49c175ca36b96da0ef38a0b9e377ac78566f4f3aefaa273d0069a2093e5",
+          "usage": null,
+          "provider_seconds": 0
+        },
+        {
+          "refs": [
+            "41",
+            "42",
+            "43",
+            "44",
+            "45",
+            "46",
+            "47",
+            "48",
+            "49",
+            "50",
+            "51",
+            "52",
+            "53",
+            "54",
+            "55",
+            "56",
+            "57",
+            "58",
+            "59",
+            "60"
+          ],
+          "status": "succeeded",
+          "error_code": null,
+          "reused_from": "d5f1b43def31f064fedbb41a671fe8c8b5600ae9ec313b5850176f442fab297b",
+          "usage": null,
+          "provider_seconds": 0
+        },
+        {
+          "refs": [
+            "61",
+            "62",
+            "63",
+            "64",
+            "65",
+            "66",
+            "67",
+            "68",
+            "69",
+            "70",
+            "71",
+            "72",
+            "73",
+            "74",
+            "75",
+            "76",
+            "77",
+            "78",
+            "79",
+            "80"
+          ],
+          "status": "succeeded",
+          "error_code": null,
+          "reused_from": null,
+          "usage": {
+            "input_tokens": 20503,
+            "cached_input_tokens": 0,
+            "output_tokens": 33772,
+            "reasoning_output_tokens": 33
+          },
+          "provider_seconds": 678.033
+        },
+        {
+          "refs": [
+            "81",
+            "82",
+            "83",
+            "84",
+            "85",
+            "86",
+            "87",
+            "88",
+            "89",
+            "90"
+          ],
+          "status": "succeeded",
+          "error_code": null,
+          "reused_from": null,
+          "usage": {
+            "input_tokens": 13769,
+            "cached_input_tokens": 0,
+            "output_tokens": 7292,
+            "reasoning_output_tokens": 27
+          },
+          "provider_seconds": 148.21
+        }
+      ]
+    }
+  ]
+}
