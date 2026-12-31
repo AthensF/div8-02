@@ -19,6 +19,7 @@ compatibility:
   normalization_rules_versions: ["1.0.0"]
 
 storage:
+  canonical_eligibility: verified publisher receipt, staged lineage and succeeded raw document with matching hashes
   pattern: stage_and_pointer
   # Artifact bytes live only in a Snowflake stage; the registry row points at
   # them. Persistent payload duplication into a table column is prohibited.
@@ -193,13 +194,13 @@ validation_expectations:
   - name: source_json_path_uniqueness
     check: no two rows share a pointer within an artifact
   - name: referential_integrity
-    check: artifact_id and run_id resolve; parent_hardware_set_ref resolves
-      to a RAW_HW_SETS.hardware_set_ref within the same artifact
+    check: artifact_id and run_id resolve; child pointer minus its final two segments
+      identifies the enclosing set in that artifact; copied parent ref matches that occurrence
   - name: cardinality_reconciliation
     check: RELATIONALISATION_RUN input_*_count equals output_*_rows per
       entity kind, and output rows equal the source array lengths
   - name: per_set_child_coverage
-    check: child row count per (artifact_id, parent_hardware_set_ref) equals
+    check: child row count per (artifact_id, enclosing set JSON pointer) equals
       the source child array length
   - name: value_reconciliation
     check: field values equal source leaves, including preserved nulls

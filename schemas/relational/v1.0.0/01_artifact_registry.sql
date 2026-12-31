@@ -10,16 +10,15 @@
 -- (RELATIONALISATION_RUN) are distinct events.
 --
 -- Execute inside the intended database.schema (e.g.
--- BOOTCAMP.STUDENT_MOMO98_DIV8, or the fixture schema for development
--- fixtures). Snowflake does not enforce PK/FK/CHECK constraints; they are
--- declared for documentation and enforced by dbt tests.
+-- BOOTCAMP.STUDENT_MOMO98_DIV8_REL_DEV for development fixtures).
+-- Snowflake standard tables enforce NOT NULL and CHECK, not PK/FK.
 -- IF NOT EXISTS covers initial creation only — schema changes after release
 -- must land via schemas/relational/migrations/, never by editing this file.
 -- ============================================================================
 
 create table if not exists EXTRACTION_ARTIFACT_REGISTRY (
     artifact_id               varchar       not null
-        comment 'Unique artifact identity. extraction_id for published artifacts; a fixture-namespaced id for development fixtures.',
+        comment 'Raw extraction ID, parent-scoped canonical derivation or namespaced development fixture ID.',
     artifact_kind             varchar       not null
         comment 'Payload derivation level: raw | canonical.',
     source_kind               varchar       not null
@@ -33,7 +32,7 @@ create table if not exists EXTRACTION_ARTIFACT_REGISTRY (
     artifact_sha256           varchar(64)   not null
         comment 'SHA-256 of the staged artifact bytes (canonical hash when artifact_kind = canonical).',
     artifact_bytes            number(38,0)  null
-        comment 'Byte size of the staged artifact object.',
+        comment 'Downloaded artifact byte count, not the stage LIST size.',
     extraction_schema_version varchar       not null
         comment 'Pydantic extraction schema version the payload validates against, e.g. 1.0.0.',
     rules_version             varchar       null

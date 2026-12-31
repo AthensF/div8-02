@@ -29,8 +29,8 @@ Three distinct events:
 
 1. **Registration** writes one `EXTRACTION_ARTIFACT_REGISTRY` row after the
    upstream gates pass (extraction registry `succeeded`, and for canonical
-   artifacts the canonical registry `succeeded` plus raw-parent checks).
-   `registered_at` records this event — nothing is parsed yet.
+   artifacts a trusted publisher receipt, verified staged lineage and raw-parent checks).
+   Registration validates the bytes but does not publish relational rows.
 2. **Relationalisation** opens a `RELATIONALISATION_RUN` row, reads the staged
    bytes via `stage_path`, projects entities into the `RAW_*` tables tagged
    with `run_id`, and records input cardinalities versus output row counts.
@@ -93,16 +93,14 @@ identities) deliberately does not exist at this layer.
 
 ## Outstanding questions and known limitations
 
-- **Fixture isolation**: whether fixture artifacts land in a separate
-  Snowflake schema (preferred) or same-schema `FIXTURE_`-prefixed objects
-  gated by `source_kind`.
+- **Fixture isolation**: development schema and fixture-only stage. dbt writes
+  run-scoped scratch tables. Only a passing audit permits transactional promotion
+  of all four projections. Retain all run metadata, latest success per artifact.
+  Child coverage uses the enclosing pointer, never the duplicable set ref.
 - **Multi-set openings**: `hardware_set_refs` arrays may name several sets;
   the raw layer preserves the array verbatim. A junction table is a staging
   decision, deferred.
 - **Quantity semantics**: `PER_OPENING` vs `PER_SET` interpretation and any
   rollup belong to `fct_component_summary` — unresolved and out of scope here.
-- **Snowflake constraints are unenforced**: PK/FK/CHECK declarations are
-  documentation; dbt tests enforce them.
-- **Canonical producer**: the normalize→stage→register task that populates
-  canonical registry rows is an extraction-side follow-up; this contract
-  defines the consumption shape only.
+- **Snowflake standard tables** enforce NOT NULL and CHECK. Validate PK/FK
+  independently. See the [WAP runbook](../../../relationalisation/README.md).

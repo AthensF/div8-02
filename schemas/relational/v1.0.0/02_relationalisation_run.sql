@@ -19,7 +19,7 @@ create table if not exists RELATIONALISATION_RUN (
     artifact_id                varchar       not null
         comment 'Artifact projected in this run; FK to EXTRACTION_ARTIFACT_REGISTRY.',
     artifact_sha256            varchar(64)   not null
-        comment 'SHA-256 of the staged bytes observed at run start; reconciled against the registry value.',
+        comment 'Expected registered SHA-256, recorded before verification so mismatches are auditable.',
     relational_schema_version  varchar       not null
         comment 'Relational contract version applied by this run, e.g. 1.0.0.',
     extraction_schema_version  varchar       null
