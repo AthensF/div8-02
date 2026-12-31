@@ -13,3 +13,12 @@ sources:
         description: One row per immutable extraction artifact; stage pointers and lineage.
       - name: relationalisation_run
         description: One row per relationalisation attempt; operational lineage and cardinalities.
+      - name: raw_hw_sets
+      - name: raw_openings
+      - name: raw_opening_groups
+      - name: raw_component_lines
+  - name: mart_config
+    database: BOOTCAMP
+    schema: STUDENT_MOMO98_DIV8_MART_DEV
+    tables:
+      - name: takeoff_config

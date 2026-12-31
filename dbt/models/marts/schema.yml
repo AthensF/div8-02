@@ -1,0 +1,6 @@
+version: 2
+models:
+  - name: dim_components
+    description: Artifact-scoped exact provisional and uncoded occurrence identities.
+  - name: fct_component_summary
+    description: Complete totals or explicitly partial known subtotals by effective unit.

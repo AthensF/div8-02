@@ -5,6 +5,8 @@ import json
 import os
 import sys
 
+from marts.notify import notify
+
 from . import artifact_loader
 from .cleanup import cleanup
 from .contract import verify_schema
@@ -66,6 +68,17 @@ def main():
         for name in PHASES if args.command == "run" else [args.phase]:
             result = phase(name, artifact, token, "airflow" if airflow else "cli")
             print(json.dumps({name: result}), flush=True)
+            if name == "finalise" and result == "succeeded" and os.getenv("DIV8_MART_AUTO_TRIGGER") == "yes":
+                try:
+                    with session() as cursor:
+                        cursor.execute(
+                            f"select artifact_kind, source_kind from {PUBLISHED_SCHEMA}.EXTRACTION_ARTIFACT_REGISTRY "
+                            "where artifact_id = %s", (artifact,),
+                        )
+                        if cursor.fetchone() == ("canonical", "document"):
+                            notify(cursor, artifact, token)
+                except Exception as error:  # noqa: BLE001 - the succeeded run is durable for reconciliation
+                    print(f"mart_notification_pending:{type(error).__name__}", file=sys.stderr)
 
 
 if __name__ == "__main__":

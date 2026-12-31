@@ -1,0 +1,8 @@
+{
+  "ARTIFACT": {
+    "quantity_basis_override": "PER_SET",
+    "quantity_unit_override": null,
+    "reason": "Project owner confirmed Bridgeport printed component quantities are per hardware set; unit remains unverified",
+    "configured_by": "project_owner"
+  }
+}

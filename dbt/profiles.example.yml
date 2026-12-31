@@ -27,3 +27,14 @@ div8:
       database: BOOTCAMP
       schema: STUDENT_MOMO98_DIV8_REL_WAP_DEV
       threads: 1
+    marts_dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_SNOWFLAKE_PRIVATE_KEY_PASSPHRASE', '') }}"
+      role: "{{ env_var('DIV8_MART_ROLE', 'UNCONFIGURED') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+      database: BOOTCAMP
+      schema: STUDENT_MOMO98_DIV8_MART_DEV
+      threads: 1
