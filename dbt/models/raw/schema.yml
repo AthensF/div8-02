@@ -1,0 +1,16 @@
+version: 2
+
+# Candidate projection models: transient run-scoped tables in the scratch
+# schema. Physical relation names are CANDIDATE_<KIND>__<RUN_ID>. Published
+# RAW_* tables are owned exclusively by the versioned SQL DDL and are never
+# created, replaced or altered by dbt. Enforcement lives in the generated
+# singular tests under tests/relationalisation/.
+models:
+  - name: candidate_hw_sets
+    description: One row per hardware set occurrence, /hardware_sets/{set_ordinal}.
+  - name: candidate_openings
+    description: One row per tagged opening occurrence, positional parent ref preserved.
+  - name: candidate_opening_groups
+    description: One row per opening group occurrence; item_ref verbatim, never expanded.
+  - name: candidate_component_lines
+    description: One row per component line occurrence; declared ref verbatim.

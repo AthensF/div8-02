@@ -12,3 +12,4 @@ __pycache__/
 /dbt/dbt/logs/
 /dbt/dbt/target/
 /dbt/profiles.yml
+/dbt/.div8/

@@ -1,0 +1,15 @@
+version: 2
+
+# Relationalisation metadata sources. Database/schema render from validated
+# rel_* vars so the same project can target isolated environments; the
+# defaults document the approved development sandbox and keep unrelated
+# markdown invocations parseable.
+sources:
+  - name: relationalisation
+    database: "{{ var('rel_database', 'BOOTCAMP') }}"
+    schema: "{{ var('rel_published_schema', 'STUDENT_MOMO98_DIV8_REL_DEV') }}"
+    tables:
+      - name: extraction_artifact_registry
+        description: One row per immutable extraction artifact; stage pointers and lineage.
+      - name: relationalisation_run
+        description: One row per relationalisation attempt; operational lineage and cardinalities.

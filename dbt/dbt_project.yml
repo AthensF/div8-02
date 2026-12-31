@@ -5,3 +5,19 @@ profile: div8
 model-paths: ["models"]
 macro-paths: ["macros"]
 test-paths: ["tests"]
+
+models:
+  div8:
+    staging:
+      +enabled: "{{ target.name == 'dev' }}"
+    raw:
+      +enabled: "{{ target.name == 'rel_dev' }}"
+      +tags: [relationalisation]
+
+data_tests:
+  div8:
+    assert_markdown_page_coverage:
+      +enabled: "{{ target.name == 'dev' }}"
+    relationalisation:
+      +enabled: "{{ target.name == 'rel_dev' }}"
+      +tags: [relationalisation]
