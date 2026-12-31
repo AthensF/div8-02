@@ -5,7 +5,7 @@ schemas/relational/v1.0.0/; never edit them by hand. The offline test suite
 verifies they are byte-identical to regeneration (drift detection).
 """
 
-from .contract import load_contract
+from .contract import Column, Table, load_contract
 from .settings import ENTITY_TABLES, ENTITY_TO_CANDIDATE, ROOT, RelationalisationError
 
 GENERATED_DIR = ROOT / "dbt" / "tests" / "relationalisation"
@@ -97,7 +97,7 @@ having count(c.source_json_path) <> array_size(s.set_obj:{marker.strip("/")})"""
 def generate_models():
     models = {}
     for table, spec in load_contract().items():
-        if table not in ENTITY_TABLES:
+        if table not in ENTITY_TABLES: #skips the realisation table and artifact table
             continue
         model = ENTITY_TO_CANDIDATE[table]
         marker = POINTER_MARKER.get(table)
