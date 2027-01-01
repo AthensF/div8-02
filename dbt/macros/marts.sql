@@ -57,13 +57,34 @@
 
 {% macro mart_scope() %}
     {{ mart_guard() }}
+    {# Aggregate the pinned input before joining; Snowflake rejected the nested correlated scope checks. #}
+    {% set tables = [('raw_hw_sets', 'hw_set'), ('raw_openings', 'opening'),
+                     ('raw_opening_groups', 'opening_group'), ('raw_component_lines', 'component_line')] %}
     select a.artifact_id, a.artifact_sha256, r.run_id,
-           '{{ mart_var('mart_config_revision_id', 'NO_CONFIG|[0-9A-F]{32}') }}' as config_revision_id,
+           '{{ var('mart_config_revision_id') }}' as config_revision_id,
            iff('{{ var('mart_config_sha256') }}'='NO_CONFIG', null,
                '{{ var('mart_config_sha256') }}') as config_revision_sha256
     from {{ source('relationalisation', 'extraction_artifact_registry') }} a
     join {{ source('relationalisation', 'relationalisation_run') }} r
       on r.artifact_id=a.artifact_id and r.artifact_sha256=a.artifact_sha256
+    {% for table, key in tables %}
+    cross join (
+        select count(*) as total_rows,
+               count(case when run_id='{{ var('mart_source_run_id') }}'
+                   and artifact_sha256='{{ var('mart_artifact_sha256') }}' then 1 end) as owned_rows
+        from {{ source('relationalisation', table) }}
+        where artifact_id='{{ var('mart_artifact_id') }}'
+    ) as {{ key }}_counts
+    {% endfor %}
+    cross join (
+        select max(revision_number) as latest_revision,
+               max(case when scope_key='ARTIFACT'
+                   and config_revision_id='{{ var('mart_config_revision_id') }}'
+                   and revision_sha256='{{ var('mart_config_sha256') }}'
+                   then revision_number end) as pinned_revision
+        from {{ source('mart_config', 'takeoff_config') }}
+        where artifact_id='{{ var('mart_artifact_id') }}' and activated_at is not null
+    ) as cfg
     where a.artifact_id='{{ var('mart_artifact_id') }}'
       and a.artifact_sha256='{{ var('mart_artifact_sha256') }}'
       and a.artifact_kind='canonical' and a.source_kind='document'
@@ -75,56 +96,14 @@
           and parent.artifact_kind='raw' and parent.source_kind=a.source_kind)
       and r.run_id='{{ var('mart_source_run_id') }}' and r.status='succeeded'
       and r.finished_at is not null
-      and r.input_hw_set_count=r.output_hw_set_rows
-      and r.input_opening_count=r.output_opening_rows
-      and r.input_opening_group_count=r.output_opening_group_rows
-      and r.input_component_line_count=r.output_component_line_rows
-      and r.output_hw_set_rows=(
-        select count(*) from {{ source('relationalisation', 'raw_hw_sets') }} s
-        where s.artifact_id=a.artifact_id and s.run_id=r.run_id
-          and s.artifact_sha256=a.artifact_sha256)
-      and r.output_component_line_rows=(
-        select count(*) from {{ source('relationalisation', 'raw_component_lines') }} l
-        where l.artifact_id=a.artifact_id and l.run_id=r.run_id
-          and l.artifact_sha256=a.artifact_sha256)
-      and r.output_opening_rows=(
-        select count(*) from {{ source('relationalisation', 'raw_openings') }} o
-        where o.artifact_id=a.artifact_id and o.run_id=r.run_id
-          and o.artifact_sha256=a.artifact_sha256)
-      and r.output_opening_group_rows=(
-        select count(*) from {{ source('relationalisation', 'raw_opening_groups') }} g
-        where g.artifact_id=a.artifact_id and g.run_id=r.run_id
-          and g.artifact_sha256=a.artifact_sha256)
-      and not exists (
-        select 1 from {{ source('relationalisation', 'raw_component_lines') }} l
-        where l.artifact_id=a.artifact_id
-          and (l.run_id != r.run_id or l.artifact_sha256 != a.artifact_sha256))
-      and not exists (
-        select 1 from {{ source('relationalisation', 'raw_hw_sets') }} s
-        where s.artifact_id=a.artifact_id
-          and (s.run_id != r.run_id or s.artifact_sha256 != a.artifact_sha256))
-      and not exists (
-        select 1 from {{ source('relationalisation', 'raw_openings') }} o
-        where o.artifact_id=a.artifact_id
-          and (o.run_id != r.run_id or o.artifact_sha256 != a.artifact_sha256))
-      and not exists (
-        select 1 from {{ source('relationalisation', 'raw_opening_groups') }} g
-        where g.artifact_id=a.artifact_id
-          and (g.run_id != r.run_id or g.artifact_sha256 != a.artifact_sha256))
-      and (
-        ('{{ var('mart_config_revision_id') }}'='NO_CONFIG' and not exists (
-          select 1 from {{ source('mart_config', 'takeoff_config') }} c
-          where c.artifact_id=a.artifact_id and c.activated_at is not null))
-        or
-        ('{{ var('mart_config_revision_id') }}' != 'NO_CONFIG' and exists (
-          select 1 from {{ source('mart_config', 'takeoff_config') }} c
-          where c.artifact_id=a.artifact_id and c.scope_key='ARTIFACT'
-            and c.config_revision_id='{{ var('mart_config_revision_id') }}'
-            and c.revision_sha256='{{ var('mart_config_sha256') }}'
-            and c.activated_at is not null
-            and c.revision_number=(select max(revision_number)
-                from {{ source('mart_config', 'takeoff_config') }} latest
-                where latest.artifact_id=a.artifact_id
-                  and latest.activated_at is not null)))
-      )
+    {% for table, key in tables %}
+      and r.input_{{ key }}_count=r.output_{{ key }}_rows
+      and r.output_{{ key }}_rows={{ key }}_counts.total_rows
+      and {{ key }}_counts.total_rows={{ key }}_counts.owned_rows
+    {% endfor %}
+    {% if var('mart_config_revision_id') == 'NO_CONFIG' %}
+      and cfg.latest_revision is null
+    {% else %}
+      and cfg.latest_revision=cfg.pinned_revision
+    {% endif %}
 {% endmacro %}

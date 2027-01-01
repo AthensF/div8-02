@@ -214,12 +214,13 @@ The mart therefore separates three questions:
 | What does a verified person say the printed basis or unit means? | Record it as a complete, immutable `TAKEOFF_CONFIG` revision with actor, reason and digest |
 | What can be calculated conservatively? | Publish `COMPLETE`, `PARTIAL` or `UNKNOWN` in the component summary |
 
-The Bridgeport `PER_SET` example is deliberately basis-only. It says the
-printed quantities are per set because the project owner confirmed that
-interpretation. It does **not** say the unit is `EA`; with no unit evidence,
-the numeric takeoff remains NULL/`UNKNOWN`. If a unit is verified later, add
-a new revision rather than editing the old one. The revision hash lets a
-consumer identify exactly which interpretation produced a row.
+We initially had evidence only for `PER_SET`, which would leave the takeoff
+NULL/`UNKNOWN` without a unit. The Bridgeport reviewer later confirmed that
+the printed quantities count individual items, so the reviewed configuration
+explicitly sets both `PER_SET` and `EA`. That means a straight sum of each
+printed line once, by component identity. It changes neither the raw values
+nor the clustering rule. The revision hash lets a consumer identify exactly
+which interpretation produced a row.
 
 ### Identity is stronger than a product code—and weaker than proof
 
@@ -243,6 +244,23 @@ occurrence identities for the canonical Bridgeport artifact. It also leaves
 100 singleton identities. The singleton report is a review tool, not a merge
 machine: repeated uncoded “Power Supply - By Security Contractor” lines may
 or may not be interchangeable products, so they remain separate.
+
+The [Bridgeport singleton audit](../marts/IDENTITY_REVIEW_BRIDGEPORT.md)
+showed why we prefer **under-clustering to over-clustering** in V1:
+
+| Reviewed pair | What the review tells us |
+| --- | --- |
+| `RX-MEL-24-R-C ... LHR ... CON 965 x 2147 Door` vs `... 965 x 2134 Door` | The reviewer judged the hinge hardware equivalent: the door height affects hinge position, not the hinge itself. The exact-tuple rule keeps the lines separate, an example of under-clustering. |
+| `24-R L 630 RHR 4' LENGTH 965 x 2147 Door` vs `... 965 x 2134 Door` | The reviewer identified different-size sweeps for the two doors. The separation is intentional even though the same kind of dimension difference appears in the text. |
+
+These are review judgments, not edits to the canonical descriptions or
+identity mappings. Handing (`LHR` vs `RHR`) likewise needs component-specific
+review: it may be installation context for one item and identify a different
+orderable part for another. Don't strip dimensions or handing globally.
+Separate rows preserve the evidence and can be grouped later; a mistaken
+merge makes the variants harder to find. Future semantic extraction could
+separate orderable attributes from door and installation context, but no
+upstream extraction or V1 identity rules change for this run.
 
 ### Partial does not mean complete
 
@@ -292,6 +310,20 @@ config activation, candidate publication, rollback, stale input and lost commit
 acknowledgements. The live schema, grants, config activation and scheduler
 triggers remain separate operational decisions.
 
-The next experiment is the approved Snowflake sandbox: verify privileges,
-stage parsing and actual column types, then repeat the failure drill and
-check all four tables in Snowsight. The [runbook](README.md) explains how.
+### What the live mart run added
+
+The first live dbt compile passed, but Snowflake rejected the dimension
+materialisation with `Unsupported subquery type cannot be evaluated`.
+The shared scope query had nested correlated checks. Aggregating the pinned
+raw counts and active config revision before joining preserved the ownership,
+cardinality and revision checks and worked on Snowflake. No mart rows were
+published by the failed attempt.
+
+The retry published both marts from the same raw run and activated config.
+All four live dbt tests passed and the Snowflake worksheet confirmed 172
+complete EA facts covering 731 occurrences. Their summed quantity matched
+the raw printed sum of 23,363, with extracted basis and unit fields still
+NULL. This establishes live materialisation and reconciliation for this
+artifact, not a live rollback or Airflow delivery test. The
+[mart runbook](../marts/README.md#verified-live-result) links to the checks
+and records the exact run and revision.

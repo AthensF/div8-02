@@ -21,11 +21,19 @@ contributing lines. A null unit is a distinct bucket, never `EA`.
 `PER_OPENING` multiplies by individually enumerated openings of the
 positional parent; opening groups are not expanded.
 
-The user's Bridgeport `PER_SET` interpretation is illustrated by
-`examples/bridgeport_per_set.json`. This example is **not activated**.
-All 90 extracted bases and all 731 printed units remain NULL. Configuring
-`PER_SET` without a separately justified unit still yields UNKNOWN/NULL
-takeoff amounts. Do not change the example's unit to `EA` without evidence.
+The reviewed Bridgeport `PER_SET` / `EA` interpretation is recorded in
+`examples/bridgeport_per_set.json`.
+Set `quantity_basis_override` to `PER_SET` in the `ARTIFACT` entry to
+override the basis for the whole artifact. To override just one set, use
+its exact positional key (for example `/hardware_sets/0`) in a complete
+revision that still includes `ARTIFACT`. dbt reads the pinned active
+revision and resolves basis and unit separately: set override, then
+artifact override, then extracted value. A NULL override leaves that
+field to the next source.
+All 90 extracted bases and all 731 extracted units remain NULL. Bridgeport's
+review confirmed `EA` explicitly; it is not a fallback for other artifacts.
+`PER_SET` counts each printed line quantity once, then sums those quantities
+by exact component identity, without multiplying by openings.
 
 ## Offline checks (no Snowflake writes)
 
@@ -75,3 +83,78 @@ config revision are rechecked after the mart write lock is acquired, so a
 stale queued build cannot overwrite a newer committed projection. A failed
 build or late test leaves the previously published mart projection intact.
 The raw WAP transaction itself has not changed.
+
+### First Live Bridgeport Run
+
+1. Run [the read-only preflight](../sql/marts/02_bridgeport_preflight.sql).
+   Expect `READY` and raw counts `90 / 426 / 26 / 731`. Use the returned
+   `OWNER_RUN_ID`, not a historical successful run or an Airflow run ID.
+2. After separate approval, have the setup role review and apply
+   [the DDL](../sql/marts/01_setup.sql). It needs permission to create the
+   schema and tables and to reference the upstream registry and run tables.
+   Check the privileges for the two runtime connections:
+
+   | Connection | Required access |
+   | --- | --- |
+   | dbt `DIV8_MART_ROLE` | Warehouse, database and schema usage; `SELECT` on the registry, run metadata, the four published `RAW_*` tables, and `TAKEOFF_CONFIG`; create and manage its own transient candidate tables in the mart schema |
+   | Python `DIV8_PUBLISH_ROLE` (falls back to `SNOWFLAKE_ROLE` if unset) | Warehouse, database and schema usage; `SELECT` on the same raw inputs, mart tables and dbt candidate tables; `INSERT` on `TAKEOFF_CONFIG`; `INSERT` and `DELETE` on the two published mart tables |
+
+   Grant candidate reads to the Python role if roles are distinct, including
+   candidates created by future builds. No mart operation needs to mutate
+   upstream tables. Merge the `marts_dev` output from
+   [the example profile](../dbt/profiles.example.yml) into the ignored
+   `dbt/profiles.yml`; verify key-pair credentials, warehouse, and dbt
+   executable (`DIV8_DBT` if not on `PATH`). The example profile alone is
+   not used by the runtime.
+3. Keep automatic Airflow triggering off for the first run. After separate
+   write approval, activate the reviewed `PER_SET` / `EA` revision through the CLI
+   (do not insert it by hand), then pass the returned revision ID and the
+   preflight owner ID to the gated runner:
+
+   ```sh
+   artifact_id='b630e9084d1fb9568f2721a606ade4af12a774df4378518478a7f89a7b55fb7f_canonical_ab6af04bc3c29dd58a34e8f0400d6074d9f922dbfac4a1463d798f7c97685ffa'
+   raw_run_id='<OWNER_RUN_ID from preflight>'
+   revision_id=$(DIV8_MART_WRITE_APPROVED=yes DIV8_MART_AUTO_TRIGGER=no \
+     .venv/bin/python -m marts config --artifact-id "$artifact_id" \
+       --file marts/examples/bridgeport_per_set.json --execute) &&
+   DIV8_MART_WRITE_APPROVED=yes .venv/bin/python -m marts run \
+     --artifact-id "$artifact_id" --source-run-id "$raw_run_id" \
+     --config-revision-id "$revision_id" --execute
+   ```
+
+   This runs dbt compile, build (`dbt run`), and tests on transient
+   candidates, then audits and promotes both tables. Running `dbt run`
+   alone does not publish the durable tables.
+4. Run [the read-only publication checks](../sql/marts/04_verify_bridgeport_publication.sql)
+   and [the identity review](../sql/marts/03_identity_review.sql). Expect 172
+   dimension rows, 172 `COMPLETE` fact rows in `EA` covering 731 occurrences,
+   and a total of 23,363 EA as a raw-to-mart reconciliation check (not a
+   single orderable item). Check that fact lineage pins the approved revision
+   and current raw run. Before enabling automation, verify
+   Snowflake rollback/retry behavior in the sandbox and Airflow delivery
+   separately; Airflow is not required for the first manual run.
+
+### Verified Live Result
+
+Bridgeport was published in `BOOTCAMP.STUDENT_MOMO98_DIV8_MART_DEV` on
+2026-12-31 UTC using the explicitly approved shared sandbox role
+`ALL_USERS_ROLE`. This was a mart-only run; no raw writes, upstream
+reprocessing, or Airflow trigger were involved.
+
+| Evidence | Live result |
+| --- | --- |
+| Current raw owner | `2896699C583C4008939E08D455E10885` |
+| Active interpretation | Revision 1, `38A4EF63E2F2838CF3565EA4ACCD0316`, `ARTIFACT` / `PER_SET` / `EA` |
+| dbt candidates and tests | 2 transient candidates, 4 tests passed; candidate suffix `63A51EFA0A84901282F6FCF9F36FF9BB` |
+| Published tables | 172 dimension rows (120 provisional, 52 unresolved), 172 `COMPLETE` facts in `EA` |
+| Reconciliation | 731 raw line occurrences, 23,363 EA in both raw printed and mart sums, 10 worksheet checks passed |
+| Manual replay | Returned `already_published` for the same raw run and revision |
+
+In Snowsight, run the [preflight](../sql/marts/02_bridgeport_preflight.sql),
+[publication checks](../sql/marts/04_verify_bridgeport_publication.sql), and
+[identity review](../sql/marts/03_identity_review.sql) as separate worksheets
+with a role that can read both schemas and a running warehouse. The
+publication worksheet lists the permanent tables and the transient
+candidates separately. Its last result shows `W511` and `B660` at 1 EA each
+and the `RX-MEL-24-R-C` and `24-R` variants on separate rows. The total across
+all identities is a tie-out, not a consolidated purchasing quantity.
