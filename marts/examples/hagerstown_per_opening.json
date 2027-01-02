@@ -1,0 +1,8 @@
+{
+  "ARTIFACT": {
+    "quantity_basis_override": "PER_OPENING",
+    "quantity_unit_override": "EA",
+    "reason": "Hagerstown owner confirmed each printed quantity is EA per opening, including the 15 blank-unit power supply lines. Division 28 responsibility is unchanged.",
+    "configured_by": "project_owner"
+  }
+}

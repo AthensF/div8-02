@@ -213,3 +213,22 @@ and every fact row pins the revision ID and digest. The raw extracted
 `quantity_unit` and `quantity_basis` fields remain NULL and unchanged.
 The artifact-wide total of 1265 EA is a tie-out across all identities, not a
 consolidated purchasing quantity.
+
+### Verified Live Hagerstown Result
+
+The [canonical receipt](../relationalisation/canonical_receipts/2245d97784fbb730974965b1d19c4eb44820d07f4720b27d08501b57dfcfdea9.json)
+records the verified 1.0.0 no-op. Evaluation rules 1.1.0 produced identical
+prediction bytes. Raw run `B383DEDC22084A75833B97DC05E19A6B` published
+44 sets, 103 openings, no groups and 398 lines.
+
+The [owner's EA per opening decision](examples/hagerstown_per_opening.json)
+is pinned as revision `249FD1230598E809AF076BE1BCCDC65E`. Candidate
+`AA18D12244A7E9F5B6E169437E7E20FD` passed four dbt tests. All 100 facts
+are COMPLETE (398 contributions, zero conflicts). The 383 printed EA lines
+contribute 1,202 EA and 15 blank-unit Division 28 power supplies contribute
+37 EA. The total of 1,239 EA is for reconciliation, not procurement.
+
+Run the [worksheet](../sql/marts/06_verify_hagerstown_publication.sql)
+or [inspection notebook](../sql/marts/hagerstown_marts.ipynb) for 13 checks.
+The [five deferred differences](../relationalisation/LEARNINGS.md#hagerstown-correct-quantities-can-still-fragment-component-identities)
+explain why there are 79 coded identities instead of 76, plus 21 unresolved occurrences.

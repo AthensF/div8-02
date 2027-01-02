@@ -1,0 +1,32 @@
+{
+  "artifact_sha256": "8480b4bee769de4becc0687d2a12c552495ec6ceacd5bd0efe0bed6d911ffa18",
+  "hardware_set_count": 44,
+  "lineage_sha256": "12d73ec9c6745943aade4561b0fb17940640d0e4d8bb0237fba088e89b94869c",
+  "lineage_stage_path": "@BOOTCAMP.STUDENT_MOMO98_DIV8.SEMANTIC_EXTRACTION_STAGE/pdf_90ca50e8c5918776e5205fd0f8557731c6d848ae9357dfdf4232d3cb843ed1f4/65502b774650bceac18afb07f86bddca3c5c3aac3b621dea8966f8e6dd82c8a4/1.4.0/1.0.0/2245d97784fbb730974965b1d19c4eb44820d07f4720b27d08501b57dfcfdea9/canonical/1.0.0/8480b4bee769de4becc0687d2a12c552495ec6ceacd5bd0efe0bed6d911ffa18/lineage.json",
+  "normalization": {
+    "already_canonical": 0,
+    "canonical_sha256": "8480b4bee769de4becc0687d2a12c552495ec6ceacd5bd0efe0bed6d911ffa18",
+    "derivation_id": "4312cb6a3895295b7b802fcabbc8dd98e0f18c10fe2f61f6bff8cd0060c15a79",
+    "source_sha256": "8480b4bee769de4becc0687d2a12c552495ec6ceacd5bd0efe0bed6d911ffa18",
+    "transformed": 0,
+    "unrecognized": 0
+  },
+  "raw_parent": {
+    "airflow_run_id": "hagerstown_document_prompt14_65502b77_v1",
+    "artifact_sha256": "8480b4bee769de4becc0687d2a12c552495ec6ceacd5bd0efe0bed6d911ffa18",
+    "batch_size": 20,
+    "batch_size_policy_version": "discovery-document-v1",
+    "extraction_id": "2245d97784fbb730974965b1d19c4eb44820d07f4720b27d08501b57dfcfdea9",
+    "finished_at": "2027-01-01T16:47:50.112140+00:00",
+    "markdown_conversion_id": "65502b774650bceac18afb07f86bddca3c5c3aac3b621dea8966f8e6dd82c8a4",
+    "model": "gpt-6.2-sol",
+    "prompt_version": "1.4.0",
+    "provider": "codex_cli",
+    "schema_version": "1.0.0",
+    "stage_path": "@BOOTCAMP.STUDENT_MOMO98_DIV8.SEMANTIC_EXTRACTION_STAGE/pdf_90ca50e8c5918776e5205fd0f8557731c6d848ae9357dfdf4232d3cb843ed1f4/65502b774650bceac18afb07f86bddca3c5c3aac3b621dea8966f8e6dd82c8a4/1.4.0/1.0.0/2245d97784fbb730974965b1d19c4eb44820d07f4720b27d08501b57dfcfdea9/hardware_schedule.json"
+  },
+  "rules_version": "1.0.0",
+  "stage_directory": "@BOOTCAMP.STUDENT_MOMO98_DIV8.SEMANTIC_EXTRACTION_STAGE/pdf_90ca50e8c5918776e5205fd0f8557731c6d848ae9357dfdf4232d3cb843ed1f4/65502b774650bceac18afb07f86bddca3c5c3aac3b621dea8966f8e6dd82c8a4/1.4.0/1.0.0/2245d97784fbb730974965b1d19c4eb44820d07f4720b27d08501b57dfcfdea9/canonical/1.0.0/8480b4bee769de4becc0687d2a12c552495ec6ceacd5bd0efe0bed6d911ffa18",
+  "stage_path": "@BOOTCAMP.STUDENT_MOMO98_DIV8.SEMANTIC_EXTRACTION_STAGE/pdf_90ca50e8c5918776e5205fd0f8557731c6d848ae9357dfdf4232d3cb843ed1f4/65502b774650bceac18afb07f86bddca3c5c3aac3b621dea8966f8e6dd82c8a4/1.4.0/1.0.0/2245d97784fbb730974965b1d19c4eb44820d07f4720b27d08501b57dfcfdea9/canonical/1.0.0/8480b4bee769de4becc0687d2a12c552495ec6ceacd5bd0efe0bed6d911ffa18/hardware_schedule.json",
+  "verified": true
+}
