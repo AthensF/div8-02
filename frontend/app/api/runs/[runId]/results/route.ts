@@ -183,6 +183,9 @@ export async function GET(_request: Request, { params }: Params) {
 
     const payload: ResultsPayload = {
       artifactId,
+      runId,
+      relationalRunId,
+      configRevisionId,
       components,
       incompleteCount: components.filter((component) => component.quantityStatus !== "COMPLETE").length,
       unresolvedCount: components.filter((component) => component.identityStatus === "UNRESOLVED").length,

@@ -36,11 +36,18 @@ export interface RunFailure {
 }
 
 export interface RunArtifacts {
+  eventId?: string;
   markdownConversionId?: string;
   extractionId?: string;
   canonicalArtifactId?: string;
   relationalRunId?: string;
   configRevisionId?: string;
+  martRunId?: string;
+  childRunIds?: {
+    markdown?: string;
+    extraction?: string;
+    relationalisation?: string;
+  };
 }
 
 export interface RunStatus {
@@ -82,6 +89,9 @@ export interface ResultComponent {
 
 export interface ResultsPayload {
   artifactId: string;
+  runId?: string;
+  relationalRunId?: string;
+  configRevisionId?: string;
   components: ResultComponent[];
   incompleteCount: number;
   unresolvedCount: number;

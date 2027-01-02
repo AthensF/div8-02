@@ -54,6 +54,22 @@ export default function ResultsScreen({
         </div>
       )}
 
+      <details className="trace-panel">
+        <summary>Result lineage for troubleshooting</summary>
+        <p>
+          Results are pinned to the exact artifact, relational run and configuration revision that produced them.
+          {results.runId && !results.mock && (
+            <> Full pipeline trace: <a href={`/api/runs/${encodeURIComponent(results.runId)}/trace`} target="_blank" rel="noreferrer">trace endpoint</a>.</>
+          )}
+        </p>
+        <dl className="trace-grid">
+          <div><dt>Canonical artifact</dt><dd><code>{results.artifactId}</code></dd></div>
+          <div><dt>Relational run</dt><dd><code>{results.relationalRunId || "—"}</code></dd></div>
+          <div><dt>Config revision</dt><dd><code>{results.configRevisionId || "—"}</code></dd></div>
+          <div><dt>Orchestrator run</dt><dd><code>{results.runId ? `div8_frontend_takeoff / ${results.runId}` : "—"}</code></dd></div>
+        </dl>
+      </details>
+
       <div className="results-table" role="table" aria-label="Top components">
         <div className="results-row header" role="row">
           <span>#</span><span>Component</span><span>Specification</span><span>Manufacturer / finish</span><span>Takeoff</span><span>Contributing sets</span>

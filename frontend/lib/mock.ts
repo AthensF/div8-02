@@ -17,7 +17,14 @@ export const mockProgress: RunStatus = {
     { key: "marts", label: "Component mart generation", state: "pending" },
   ],
   extraction: { total: 12, succeeded: 7, running: 1, failed: 0, pending: 4, errors: [] },
-  artifacts: {},
+  artifacts: {
+    eventId: "SYNTHETIC_EVENT",
+    markdownConversionId: "SYNTHETIC_CONVERSION",
+    childRunIds: {
+      markdown: "synthetic-markdown-run",
+      extraction: "synthetic-extraction-run",
+    },
+  },
   canResume: false,
   mock: true,
 };
@@ -45,6 +52,9 @@ export const mockFailure: RunStatus = {
 
 export const mockResults: ResultsPayload = {
   artifactId: "synthetic_artifact",
+  runId: "synthetic-mock-run",
+  relationalRunId: "SYNTHETIC_RELATIONAL",
+  configRevisionId: "SYNTHETIC_CONFIG",
   incompleteCount: 1,
   unresolvedCount: 1,
   unspecifiedUnitCount: 0,

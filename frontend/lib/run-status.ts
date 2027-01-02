@@ -93,7 +93,7 @@ function statusFromBatchRegistry(rows: Array<Record<string, unknown>>, progress:
     }));
 }
 
-function normalizeXcomObject(value: unknown): Record<string, unknown> | null {
+export function normalizeXcomObject(value: unknown): Record<string, unknown> | null {
   if (typeof value === "string") {
     try {
       return JSON.parse(value) as Record<string, unknown>;
@@ -319,6 +319,7 @@ export async function getRunStatus(runId: string): Promise<RunStatus> {
     extraction: progress.total ? progress : undefined,
     failure,
     artifacts: {
+      eventId: typeof conf.event_id === "string" ? conf.event_id : undefined,
       markdownConversionId: typeof conversionXcom === "string" ? conversionXcom : undefined,
       extractionId: typeof canonicalXcom?.extractionId === "string" ? canonicalXcom.extractionId : undefined,
       canonicalArtifactId: typeof canonicalXcom?.artifactId === "string"
@@ -328,6 +329,12 @@ export async function getRunStatus(runId: string): Promise<RunStatus> {
         ? configureXcom.source_relational_run_id : undefined,
       configRevisionId: typeof configureXcom?.config_revision_id === "string"
         ? configureXcom.config_revision_id : undefined,
+      martRunId: typeof configureXcom?.mart_run_id === "string" ? configureXcom.mart_run_id : undefined,
+      childRunIds: {
+        markdown: children.markdown,
+        extraction: children.extraction,
+        relationalisation: children.relationalisation,
+      },
     },
     extractionRunId: children.extraction,
     canResume: Boolean(failure?.recoverable && children.extraction),

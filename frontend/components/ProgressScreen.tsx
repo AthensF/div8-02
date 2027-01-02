@@ -115,6 +115,29 @@ export default function ProgressScreen({
         </div>
       )}
 
+      <details className="trace-panel">
+        <summary>Traceability for troubleshooting</summary>
+        <p>
+          These identifiers correlate Airflow runs, pipeline artifacts and Snowflake rows.
+          {status.mock
+            ? " Synthetic preview identifiers are shown for layout only."
+            : <> A machine-readable version is available at <a href={`/api/runs/${encodeURIComponent(status.runId)}/trace`} target="_blank" rel="noreferrer">the trace endpoint</a>.</>}
+        </p>
+        <dl className="trace-grid">
+          <div><dt>Orchestrator run</dt><dd><code>div8_frontend_takeoff / {status.runId}</code></dd></div>
+          <div><dt>PDF event</dt><dd><code>{status.artifacts.eventId || "—"}</code></dd></div>
+          <div><dt>Markdown run</dt><dd><code>{status.artifacts.childRunIds?.markdown ? `div8_bridgeport_markdown / ${status.artifacts.childRunIds.markdown}` : "—"}</code></dd></div>
+          <div><dt>Extraction run</dt><dd><code>{status.artifacts.childRunIds?.extraction ? `semantic_extraction_batched / ${status.artifacts.childRunIds.extraction}` : "—"}</code></dd></div>
+          <div><dt>Relationalisation run</dt><dd><code>{status.artifacts.childRunIds?.relationalisation ? `div8_relationalisation / ${status.artifacts.childRunIds.relationalisation}` : "—"}</code></dd></div>
+          <div><dt>Markdown conversion</dt><dd><code>{status.artifacts.markdownConversionId || "—"}</code></dd></div>
+          <div><dt>Extraction ID</dt><dd><code>{status.artifacts.extractionId || "—"}</code></dd></div>
+          <div><dt>Canonical artifact</dt><dd><code>{status.artifacts.canonicalArtifactId || "—"}</code></dd></div>
+          <div><dt>Relational run</dt><dd><code>{status.artifacts.relationalRunId || "—"}</code></dd></div>
+          <div><dt>Config revision</dt><dd><code>{status.artifacts.configRevisionId || "—"}</code></dd></div>
+          <div><dt>Mart run</dt><dd><code>{status.artifacts.martRunId || "—"}</code></dd></div>
+        </dl>
+      </details>
+
       <div className="actions split">
         <button className="ghost" onClick={onStartOver}>Start a new document</button>
         {status.state === "success" && <button className="primary" onClick={onViewResults}>View takeoff results</button>}

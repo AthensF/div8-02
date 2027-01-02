@@ -307,6 +307,16 @@ button.ghost.danger { color: var(--red); }
 .quantity-cell.partial strong, .quantity-cell.unknown strong { color: var(--amber); }
 .sets-cell code { display: inline-block; margin: 0 4px 4px 0; padding: 4px 7px; border-radius: 7px; color: var(--accent-strong); background: var(--accent-soft); font-weight: 800; }
 
+.trace-panel { margin-top: 20px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fbfdfc; }
+.trace-panel summary { cursor: pointer; font-weight: 800; color: var(--ink); }
+.trace-panel p { color: var(--muted); font-size: 0.9rem; margin: 10px 0 14px; }
+.trace-panel a { color: var(--accent-strong); font-weight: 700; }
+.trace-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px 22px; margin: 0; }
+.trace-grid div { min-width: 0; }
+.trace-grid dt { color: var(--muted); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+.trace-grid dd { margin: 3px 0 0; }
+.trace-grid dd code { display: block; overflow-wrap: anywhere; font-size: 0.82rem; color: var(--ink); }
+
 @media (max-width: 900px) {
   .config-grid, .progress-heading, .results-heading { grid-template-columns: 1fr; display: grid; }
   .results-table { overflow-x: auto; }
