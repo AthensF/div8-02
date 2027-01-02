@@ -38,3 +38,29 @@ This dev sandbox has a single role, so `DIV8_MART_ROLE=all_users_role` must be
 exported explicitly for mart runs — a documented sandbox limitation, never a
 silent downgrade. Live writes additionally require `DIV8_MART_WRITE_APPROVED=yes`;
 confirm with the user before setting it.
+
+## Frontend verification
+
+The repository-root Python environment must include the relationalisation
+requirements because DAG task commands invoke `.venv/bin/python`:
+
+```sh
+uv pip install --python .venv/bin/python -r tests/relationalisation/requirements.txt
+```
+
+Use the repository-local Node runtime when available:
+
+```sh
+export PATH="$PWD/.div8/node-runtime/current/bin:$PATH"
+cd frontend
+npm test
+npm run typecheck
+npm run build
+```
+
+Stop the Next.js dev server before `npm run build` because development and
+production builds share `.next` by default.
+
+Port `8082` may belong to another worktree. For this worktree's metadata API,
+use `frontend/scripts/dev-airflow-api.sh`, which serves `127.0.0.1:8092` from
+`airflow/.astro/standalone/airflow.db`.
