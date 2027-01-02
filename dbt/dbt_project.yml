@@ -13,6 +13,9 @@ models:
     raw:
       +enabled: "{{ target.name == 'rel_dev' }}"
       +tags: [relationalisation]
+    marts:
+      +enabled: "{{ target.name == 'marts_dev' }}"
+      +tags: [component_marts]
 
 data_tests:
   div8:
@@ -21,3 +24,6 @@ data_tests:
     relationalisation:
       +enabled: "{{ target.name == 'rel_dev' }}"
       +tags: [relationalisation]
+    marts:
+      +enabled: "{{ target.name == 'marts_dev' }}"
+      +tags: [component_marts]

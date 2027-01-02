@@ -1,0 +1,8 @@
+{
+  "ARTIFACT": {
+    "quantity_basis_override": "PER_SET",
+    "quantity_unit_override": "EA",
+    "reason": "Bridgeport reviewer confirmed that printed component quantities count individual items per hardware set",
+    "configured_by": "project_owner"
+  }
+}

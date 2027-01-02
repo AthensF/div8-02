@@ -197,6 +197,106 @@ Why compare the full before-and-after rows instead of just the totals?
 Imagine three tables acquired B's `run_id` while the fourth still showed A.
 Every count could be correct and the publication would still be broken.
 
+## 7. Separate extraction facts from takeoff interpretation
+
+A printed quantity is evidence, but it is not automatically a required
+purchase quantity. In canonical Bridgeport every one of the **731** component
+lines has a printed quantity, yet all **731** quantity units are NULL and all
+**90** hardware-set quantity bases are NULL. Treating the missing unit as
+`EA` would look convenient and would be wrong: the warehouse would convert a
+missing fact into an invented fact.
+
+The mart therefore separates three questions:
+
+| Question | V1 answer |
+|---|---|
+| What did the artifact say? | Preserve it in the published raw occurrence rows |
+| What does a verified person say the printed basis or unit means? | Record it as a complete, immutable `TAKEOFF_CONFIG` revision with actor, reason and digest |
+| What can be calculated conservatively? | Publish `COMPLETE`, `PARTIAL` or `UNKNOWN` in the component summary |
+
+We initially had evidence only for `PER_SET`, which would leave the takeoff
+NULL/`UNKNOWN` without a unit. The Bridgeport reviewer later confirmed that
+the printed quantities count individual items, so the reviewed configuration
+explicitly sets both `PER_SET` and `EA`. That means a straight sum of each
+printed line once, by component identity. It changes neither the raw values
+nor the clustering rule. The revision hash lets a consumer identify exactly
+which interpretation produced a row.
+
+### Identity is stronger than a product code—and weaker than proof
+
+A product code is useful evidence, but it is not a universal product key.
+Bridgeport's code `8400` appears on kick plates with different sizes and
+specifications. Code `25-R-L-NL` appears in similar exit devices whose
+specifications differ by `RHR`/`LHR` handing. Those rows are close review
+candidates, not automatic duplicates.
+
+V1 uses a deliberately narrow rule:
+
+- a non-NULL product code plus the exact description, manufacturer,
+  specification, size and finish forms one artifact-scoped `PROVISIONAL`
+  identity;
+- a NULL product code forms one `UNRESOLVED` identity per line occurrence;
+- `MODEL_BACKED` is reserved for a future approved mapping and is never
+  emitted by guessing.
+
+That rule produces 120 coded exact-tuple identities and 52 unresolved
+occurrence identities for the canonical Bridgeport artifact. It also leaves
+100 singleton identities. The singleton report is a review tool, not a merge
+machine: repeated uncoded “Power Supply - By Security Contractor” lines may
+or may not be interchangeable products, so they remain separate.
+
+The [Bridgeport singleton audit](../marts/IDENTITY_REVIEW_BRIDGEPORT.md)
+showed why we prefer **under-clustering to over-clustering** in V1:
+
+| Reviewed pair | What the review tells us |
+| --- | --- |
+| `RX-MEL-24-R-C ... LHR ... CON 965 x 2147 Door` vs `... 965 x 2134 Door` | The reviewer judged the hinge hardware equivalent: the door height affects hinge position, not the hinge itself. The exact-tuple rule keeps the lines separate, an example of under-clustering. |
+| `24-R L 630 RHR 4' LENGTH 965 x 2147 Door` vs `... 965 x 2134 Door` | The reviewer identified different-size sweeps for the two doors. The separation is intentional even though the same kind of dimension difference appears in the text. |
+
+These are review judgments, not edits to the canonical descriptions or
+identity mappings. Handing (`LHR` vs `RHR`) likewise needs component-specific
+review: it may be installation context for one item and identify a different
+orderable part for another. Don't strip dimensions or handing globally.
+Separate rows preserve the evidence and can be grouped later; a mistaken
+merge makes the variants harder to find. Future semantic extraction could
+separate orderable attributes from door and installation context, but no
+upstream extraction or V1 identity rules change for this run.
+
+### Partial does not mean complete
+
+A component can have some computable contributions and some unknown ones.
+For example, two compatible `EA`/`PER_SET` lines with quantities `3` and
+NULL produce `takeoff_quantity = 3` and `quantity_status = PARTIAL`: three
+is a known subtotal, not the full requirement. If nothing is computable, the
+quantity is NULL/`UNKNOWN`, never zero.
+
+Missing units are their own bucket. `EA` and `each` remain separate until a
+versioned equivalence rule exists, and no unit conversion is implicit.
+`PER_OPENING` uses only individually enumerated openings of the positional
+parent; opening groups are diagnostic and are never expanded as multipliers.
+The positional JSON pointer, not a repeated hardware-set label, is the safe
+parent key.
+
+### Configuration changes interpretation, not extraction
+
+Activating a config revision must not rerun extraction, canonicalisation or
+raw publication. It creates a new deterministic mart event against the
+already successful raw owner. Raw success and config activation stay durable
+even if Airflow is unavailable; a later reconciler compares the current raw
+owner and active revision with deterministic run IDs and retries delivery.
+A stale event revalidates both before building and again before publication.
+
+The mart has the same two-table visibility problem as raw WAP but a different
+implementation detail: Snowflake's read-committed visibility is per statement,
+so checking input ownership before a transaction is not enough. The publisher
+checks again after its write lock is acquired. That prevents an older queued
+build from overwriting a newer committed projection while still allowing a
+newer event to correct an in-flight build afterwards.
+
+Offline compilation and DuckDB drills prove the logic and failure branches,
+not warehouse privileges or Snowflake execution. Those remain part of the
+separate live approval gate in [the mart runbook](../marts/README.md).
+
 ## What we have proved so far
 
 The offline suite checked fixture reconstruction and exercised the publication
@@ -204,6 +304,26 @@ transaction in DuckDB with simulated stage and dbt inputs. The dbt SQL compiled,
 and the Airflow DAGs imported. These are useful but different kinds of evidence:
 compilation is not a warehouse execution, and importing a DAG is not a DAG run.
 
-The next experiment is the approved Snowflake sandbox: verify privileges,
-stage parsing and actual column types, then repeat the failure drill and
-check all four tables in Snowsight. The [runbook](README.md) explains how.
+The component mart implementation extends that evidence rather than replacing
+it: its offline tests cover exact identities, partial quantities, immutable
+config activation, candidate publication, rollback, stale input and lost commit
+acknowledgements. The live schema, grants, config activation and scheduler
+triggers remain separate operational decisions.
+
+### What the live mart run added
+
+The first live dbt compile passed, but Snowflake rejected the dimension
+materialisation with `Unsupported subquery type cannot be evaluated`.
+The shared scope query had nested correlated checks. Aggregating the pinned
+raw counts and active config revision before joining preserved the ownership,
+cardinality and revision checks and worked on Snowflake. No mart rows were
+published by the failed attempt.
+
+The retry published both marts from the same raw run and activated config.
+All four live dbt tests passed and the Snowflake worksheet confirmed 172
+complete EA facts covering 731 occurrences. Their summed quantity matched
+the raw printed sum of 23,363, with extracted basis and unit fields still
+NULL. This establishes live materialisation and reconciliation for this
+artifact, not a live rollback or Airflow delivery test. The
+[mart runbook](../marts/README.md#verified-live-result) links to the checks
+and records the exact run and revision.

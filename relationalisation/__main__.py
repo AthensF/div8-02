@@ -5,6 +5,8 @@ import json
 import os
 import sys
 
+from marts.notify import notify
+
 from . import artifact_loader
 from .cleanup import cleanup
 from .contract import verify_schema
@@ -29,7 +31,7 @@ def main():
         "--artifact-id", choices=sorted(artifact_loader.FIXTURES), required=True
     )
     sub.add_parser("register-document").add_argument("--extraction-id", required=True)
-    sub.add_parser("register-canonical")
+    sub.add_parser("register-canonical").add_argument("--extraction-id")
     sub.add_parser("cleanup").add_argument("--execute", action="store_true")
     sub.add_parser("run").add_argument("--artifact-id", required=True)
     sub.add_parser("airflow-phase").add_argument("phase", choices=PHASES)
@@ -50,7 +52,7 @@ def main():
             elif args.command == "register-document":
                 row = artifact_loader.register_document(cursor, args.extraction_id)
             else:
-                row = artifact_loader.register_canonical(cursor)
+                row = artifact_loader.register_canonical(cursor, args.extraction_id)
             print(row["artifact_id"])
     elif args.command == "cleanup":
         with session("DBT") as cursor:
@@ -66,6 +68,17 @@ def main():
         for name in PHASES if args.command == "run" else [args.phase]:
             result = phase(name, artifact, token, "airflow" if airflow else "cli")
             print(json.dumps({name: result}), flush=True)
+            if name == "finalise" and result == "succeeded" and os.getenv("DIV8_MART_AUTO_TRIGGER") == "yes":
+                try:
+                    with session() as cursor:
+                        cursor.execute(
+                            f"select artifact_kind, source_kind from {PUBLISHED_SCHEMA}.EXTRACTION_ARTIFACT_REGISTRY "
+                            "where artifact_id = %s", (artifact,),
+                        )
+                        if cursor.fetchone() == ("canonical", "document"):
+                            notify(cursor, artifact, token)
+                except Exception as error:  # noqa: BLE001 - the succeeded run is durable for reconciliation
+                    print(f"mart_notification_pending:{type(error).__name__}", file=sys.stderr)
 
 
 if __name__ == "__main__":

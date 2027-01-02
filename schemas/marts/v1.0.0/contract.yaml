@@ -1,0 +1,21 @@
+contract:
+  name: div8_component_takeoff_mart
+  version: "1.0.0"
+  identity_rule_version: "1.0.0"
+  quantity_rule_version: "1.0.0"
+tables:
+  TAKEOFF_CONFIG:
+    grain: artifact_id, config_revision_id, scope_key
+    authority: 00_takeoff_config.sql
+    revision: immutable once activated; highest fully activated revision wins
+  DIM_COMPONENTS:
+    grain: one exact product-coded tuple per artifact, or one uncoded line occurrence
+    authority: 01_dim_components.sql
+    statuses: [MODEL_BACKED, PROVISIONAL, UNRESOLVED]
+  FCT_COMPONENT_SUMMARY:
+    grain: artifact_id, component_id, null-safe effective unit bucket
+    authority: 02_fct_component_summary.sql
+    statuses: [COMPLETE, PARTIAL, UNKNOWN]
+    partial_quantity: known compatible subtotal only, not a complete requirement
+precedence: set override > artifact override > extracted value
+live_changes: separately approved Snowflake schema creation and config activation
