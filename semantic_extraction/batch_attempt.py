@@ -10,12 +10,13 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from .attempt import ARTIFACT, CONTEXT, MANIFEST, SCHEMA, TEMPLATE, Attempt, utc_now
-from .batching import VERSION, make_batches, merge_batches, parse_batch_conf, split_sets
+from .batching import VERSION, discovered_batches, make_batches, merge_batches, parse_batch_conf, split_sets
 from .context import (
     PILOT_DOCUMENT, PROMPT_FILES, SCHEMAS, ExtractionError, assemble_bridgeport,
     digest, json_bytes, render_prompt, schema_bytes,
 )
 from .provider import PROVIDER_NAME, ProviderFailure, ProviderRequest, USAGE_FIELDS
+from .gate import verified_schedule
 from .validation import structured_schema, validate_schedule, validate_shape
 
 DAG_ID = "semantic_extraction_batched"
@@ -66,6 +67,10 @@ class BatchRun(Attempt):
         self.root.mkdir(exist_ok=True, mode=0o700)
         if (self.root / MANIFEST).exists():
             record = self.manifest()
+            if record.get("window") != config.get("window"):
+                raise ExtractionError("run_config_changed_use_new_run")
+            if record.get("discovery_sha256") and config["mode"] == "document":
+                config["batch_size_policy_version"] = "discovery-document-v1"
             legacy = (record.get("mode") == "document"
                       and record.get("batch_size_policy_version") is None
                       and config.get("batch_size_source") == "explicit")
@@ -79,7 +84,21 @@ class BatchRun(Attempt):
                 raise ExtractionError("provider_settings_changed_use_new_run")
             return
         metadata, markdown = store.read_markdown(config["markdown_conversion_id"])
-        source = assemble_bridgeport(markdown.decode("utf-8"), metadata["pdf_page_count"]).encode("utf-8")
+        if metadata["document_id"] == PILOT_DOCUMENT:
+            if "window" in config:
+                raise ExtractionError("legacy_experiment_uses_fixed_window")
+            source = assemble_bridgeport(markdown.decode("utf-8"), metadata["pdf_page_count"]).encode("utf-8")
+        else:
+            if config["mode"] == "experiment" and "window" not in config:
+                raise ExtractionError("missing_experiment_window")
+            source, report, presentation = verified_schedule(config["markdown_conversion_id"], metadata, markdown)
+            if config["mode"] == "document":
+                config["batch_size_policy_version"] = "discovery-document-v1"
+            payload = json_bytes(report)
+            atomic_write(self.root, "discovery.json", payload)
+            atomic_write(self.root, "presentation.json", presentation)
+            config.update(discovery_sha256=digest(payload), presentation_sha256=digest(presentation),
+                          document_refs=[s["ref"] for s in report["sets"]])
         template = PROMPT_FILES[config["prompt_version"]].read_bytes()
         schema = schema_bytes(SCHEMAS[config["schema_version"]])
         settings = provider.settings()
@@ -97,6 +116,9 @@ class BatchRun(Attempt):
         }
         for name, data in ((CONTEXT, source), (TEMPLATE, template), (SCHEMA, schema)):
             atomic_write(self.root, name, data)
+        if "discovery_sha256" in config:
+            record["provider_settings"].update(discovery_sha256=config["discovery_sha256"],
+                                               presentation_sha256=config["presentation_sha256"])
         self._save(record)
 
     def _batches(self):
@@ -128,8 +150,12 @@ class BatchRun(Attempt):
         context = checked(self.root, CONTEXT, record["markdown_sha256"]).decode("utf-8")
         template = checked(self.root, TEMPLATE, record["prompt_template_sha256"]).decode("utf-8")
         schema = checked(self.root, SCHEMA, record["schema_sha256"])
-        spans = split_sets(context)
-        groups = make_batches(spans, record["batch_size"], record["mode"])
+        if "discovery_sha256" in record:
+            report = json.loads(checked(self.root, "discovery.json", record["discovery_sha256"]))
+            groups = discovered_batches(context, report, record["batch_size"], record.get("window"))
+            record["selected_refs"] = [ref for group in groups for ref in group["refs"]]
+        else:
+            groups = make_batches(split_sets(context), record["batch_size"], record["mode"])
         entries = []
         for group in groups:
             ordinal = group["ordinal"]
@@ -137,12 +163,13 @@ class BatchRun(Attempt):
             folder.mkdir(parents=True, exist_ok=True, mode=0o700)
             source = group["context"].encode("utf-8")
             prompt = render_prompt(template, group["context"]).encode("utf-8")
-            output_schema = structured_schema(schema, group["context"])
+            output_schema = structured_schema(schema, group["context"], evidence=group["evidence"])
             fingerprint = digest(json_bytes([
                 VERSION, record["source_markdown_sha256"], record["markdown_sha256"],
                 record["prompt_template_sha256"], record["schema_sha256"], record["model"],
                 record["provider_settings"]["cli"], record["batch_size"], record["mode"],
                 group["refs"], group["start"], group["end"], digest(prompt), digest(output_schema),
+                *([record["discovery_sha256"], record.get("window")] if "discovery_sha256" in record else []),
             ]))
             entry = {k: group[k] for k in ("ordinal", "refs", "start", "end", "evidence")}
             entry.update(id=digest(json_bytes([self.id, ordinal])), fingerprint=fingerprint,
@@ -200,7 +227,7 @@ class BatchRun(Attempt):
             raise ExtractionError("pydantic_schema_changed_use_new_run")
         context = checked(self._folder(entry), CONTEXT, entry["context_sha256"]).decode("utf-8")
         return validate_schedule(raw, SCHEMAS[record["schema_version"]], context,
-                                 expected_refs=entry["refs"], allowed_refs={str(n) for n in range(1, 91)},
+                                 expected_refs=entry["refs"], allowed_refs=record.get("document_refs", [str(n) for n in range(1, 91)]),
                                  evidence=entry["evidence"])
 
     def _reuse(self, entry, state):
@@ -319,7 +346,8 @@ class BatchRun(Attempt):
             results.append(checked(self._folder(entry), ARTIFACT, state["artifact_sha256"]))
         original = checked(self.root, CONTEXT, record["markdown_sha256"]).decode("utf-8")
         artifact = merge_batches(entries, results, SCHEMAS[record["schema_version"]],
-                                 original, mode=record["mode"])
+                                 original, mode=record["mode"], document_refs=record.get("document_refs"),
+                                 selected_refs=record.get("selected_refs"))
         if (self.root / ARTIFACT).exists() and (self.root / ARTIFACT).read_bytes() != artifact:
             raise ExtractionError("merged_artifact_changed")
         atomic_write(self.root, ARTIFACT, artifact)
@@ -337,7 +365,8 @@ class BatchRun(Attempt):
         merge_batches(self._resolved(), [
             checked(self._folder(e), ARTIFACT, self._load_state(e)["artifact_sha256"])
             for e in self._batches()], SCHEMAS[record["schema_version"]],
-            checked(self.root, CONTEXT, record["markdown_sha256"]).decode(), mode="document")
+            checked(self.root, CONTEXT, record["markdown_sha256"]).decode(), mode="document",
+            document_refs=record.get("document_refs"), selected_refs=record.get("selected_refs"))
         usage = {key: sum((self._load_state(entry).get("usage") or {}).get(key, 0)
                           for entry in self._batches()) for key in USAGE_FIELDS}
         present = {key: any(key in (self._load_state(entry).get("usage") or {})

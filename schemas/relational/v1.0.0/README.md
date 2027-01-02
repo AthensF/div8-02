@@ -41,7 +41,9 @@ Three distinct events:
 
 Artifact bytes live only in a Snowflake stage. The registry is a pointer and
 hash table — no `payload VARIANT` column. Raw and canonical artifacts are
-distinct rows with distinct identities and hashes; `parent_artifact_id` +
+distinct rows with distinct identities and paths. Their hashes may match
+only when replay of the pinned normalization rule proves a byte-identical
+derivation and agrees with the verified lineage. `parent_artifact_id` +
 `raw_artifact_sha256` preserve the canonical→raw relationship. Parse models
 read the staged file directly (same var-resolved stage pattern as
 `document_markdown_pages`).

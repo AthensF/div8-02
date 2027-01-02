@@ -48,12 +48,14 @@ def source_coverage(pages):
     return sets
 
 
-def structured_schema(canonical_schema, markdown):
+def structured_schema(canonical_schema, markdown, *, evidence=None):
     """Constrain the provider without changing the canonical schedule contract."""
     schema = json.loads(canonical_schema)
-    evidence = source_coverage(marked_pages(markdown))
+    if evidence is None:
+        evidence = source_coverage(marked_pages(markdown))
     schema["properties"]["hardware_sets"].update(minItems=len(evidence), maxItems=len(evidence))
-    row_floor = min(item.quantified_rows for item in evidence.values())
+    row_floor = min(item["quantified_rows"] if isinstance(item, dict) else item.quantified_rows
+                    for item in evidence.values())
     if row_floor:
         schema["$defs"]["HardwareSet"]["properties"]["component_lines"]["minItems"] = row_floor
     return json_bytes(schema)
@@ -81,7 +83,7 @@ def validate_shape(raw_json, model):
 def validate_schedule(raw_json, model, markdown, *, expected_refs=None, allowed_refs=None, evidence=None):
     schedule = validate_shape(raw_json, model)
     pages = marked_pages(markdown)
-    source = source_coverage(pages)
+    source = evidence if evidence is not None else source_coverage(pages)
     if evidence is None:
         evidence = source
     refs = list(source if expected_refs is None else expected_refs)
@@ -111,7 +113,10 @@ def validate_schedule(raw_json, model, markdown, *, expected_refs=None, allowed_
         allowed_pages = set(item["pages"]) if isinstance(item, dict) else set(pages)
         heading_page = item["heading_page"] if isinstance(item, dict) else item.heading_page
         parent_pages = check_source(hardware_set.source, allowed_pages)
-        if heading_page not in parent_pages or SET_HEADING.findall(hardware_set.hardware_set_label) != [ref]:
+        label = hardware_set.hardware_set_label
+        label_ok = (label == item["label"] if isinstance(item, dict) and "label" in item
+                    else SET_HEADING.findall(label) == [ref])
+        if heading_page not in parent_pages or not label_ok:
             raise ExtractionError("set_heading_citation_mismatch")
         if isinstance(item, dict) and not set(item["required_pages"]) <= parent_pages:
             raise ExtractionError("continuation_page_not_cited")

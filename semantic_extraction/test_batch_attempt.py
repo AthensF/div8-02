@@ -1,5 +1,6 @@
 """Batch checkpoints are independent, immutable across inference retries, and auditable."""
 
+import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,13 +8,58 @@ from unittest.mock import Mock, patch
 
 from .attempt import ARTIFACT
 from .batch_attempt import BatchRun, PROMPT, checked
-from .context import ExtractionError, digest
+from .context import ExtractionError, digest, json_bytes
+from .discovery import discover
+from .gate import write_report
+from .markdown_integrity import RULES_VERSION
 from .provider import ProviderFailure, ProviderResult
 from .storage import BATCH_COLUMNS, SnowflakeStore
 from .test_batching import predicted, synthetic_source
 
 
 class BatchAttemptTest(unittest.TestCase):
+    def test_gate_to_mapped_batch_with_unseen_refs(self):
+        raw = ("<!-- PDF page 1 -->\n# Package: A-01\nDoors: A101\n|1|Hinge|\n"
+               "<!-- PDF page 2 -->\n# Set #AL 02\nDoors: B01\n|1 Hinge|BB1|\n"
+               "# Set #09\nDoors: C02\n|1 Closer|X1|\n").encode()
+        metadata = dict(document_id="pdf_" + "b" * 64, source_pdf_sha256="b" * 64,
+                        pdf_page_count=2, source_markdown_sha256=digest(raw))
+        self.store.read_markdown.return_value = metadata, raw
+        report = discover(raw.decode(), 2)
+        pdf = self.workspace / "sample.pdf"
+        import pymupdf
+        with pymupdf.open() as document:
+            document.new_page()
+            document.new_page()
+            document.save(pdf)
+        metadata["source_pdf_sha256"] = digest(pdf.read_bytes())
+        report.update(conversion_id=self.conf["markdown_conversion_id"], pdf_sha256=metadata["source_pdf_sha256"],
+                      integrity=dict(rules_version=RULES_VERSION, edits=[], input_sha256=digest(raw),
+                                     output_sha256=digest(raw)))
+        folder = self.workspace / "gate"
+        write_report(folder, pdf, report, raw.decode(), raw.decode())
+        with patch("semantic_extraction.gate.gate_path", return_value=folder):
+            run = BatchRun("window", self.workspace)
+            config = dict(self.conf, window=["AL 02", "09"])
+            run.retrieve(config, "test-model", self.provider, self.store)
+            mapping = run.build(self.store)
+            self.assertEqual(len(mapping), 1)
+            entry = run._resolved()[0]
+            self.assertEqual(entry["refs"], ["AL 02", "09"])
+            self.assertNotIn("A101", entry["context"])
+            candidate = json.loads(predicted([entry]))
+            for item in candidate["hardware_sets"]:
+                item["hardware_set_label"] = f"Set #{item['hardware_set_ref']}"
+            run._validated(entry, json_bytes(candidate))
+            candidate["hardware_sets"].reverse()
+            with self.assertRaisesRegex(ExtractionError, "order_mismatch"):
+                run._validated(entry, json_bytes(candidate))
+            self.provider.extract.assert_not_called()
+            self.store.reserve.assert_not_called()
+            (folder / "derived.md").write_bytes(raw + b"tampered")
+            with self.assertRaisesRegex(ExtractionError, "unverified_schedule_discovery"):
+                BatchRun("tamper", self.workspace).retrieve(config, "test-model", self.provider, self.store)
+
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)

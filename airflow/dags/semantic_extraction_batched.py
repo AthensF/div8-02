@@ -34,9 +34,9 @@ with DAG(
     tags=["semantic_extraction", "snowflake"],
 ) as dag:
     retrieve_markdown = task(
-        "retrieve", task_id="retrieve_markdown", env={"SEMANTIC_RUN_CONF": "{{ dag_run.conf | tojson }}"},
+        "retrieve", task_id="retrieve_markdown", retries=0, env={"SEMANTIC_RUN_CONF": "{{ dag_run.conf | tojson }}"},
     )
-    build_manifest = task("build", task_id="build_manifest", do_xcom_push=True, output_processor=json.loads)
+    build_manifest = task("build", task_id="build_manifest", retries=0, do_xcom_push=True, output_processor=json.loads)
     extract_and_validate_batch = BashOperator.partial(
         task_id="extract_and_validate_batch", cwd=str(ROOT),
         bash_command=f"{PYTHON} -m semantic_extraction batch_process",

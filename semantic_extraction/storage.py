@@ -46,9 +46,13 @@ def artifact_path(record):
     extraction = record["extraction_id"]
     prompt, schema = record["prompt_version"], record["schema_version"]
     if not (conversion_id_valid(conversion) and conversion_id_valid(extraction)
-            and prompt in PROMPT_FILES and schema in SCHEMAS and record["document_id"] == PILOT_DOCUMENT):
+            and prompt in PROMPT_FILES and schema in SCHEMAS and (
+                record["document_id"] == PILOT_DOCUMENT or (
+                    conversion_id_valid(record.get("source_pdf_sha256"))
+                    and record["document_id"] == "pdf_" + record["source_pdf_sha256"]
+                ))):
         raise ExtractionError("invalid_stage_artifact_path")
-    return f"{STAGE}/{PILOT_DOCUMENT}/{conversion}/{prompt}/{schema}/{extraction}/{ARTIFACT}"
+    return f"{STAGE}/{record['document_id']}/{conversion}/{prompt}/{schema}/{extraction}/{ARTIFACT}"
 
 
 def _get_file(cursor, path, filename):
@@ -184,14 +188,18 @@ class SnowflakeStore:
         if not rows:
             raise ExtractionError("markdown_conversion_not_found")
         project, document, pdf_hash, page_count = rows[0][:4]
-        if project != PILOT_DOCUMENT or document != PILOT_DOCUMENT or not conversion_id_valid(pdf_hash):
-            raise ExtractionError("not_bridgeport_markdown")
-        if tuple(row[4] for row in rows) != tuple(range(1, 50)) or page_count != 49 or any(
+        legacy = document == PILOT_DOCUMENT
+        if not conversion_id_valid(pdf_hash) or project != document or not (legacy or document == f"pdf_{pdf_hash}"):
+            raise ExtractionError("invalid_markdown_identity")
+        if page_count != len(rows) or (legacy and page_count != 49) or (
+            tuple(row[4] for row in rows) != tuple(range(1, len(rows) + 1))
+        ) or any(
             row[:4] != rows[0][:4] for row in rows
         ):
-            raise ExtractionError("unexpected_bridgeport_page_rows")
-        path = f"{MARKDOWN_STAGE}/{conversion}/{MARKDOWN}"
-        staged = _get_file(self.cursor, path, MARKDOWN)
+            raise ExtractionError("unexpected_markdown_page_rows")
+        name = "bridgeport.md" if legacy else MARKDOWN
+        path = f"{MARKDOWN_STAGE}/{conversion}/{name}"
+        staged = _get_file(self.cursor, path, name)
         pages = marked_pages(staged.decode("utf-8"))
         if list(pages.items()) != [(page, f"\n\n{text}\n\n") for _, _, _, _, page, text in rows]:
             raise ExtractionError("staged_markdown_differs_from_page_rows")

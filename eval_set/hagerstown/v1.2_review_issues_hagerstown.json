@@ -1,0 +1,82 @@
+{
+  "review_issues": [
+    {
+      "hardware_set_ref": "X01",
+      "entity": "component_line",
+      "field": "product_code",
+      "page_numbers": [
+        19
+      ],
+      "issue_type": "INCORRECT_PRODUCT_CODE",
+      "source_evidence": "2 EA COVER PLATE DOGGING KIT-LDK-98 US28 VON",
+      "explanation": "The complete catalog value is a multi-word product code. Removing the descriptive DOGGING prefix loses part of the manufacturer catalog identifier.",
+      "resolution_status": "RESOLVED",
+      "resolution": "DOGGING KIT-LDK-98"
+    },
+    {
+      "hardware_set_ref": "X05",
+      "entity": "component_line",
+      "field": "product_code",
+      "page_numbers": [
+        23
+      ],
+      "issue_type": "INCORRECT_PRODUCT_CODE",
+      "source_evidence": "2 EA COVER PLATE DOGGING KIT-LDK-98 US28 VON",
+      "explanation": "The complete catalog value is a multi-word product code. Removing the descriptive DOGGING prefix loses part of the manufacturer catalog identifier.",
+      "resolution_status": "RESOLVED",
+      "resolution": "DOGGING KIT-LDK-98"
+    },
+    {
+      "hardware_set_ref": "09",
+      "entity": "component_line",
+      "field": "product_specification",
+      "page_numbers": [
+        9
+      ],
+      "issue_type": "MISASSIGNED_FINISH_CONTINUATION",
+      "source_evidence": "Native PDF: VAC) continues in the catalog column (x=274.6 pt); R is in the finish column (x=469.8 pt) below ANCL.",
+      "explanation": "Previous value: 9542 HL/D AS REQ (120/240 VAC) R. The two occurrences have the same native PDF layout. The reviewer confirmed the page 9 catalog ending and the page 16 finish.",
+      "resolution_status": "RESOLVED",
+      "resolution": "9542 HL/D AS REQ (120/240 VAC)"
+    },
+    {
+      "hardware_set_ref": "09",
+      "entity": "component_line",
+      "field": "finish",
+      "page_numbers": [
+        9
+      ],
+      "issue_type": "MISASSIGNED_FINISH_CONTINUATION",
+      "source_evidence": "Native PDF: VAC) continues in the catalog column (x=274.6 pt); R is in the finish column (x=469.8 pt) below ANCL.",
+      "explanation": "Previous value: ANCL. The two occurrences have the same native PDF layout. The reviewer confirmed the page 9 catalog ending and the page 16 finish.",
+      "resolution_status": "RESOLVED",
+      "resolution": "ANCLR"
+    },
+    {
+      "hardware_set_ref": "11C",
+      "entity": "component_line",
+      "field": "product_specification",
+      "page_numbers": [
+        16
+      ],
+      "issue_type": "MISASSIGNED_FINISH_CONTINUATION",
+      "source_evidence": "Native PDF: VAC) continues in the catalog column (x=274.6 pt); R is in the finish column (x=469.8 pt) below ANCL.",
+      "explanation": "Previous value: 9542 HL/D AS REQ (120/240 VAC) R. The two occurrences have the same native PDF layout. The reviewer confirmed the page 9 catalog ending and the page 16 finish.",
+      "resolution_status": "RESOLVED",
+      "resolution": "9542 HL/D AS REQ (120/240 VAC)"
+    },
+    {
+      "hardware_set_ref": "11C",
+      "entity": "component_line",
+      "field": "finish",
+      "page_numbers": [
+        16
+      ],
+      "issue_type": "MISASSIGNED_FINISH_CONTINUATION",
+      "source_evidence": "Native PDF: VAC) continues in the catalog column (x=274.6 pt); R is in the finish column (x=469.8 pt) below ANCL.",
+      "explanation": "Previous value: ANCL. The two occurrences have the same native PDF layout. The reviewer confirmed the page 9 catalog ending and the page 16 finish.",
+      "resolution_status": "RESOLVED",
+      "resolution": "ANCLR"
+    }
+  ]
+}

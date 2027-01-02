@@ -14,7 +14,7 @@ with staged_pages as (
     select
         $1 as page_object,
         metadata$filename as staged_filename
-    from @{{ target.database }}.{{ target.schema }}.div8_markdown_stage/{{ conversion_id }}/bridgeport.pages.jsonl
+    from @{{ target.database }}.{{ target.schema }}.div8_markdown_stage/{{ conversion_id }}/document.pages.jsonl
         (file_format => '{{ target.database }}.{{ target.schema }}.DIV8_MARKDOWN_JSON')
 )
 

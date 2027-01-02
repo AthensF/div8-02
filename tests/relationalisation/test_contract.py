@@ -19,6 +19,7 @@ from relationalisation.generate_dbt_tests import generate, verify_generated
 from relationalisation.generate_setup_sql import SETUP_PATH, generate_setup_sql
 from relationalisation.project import project_document, tables_digest
 from relationalisation.settings import ROOT, RelationalisationError, require_stage_path
+from schedule_normalization import normalize_v1
 from semantic_extraction.context import digest, json_bytes
 
 GOLD = "fixture_gold_bridgeport_v1"
@@ -94,9 +95,7 @@ class Fidelity(unittest.TestCase):
         with self.assertRaisesRegex(RelationalisationError, "hash_mismatch"):
             validate_artifact_bytes(EXAMPLE.read_bytes(), "0" * 64)
 
-    def test_canonical_sidecar_and_parent(self):
-        raw = EXAMPLE.read_bytes()
-        payload = json_bytes(load_json(raw))
+    def _canonical_case(self, raw, payload):
         sha, raw_sha = digest(payload), digest(raw)
         version = "1.0.0"
         parent = {
@@ -115,7 +114,7 @@ class Fidelity(unittest.TestCase):
         }
         derivation = digest(json_bytes([version, version, raw_sha, sha]))
         directory = parent["stage_path"].rsplit("/", 1)[0] + f"/canonical/{version}/{sha}"
-        audit = {
+        audit = normalize_v1(raw).audit if sha == raw_sha else {
             "schema_version": version,
             "rules_version": version,
             "input_sha256": raw_sha,
@@ -146,12 +145,37 @@ class Fidelity(unittest.TestCase):
             "lineage_stage_path": directory + "/lineage.json",
             "normalization": {"source_sha256": raw_sha, "derivation_id": derivation, "canonical_sha256": sha},
         }
+        return parent, receipt, sidecar
+
+    def test_canonical_sidecar_and_parent(self):
+        raw = EXAMPLE.read_bytes()
+        payload = json_bytes(load_json(raw))
+        parent, receipt, sidecar = self._canonical_case(raw, payload)
         with patch.object(loader, "download", side_effect=[sidecar, payload, b"altered"]):
             row, _ = loader._canonical(None, parent, receipt)
             self.assertEqual(row["parent_artifact_id"], parent["artifact_id"])
-            self.assertTrue(row["artifact_id"].endswith(derivation))
+            self.assertTrue(row["artifact_id"].endswith(receipt["normalization"]["derivation_id"]))
             with self.assertRaisesRegex(RelationalisationError, "canonical_lineage_mismatch"):
                 loader._canonical(None, parent, receipt)
+
+    def test_equal_hash_requires_proven_noop(self):
+        for raw, accepted in ((normalize_v1(EXAMPLE.read_bytes()).canonical_bytes, True),
+                              (EXAMPLE.read_bytes(), False)):
+            parent, receipt, sidecar = self._canonical_case(raw, raw)
+            if not accepted:
+                lineage = load_json(sidecar)
+                lineage["normalization_audit"]["canonical_sha256"] = receipt["artifact_sha256"]
+                lineage["normalization_audit"]["derivation_id"] = receipt["normalization"]["derivation_id"]
+                sidecar = json_bytes(lineage)
+                receipt["lineage_sha256"] = digest(sidecar)
+            with patch.object(loader, "download", side_effect=[sidecar, raw, raw]):
+                if accepted:
+                    row, _ = loader._canonical(None, parent, receipt)
+                    self.assertNotEqual(row["artifact_id"], parent["artifact_id"])
+                    self.assertEqual(row["artifact_sha256"], parent["artifact_sha256"])
+                else:
+                    with self.assertRaisesRegex(RelationalisationError, "canonical_noop_replay_failed"):
+                        loader._canonical(None, parent, receipt)
 
     def test_input_boundaries(self):
         with self.assertRaises(RelationalisationError):

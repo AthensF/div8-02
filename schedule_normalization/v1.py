@@ -10,10 +10,13 @@ from pydantic import ValidationError
 from semantic_extraction.schemas.v1 import HardwareSchedule
 
 RULES_VERSION = "1.0.0"
+LATEST_RULES_VERSION = "1.1.0"
 SCHEMA_VERSION = "1.0.0"
 RULE_ID = "opening_group.item_ref.printed_item"
 # The first rule mirrors the existing evaluator's documented alias syntax.
 GROUP_ALIAS = re.compile(r"(?:Item\s*#\s*)?([0-9]+)", re.IGNORECASE)
+GROUP_ALIAS_WITH_BARE_HASH = re.compile(r"(?:(?:Item\s*)?#\s*)?([0-9]+)", re.IGNORECASE)
+RULE_PATTERNS = {RULES_VERSION: GROUP_ALIAS, LATEST_RULES_VERSION: GROUP_ALIAS_WITH_BARE_HASH}
 
 
 class NormalizationError(ValueError):
@@ -65,17 +68,23 @@ def _validated(raw):
         raise NormalizationError("invalid_json") from None
 
 
-def canonical_group_ref(value):
+def canonical_group_ref(value, *, rules_version=RULES_VERSION):
     """Return the existing evaluator-compatible match key, preserving digit spelling."""
     if value is None:
         return None
-    match = GROUP_ALIAS.fullmatch(value.strip())
+    match = _pattern(rules_version).fullmatch(value.strip())
     return match[1] if match else value
 
 
-def _classify(value):
-    match = GROUP_ALIAS.fullmatch(value.strip())
-    if match and value.strip().lower().startswith("item"):
+def _pattern(rules_version):
+    if rules_version not in RULE_PATTERNS:
+        raise NormalizationError("unsupported_normalization_rules_version")
+    return RULE_PATTERNS[rules_version]
+
+
+def _classify(value, pattern):
+    match = pattern.fullmatch(value.strip())
+    if match and "#" in value:
         return match[1], "transformed"
     if match and value == match[1]:
         return value, "already_canonical"
@@ -83,8 +92,7 @@ def _classify(value):
 
 
 def normalize_v1(raw, *, rules_version=RULES_VERSION):
-    if rules_version != RULES_VERSION:
-        raise NormalizationError("unsupported_normalization_rules_version")
+    pattern = _pattern(rules_version)
     source = _validated(raw)
     document = source.model_dump(mode="json")
     candidates, changes, collisions = [], [], []
@@ -94,7 +102,7 @@ def normalize_v1(raw, *, rules_version=RULES_VERSION):
         for group_ordinal, group in enumerate(hardware_set["opening_groups"]):
             path = f"/hardware_sets/{set_ordinal}/opening_groups/{group_ordinal}/item_ref"
             original = group["item_ref"]
-            canonical, status = _classify(original)
+            canonical, status = _classify(original, pattern)
             candidate = {
                 "json_path": path, "hardware_set_ref": set_ref, "status": status,
                 "original": original, "canonical": canonical, "rule_id": RULE_ID,

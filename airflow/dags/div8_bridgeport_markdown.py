@@ -1,4 +1,4 @@
-"""Run the local Bridgeport landing workflow when a PDF arrival is submitted."""
+"""Land page-level Markdown after structural schedule checks."""
 
 from datetime import datetime, timedelta, timezone
 from os import environ
@@ -33,6 +33,12 @@ with DAG(
         append_env=True,
         do_xcom_push=True,
     )
+    integrity = BashOperator(
+        task_id="schedule_integrity", retries=0, cwd=str(ROOT),
+        bash_command=f"{PYTHON} -m semantic_extraction.gate",
+        env={"PDF_ARRIVAL": '{{ dag_run.conf | tojson }}', "DIV8_CONVERSION_ID": CONVERSION},
+        append_env=True, do_xcom_push=False,
+    )
     prepare_snowflake = BashOperator(
         task_id="prepare_snowflake",
         cwd=str(ROOT),
@@ -61,4 +67,4 @@ with DAG(
         do_xcom_push=False,
     )
 
-    convert_pdf >> prepare_snowflake >> upload_markdown >> dbt_build
+    convert_pdf >> integrity >> prepare_snowflake >> upload_markdown >> dbt_build

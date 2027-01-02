@@ -7,6 +7,7 @@ from pathlib import Path
 
 import yaml
 
+from schedule_normalization import NormalizationError, normalize_v1
 from semantic_extraction.context import digest, json_bytes
 
 from .artifact_validation import load_strict_json, validate_artifact_bytes
@@ -203,7 +204,6 @@ def _canonical(cursor, parent, receipt):
     rules = receipt["rules_version"]
     if (
         receipt.get("verified") is not True
-        or sha == raw_sha
         or rules not in CONTRACT["compatibility"]["normalization_rules_versions"]
     ):
         raise RelationalisationError("canonical_receipt_ineligible")
@@ -253,6 +253,17 @@ def _canonical(cursor, parent, receipt):
             "canonical_sha256": sha,
         },
     )
+    if sha == raw_sha:
+        parent_bytes = download(cursor, parent["stage_path"])
+        if digest(parent_bytes) != raw_sha:
+            raise RelationalisationError("canonical_noop_parent_hash_mismatch")
+        try:
+            replay = normalize_v1(parent_bytes, rules_version=rules)
+        except NormalizationError as error:
+            raise RelationalisationError("canonical_noop_replay_failed") from error
+        if replay.canonical_bytes != parent_bytes or replay.audit["transformations"]:
+            raise RelationalisationError("canonical_noop_replay_failed")
+        _compare(lineage["normalization_audit"], replay.audit)
     row = dict(
         parent,
         artifact_id=f"{parent['artifact_id']}_canonical_{derivation}",

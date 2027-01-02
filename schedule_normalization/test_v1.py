@@ -3,7 +3,7 @@
 import json
 import unittest
 
-from .v1 import NormalizationCollision, NormalizationError, normalize_v1
+from .v1 import LATEST_RULES_VERSION, NormalizationCollision, NormalizationError, normalize_v1
 
 
 def schedule(*ids):
@@ -23,6 +23,16 @@ def schedule(*ids):
 
 
 class NormalizeV1Tests(unittest.TestCase):
+    def test_bare_hash_is_versioned_and_does_not_coerce_digits(self):
+        self.assertEqual(normalize_v1(schedule("#038")).audit["transformations"], [])
+        result = normalize_v1(schedule("#038", "38", "Item #51\nItem #52"), rules_version=LATEST_RULES_VERSION)
+        groups = json.loads(result.canonical_bytes)["hardware_sets"][0]["opening_groups"]
+        self.assertEqual([group["item_ref"] for group in groups], ["038", "38", "Item #51\nItem #52"])
+        self.assertEqual(result.canonical_bytes,
+                         normalize_v1(result.canonical_bytes, rules_version=LATEST_RULES_VERSION).canonical_bytes)
+        with self.assertRaises(NormalizationCollision):
+            normalize_v1(schedule("Item #38", "#38"), rules_version=LATEST_RULES_VERSION)
+
     def test_symmetric_rule_and_byte_idempotence(self):
         for printed in ("Item #0150", "item#0150", "ITEM  # 0150"):
             raw = schedule(printed)

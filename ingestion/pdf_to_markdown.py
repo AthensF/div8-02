@@ -1,4 +1,4 @@
-"""Render the Bridgeport reference into full Markdown and page JSONL."""
+"""Render a PDF into full Markdown and page JSONL."""
 
 import argparse
 import hashlib
@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 from .arrival import WORK, require_pdf, validate_event
 
-DOCUMENT = "bridgeport"
+DOCUMENT = "document"
 MARKDOWN = f"{DOCUMENT}.md"
 PAGES = f"{DOCUMENT}.pages.jsonl"
 RENDERER = "pymupdf4llm"
@@ -22,13 +22,18 @@ def _sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def conversion_fingerprint(metadata, markdown):
+    fingerprint = json.dumps([metadata, OPTIONS, _sha(markdown)], sort_keys=True)
+    return _sha(fingerprint.encode("utf-8"))
+
+
 def artifacts(filename, pdf_sha, renderer_version, page_count, chunks):
     pages = [(chunk["metadata"]["page_number"], chunk["text"]) for chunk in chunks]
     if not page_count or [number for number, _ in pages] != list(range(1, page_count + 1)):
         raise ValueError("Converter did not return exactly one chunk per physical page in order")
     metadata = {
-        "project_id": DOCUMENT,
-        "document_id": DOCUMENT,
+        "project_id": f"pdf_{pdf_sha}",
+        "document_id": f"pdf_{pdf_sha}",
         "source_pdf_filename": filename,
         "source_pdf_sha256": pdf_sha,
         "renderer": RENDERER,
@@ -36,8 +41,7 @@ def artifacts(filename, pdf_sha, renderer_version, page_count, chunks):
         "pdf_page_count": page_count,
     }
     md = "".join(f"<!-- PDF page {number} -->\n\n{text}\n\n" for number, text in pages)
-    fingerprint = json.dumps([metadata, OPTIONS, _sha(md.encode("utf-8"))], sort_keys=True)
-    conversion_id = _sha(fingerprint.encode("utf-8"))
+    conversion_id = conversion_fingerprint(metadata, md.encode("utf-8"))
     records = [
         {**metadata, "conversion_id": conversion_id, "page_id": f"{conversion_id}:{number}",
          "pdf_page_number": number, "markdown": text}
