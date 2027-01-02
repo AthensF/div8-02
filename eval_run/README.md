@@ -59,6 +59,14 @@ predictions were generated earlier with
 
 For another prediction, supply one project directly or use a manifest with a `projects` array. Paths inside a manifest are relative to that file. Give each project or schedule a unique `project_id`. Set `pdf_page_count` when the physical page count is known. Optional project metadata accepts `prediction_run_id`, `gold_dataset_version`, `model`, `prompt_version`, `schema_version`, and `notes`.
 
+The general CLI scores independently canonicalised prediction and gold by
+default using group-reference rules `1.1.0`. It preserves the inputs and
+writes both scored artifacts and transformation audits under `canonical/`
+in the specified output directory. Use `--canonical-rules 1.0.0` for the
+historical rules or `--raw-diagnostic` for a separate raw comparison. This
+does not stage or publish predictions; historical Bridgeport report
+entry points and published artifacts are unchanged.
+
 ```sh
 python -m eval_run \
   --project bridgeport \

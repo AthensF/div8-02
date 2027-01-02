@@ -3,6 +3,9 @@
 import argparse
 from pathlib import Path
 
+from schedule_normalization import LATEST_RULES_VERSION, RULES_VERSION
+
+from .canonical_inputs import canonical_inputs
 from .inputs import load_json
 from .matching import MATCHING_MODES
 from .normalization import Profile
@@ -20,7 +23,11 @@ def main(argv=None):
     parser.add_argument("--normalization-config", type=Path, help="Optional JSON comparison profile")
     parser.add_argument("--matching-mode", choices=MATCHING_MODES, default="baseline",
                         help="Entity matching view; baseline preserves historical behavior")
-    parser.add_argument("--output", type=Path, default=Path(__file__).parent, help="Directory for audit outputs")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--canonical-rules", choices=(RULES_VERSION, LATEST_RULES_VERSION),
+                      help=f"Canonical rules version (default: {LATEST_RULES_VERSION})")
+    mode.add_argument("--raw-diagnostic", action="store_true", help="Compare raw inputs instead of scoring the canonical pair")
+    parser.add_argument("--output", type=Path, required=True, help="New directory for audit outputs")
     args = parser.parse_args(argv)
     try:
         if args.manifest:
@@ -43,12 +50,21 @@ def main(argv=None):
                 pdf_page_count=args.pdf_page_count, metadata=metadata,
             )]
         profile = Profile(**load_json(args.normalization_config.read_bytes())) if args.normalization_config else Profile()
+        output = args.output / "raw-diagnostic" if args.raw_diagnostic else args.output
+        if not args.raw_diagnostic:
+            if args.matching_mode in ("alias", "relationship"):
+                parser.error("extra alias matching is only available with --raw-diagnostic")
+            source_paths = {Path(getattr(project, side)).resolve() for project in projects
+                            for side in ("gold", "predicted")}
+            if any(path.is_relative_to(output.resolve()) for path in source_paths):
+                parser.error("canonical evaluation output must be separate from the input files")
+            projects = canonical_inputs(projects, output, args.canonical_rules or LATEST_RULES_VERSION)
         run, metrics, entities, fields = evaluate(projects, profile, matching_mode=args.matching_mode)
-        write_results(args.output, run, metrics, entities, fields)
+        write_results(output, run, metrics, entities, fields)
     except (OSError, TypeError, ValueError) as error:
         parser.error(str(error))
 
-    print(f"{run['eval_run_id']} · {args.output / 'report.md'}")
+    print(f"{run['eval_run_id']} · {output / 'report.md'}")
     states = {project["semantic_status"] for project in run["projects"]}
     return 2 if "unavailable" in states else int("partial" in states)
 

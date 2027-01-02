@@ -1,0 +1,715 @@
+{
+  "review_issues": [
+    {
+      "hardware_set_ref": "AL 01",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        2
+      ],
+      "issue_type": "MISSING_SIZE",
+      "source_evidence": "1 Offset Door Pull(s) 910P 36 US10B HA",
+      "explanation": "User confirmed that 36 is the pull size. Keep the full catalog specification and do not infer a unit.",
+      "resolution_status": "RESOLVED",
+      "resolution": "36"
+    },
+    {
+      "hardware_set_ref": "06",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        6
+      ],
+      "issue_type": "MISSING_SIZE",
+      "source_evidence": "1 Offset Door Pull(s) 910P 36 US10B HA",
+      "explanation": "User confirmed that 36 is the pull size. Keep the full catalog specification and do not infer a unit.",
+      "resolution_status": "RESOLVED",
+      "resolution": "36"
+    },
+    {
+      "hardware_set_ref": "07",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        6
+      ],
+      "issue_type": "MISSING_SIZE",
+      "source_evidence": "1 Door Pull 910B 36 US32D HA",
+      "explanation": "User confirmed that 36 is the pull size. Keep the full catalog specification and do not infer a unit.",
+      "resolution_status": "RESOLVED",
+      "resolution": "36"
+    },
+    {
+      "hardware_set_ref": "02",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        3
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "2 Kick Plate(s) 190S 10\" x 1\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 1\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "03",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        4
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "04",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        5
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "05",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        5
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "4 Protection Plate(s) 190S 10\" x 1\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 1\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "06",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        6
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "07",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        6
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "08",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        7
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "09",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        7
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "10",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        8
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "11",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        8
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "12",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        9
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "13",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        9
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "14",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        10
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "16",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        10
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Armor Plate(s) 190S 34\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "34\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "17",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        11
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "18",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        11
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "19",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        12
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "20",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        12
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "21",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        12
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "22",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        12
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "23",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        13
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "2 Kick Plate(s) 190S 10\" x 1\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 1\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "24",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        13
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "24",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        13
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Mop Plate(s) 190S 4\" x 1\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "4\" x 1\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "25",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        14
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "25",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        14
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Mop Plate(s) 190S 4\" x 1\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "4\" x 1\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "26",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        15
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "26",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        15
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Mop Plate(s) 190S 4\" x 1\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "4\" x 1\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "27",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        16
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "27",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        16
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Mop Plate(s) 190S 4\" x 1\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "4\" x 1\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "28",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        16
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "28",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        16
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Mop Plate(s) 190S 4\" x 1\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "4\" x 1\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "29",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        16
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "29",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        16
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Mop Plate(s) 190S 4\" x 1\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "4\" x 1\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "30",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        17
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "30",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        17
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Mop Plate(s) 190S 4\" x 1\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "4\" x 1\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "31",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        17
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "31",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        17
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Mop Plate(s) 190S 4\" x 1\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "4\" x 1\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "32",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        18
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "32",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        18
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Mop Plate(s) 190S 4\" x 1\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "4\" x 1\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "U-01",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        18
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "U-02",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        19
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "U-03",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        19
+      ],
+      "issue_type": "INCORRECT_SIZE",
+      "source_evidence": "1 Kick Plate(s) 190S 10\" x 2\" LDW US32D HA",
+      "explanation": "User clarified in v1.3 that LDW is part of size, superseding the v1.2 exclusion. Preserve LDW in the catalog specification, size, and original evidence.",
+      "resolution_status": "RESOLVED",
+      "resolution": "10\" x 2\" LDW",
+      "adjudication_revision": "v1.3",
+      "supersedes": "v1.2 LDW exclusion"
+    },
+    {
+      "hardware_set_ref": "30",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        17
+      ],
+      "issue_type": "MISSING_SIZE",
+      "source_evidence": "1 Door Pull(s) 975P 36 US32D HA",
+      "explanation": "User confirmed that 36 is the pull size, consistent with the earlier 910P/910B pull-size adjudication. Keep the full catalog specification and do not infer a unit.",
+      "resolution_status": "RESOLVED",
+      "resolution": "36",
+      "adjudication_revision": "v1.3"
+    },
+    {
+      "hardware_set_ref": "02",
+      "entity": "component_line",
+      "field": "product_code",
+      "page_numbers": [
+        3
+      ],
+      "issue_type": "MISSING_PRODUCT_CODE",
+      "source_evidence": "1 Door Pull(s) H 12J US32D HA",
+      "explanation": "User adjudicated product_code as H 12J. Note that the document option legend separately defines H as Handicap Clearance (3\"); this decision therefore treats the leading H as part of the desired product-code value for this row.",
+      "resolution_status": "RESOLVED",
+      "resolution": "H 12J",
+      "adjudication_revision": "v1.3"
+    },
+    {
+      "hardware_set_ref": "05",
+      "entity": "component_line",
+      "field": "product_code",
+      "page_numbers": [
+        5
+      ],
+      "issue_type": "PRODUCT_CODE_BOUNDARY",
+      "source_evidence": "2 Magnetic Holder(s) 380 Series as Req'd LS HA",
+      "explanation": "User confirmed that Series is part of the catalog identifier. Exclude only the trailing as Req'd qualification.",
+      "resolution_status": "RESOLVED",
+      "resolution": "380 Series",
+      "adjudication_revision": "v1.3"
+    }
+  ]
+}

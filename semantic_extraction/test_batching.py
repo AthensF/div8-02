@@ -3,7 +3,8 @@
 import json
 import unittest
 
-from .batching import make_batches, merge_batches, parse_batch_conf, split_sets
+from .batching import discovered_batches, make_batches, merge_batches, parse_batch_conf, split_sets
+from .discovery import discover
 from .context import ExtractionError, digest, json_bytes
 from .schemas.v1 import HardwareSchedule
 from .validation import validate_schedule
@@ -76,6 +77,23 @@ def predicted(entries):
 
 
 class BatchBoundaryTest(unittest.TestCase):
+    def test_discovered_lists_and_continuations_stay_in_scope(self):
+        source = ("<!-- PDF page 1 -->\n# Hardware Group No. 01A\n|For use|on Do|or #(s):|\n"
+                  "|---|---|---|\n|001|012<br>015A||\n|Each to|have:||\n|3|EA|HINGE|\n"
+                  "<!-- PDF page 2 -->\n|1|EA|LOCK|\n# Set #AL 02\nDoors: D001\n"
+                  "|1 Exit Device|AA|\nShared with D99\n|Door#|HwSet#|\n|D20|01|\n")
+        report = discover(source, 2)
+        first, second = discovered_batches(source, report, 1)
+        self.assertEqual(first["evidence"]["01A"]["opening_tags"], ["001", "012", "015A"])
+        self.assertEqual(first["evidence"]["01A"]["required_pages"], [1, 2])
+        self.assertNotIn("AL 02", first["context"])
+        self.assertNotIn("D20", second["context"])
+        self.assertEqual(second["evidence"]["AL 02"]["opening_tags"], ["D001"])
+        with self.assertRaisesRegex(ExtractionError, "invalid_experiment_window"):
+            discovered_batches(source, report, 2, ["AL 02", "01A"])
+        with self.assertRaisesRegex(ExtractionError, "unverified_schedule_discovery"):
+            discovered_batches(source, dict(report, status="NEEDS_REVIEW"), 2)
+
     def setUp(self):
         self.source = synthetic_source()
         self.spans = split_sets(self.source)

@@ -1,0 +1,43 @@
+{
+  "review_issues": [
+    {
+      "hardware_set_ref": "AL 01",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        2
+      ],
+      "issue_type": "MISSING_SIZE",
+      "source_evidence": "1 Offset Door Pull(s) 910P 36 US10B HA",
+      "explanation": "User confirmed that 36 is the pull size. Keep the full catalog specification and do not infer a unit.",
+      "resolution_status": "RESOLVED",
+      "resolution": "36"
+    },
+    {
+      "hardware_set_ref": "06",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        6
+      ],
+      "issue_type": "MISSING_SIZE",
+      "source_evidence": "1 Offset Door Pull(s) 910P 36 US10B HA",
+      "explanation": "User confirmed that 36 is the pull size. Keep the full catalog specification and do not infer a unit.",
+      "resolution_status": "RESOLVED",
+      "resolution": "36"
+    },
+    {
+      "hardware_set_ref": "07",
+      "entity": "component_line",
+      "field": "size",
+      "page_numbers": [
+        6
+      ],
+      "issue_type": "MISSING_SIZE",
+      "source_evidence": "1 Door Pull 910B 36 US32D HA",
+      "explanation": "User confirmed that 36 is the pull size. Keep the full catalog specification and do not infer a unit.",
+      "resolution_status": "RESOLVED",
+      "resolution": "36"
+    }
+  ]
+}

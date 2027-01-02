@@ -1,4 +1,4 @@
-"""Preflight, upload, or verify Bridgeport Markdown in Snowflake."""
+"""Preflight, upload, or verify a PDF conversion in Snowflake."""
 
 import argparse
 import json

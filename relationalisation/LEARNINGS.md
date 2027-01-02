@@ -327,3 +327,125 @@ NULL. This establishes live materialisation and reconciliation for this
 artifact, not a live rollback or Airflow delivery test. The
 [mart runbook](../marts/README.md#verified-live-result) links to the checks
 and records the exact run and revision.
+
+## Extraction prompt learning: supplier clauses and source fidelity
+
+Hagerstown set `10A` has `(BY DIV. 28)` visually wrapped within the catalog
+column on [physical PDF page 10](../eval_set/hagerstown/Hagerstown%20-%20Door%20Schedule%20-%20REF.pdf#page=10).
+The actual `10A` Markdown splits and reorders it as `<br>DIV. 28)|(BY`.
+The model carried that fragment into `product_specification`, cited it
+in `source.raw_text`, and still correctly identified `provided_by` as
+`DIV. 28`. The earlier comparison against clean Markdown showed set `10`,
+not `10A`; the malformed order was already in the model input.
+
+- [Extraction-ready Markdown, set 10A](../.div8/integrity/65502b774650bceac18afb07f86bddca3c5c3aac3b621dea8966f8e6dd82c8a4/7-1.0.0-1.0.0/extraction-ready.md#L526)
+- [Frozen batch 2 input, exact row](../.div8/semantic/2245d97784fbb730974965b1d19c4eb44820d07f4720b27d08501b57dfcfdea9/batches/0002/schedule.md#L11)
+- [Gold JSON, specification](../.div8/hagerstown-full-prompt14-v1/gold.readable.json#L4798) and [prediction JSON, specification and cited evidence](../.div8/hagerstown-full-prompt14-v1/prediction.readable.json#L4798)
+
+For a future prompt revision, distinguish supplier or scope clauses such
+as `(BY DIV. 28)` from catalog identifiers. Keep the clause attached to
+the component it qualifies, use `provided_by` for explicit scope, and do
+not treat the clause as `product_code`. Preserve the printed order in
+the specification and quote the source as supplied in `source.raw_text`;
+normalising a visual wrap in a structured field does not justify
+rewriting its evidence. Matching a quote against the Markdown checks
+fidelity to the model input, not fidelity of that input to the PDF.
+This note does not change the prompt, validator, or Markdown pipeline.
+
+## Extraction prompt idea: document-specific legends
+
+Gerrard's first physical PDF page contains finish, manufacturer, and option
+legends before the hardware sets. Those legends explain abbreviations and
+suffixes such as `LAR`, `LDW`, `EPT Prep`, `ER EX`, `EC2`, `SFIC`, and
+`NRP`, which affect product-code, size, finish, and manufacturer
+boundaries.
+
+A possible future design is a controlled system-prompt generator that
+inspects the converted document and adds only evidence-backed,
+document-specific vocabulary to the extraction prompt. An alternative is
+to enrich the incoming Markdown with a clearly delimited legend context
+before the hardware sets. Either design would need deterministic source
+citations and versioned prompt/input snapshots; it must not let the
+generator invent interpretations or hide the original schedule evidence.
+This is only a learning point, not an approved implementation.
+
+Quantity-basis interpretation remains separate: when a document does not
+explicitly state that quantities apply to each opening, extraction should
+not infer that fact. A user-supplied value such as `PER_OPENING` belongs
+in versioned takeoff configuration, potentially `TAKEOFF_CONFIG`, rather
+than being silently added to the raw extraction.
+
+## Extraction preprocessing learning: flattened unbordered tables
+
+Gerrard physical PDF page 6 shows why pipe-delimited table structure matters.
+In the well-formed `AL 01`/`01` pilot, all 21 component lines were found and
+the only substantive business-field difference was whether `36` in `910P 36`
+should populate `size`. In the flattened `06`/`07` pilot, the model still
+found all 25 lines, openings, finishes, manufacturers, quantities, and
+supplier responsibilities, but in all 20 rows with trailing finish or
+manufacturer values it retained those trailing column values in
+`product_specification` (for example, `BB1199 5" x 4" NRP US32D HA` rather
+than `BB1199 5" x 4" NRP`).
+
+- [Physical PDF page 6](../eval_set/gerrard/Gerrard%20-%20Hdw%20Spec%20%26%20Sch-IFT_5%20-%20REF.pdf#page=6)
+- [G1 review](../.div8/gerrard-pilot-g1-prompt14-v1/review.md)
+- [G2 flattened-table review](../.div8/gerrard-pilot-g2-prompt14-v1/review.md)
+- [G2 batch input](../.div8/semantic/51bff6a723b72c924bb1844fdea729701cce649fdd69198e799a7e79daae3874/batches/0001/schedule.md)
+
+The native PDF text layer retains clean positional evidence: on page 6 the
+quantity/description, catalog, finish, and manufacturer columns start near
+x=66, x=212, x=482, and x=536 points respectively, with one y coordinate per
+visual row. Reconstructing those rows is therefore a plausible deterministic
+preprocessing rule, but it is broader than the approved heading/batching
+integrity scope and must not be implemented without a narrow audit,
+cross-project regression tests, and explicit approval.
+
+## Extraction preprocessing update: native recovery and column semantics
+
+The flattened-table note above was subsequently approved as a narrow Markdown
+integrity enhancement, not as a general reconstruction framework. Integrity
+rules `1.2.1` use native PDF table evidence with set/page boundaries and ordered
+content checks to recover Gerrard's flattened rows, retain already valid
+tables, and repair conversion-embedded headings/opening rows. Sets `28` and
+`29` were ordinary schedule sets in the PDF; their apparent special format was
+a Markdown conversion defect.
+
+The controlled set `13` comparison also showed why explicit column semantics
+matter. Without generated headers, the model reproduced `HA` in its evidence
+but left all nine applicable manufacturer fields null. With the same prompt,
+schema, model, and recovered rows plus deterministic column headers, all nine
+manufacturer fields were populated correctly. Treat this as evidence for
+improving document representation before adding prompt complexity, while
+remembering that one inference repetition does not prove causality.
+
+Gerrard reviewed gold `v1.2` initially excluded `LDW` from `size`, but the
+user reconsidered after the full-document evaluation. In reviewed gold `v1.3`,
+`LDW` is part of `size` (for example, `10" x 2" LDW`), and `LAR` is the
+size while the preceding `x` remains a catalog separator rather than part of
+that value. These are Gerrard adjudications, not universal rules for other
+documents.
+
+The full v1.3 evaluation exposed a related input-context issue: the batch
+inputs begin on the first hardware-set page and do not include the physical
+first-page legend defining `LAR` and `LDW`. All 36 populated `LAR` sizes were
+incorrect in the frozen full run (`x LAR` in 29 rows and null in 7), despite
+otherwise complete row extraction. This strengthens the case for a controlled
+legend-context experiment. One caution is that the same legend defines `H` as
+`Handicap Clearance (3")`, while reviewed gold v1.3 treats `H 12J` as the
+desired product code; simply adding legend context may make the leading-`H`
+omission more rather than less likely.
+
+## Evaluation learning: repeated supplier-only rows
+
+Gerrard `AL 01` contains repeated supplier-only rows whose product
+specification is the same (`By Security Provider`) and whose distinguishing
+text is the component description (`Reader/Keypad`, `Intercom`,
+`Remote Exit Button`, and `Power Supply`). Even when gold and prediction
+contain the same rows in the same order, the evaluator can leave them
+ambiguous if their `source.raw_text` representations differ, because it must
+not silently use row order or a field being evaluated as identity. Treat
+resulting missing/unexpected pairs as a matching limitation and inspect the
+ordered evidence before interpreting entity F1 or end-to-end recall.
+
+- [G1 direct comparison](../.div8/gerrard-pilot-g1-prompt14-v1/direct_comparison.json)
+- [G1 review](../.div8/gerrard-pilot-g1-prompt14-v1/review.md)

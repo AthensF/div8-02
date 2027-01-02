@@ -1,11 +1,15 @@
-# Bridgeport Markdown ingestion
+# Division 08 Markdown ingestion
 
-The pilot reads the supplied Bridgeport hardware-schedule PDF, not the
-reference JSON. PyMuPDF4LLM (provided by `pymupdf` in the 2.x toolchain)
+New arrivals use `pdf_<PDF SHA-256>` as their provisional document and project
+IDs. No project registry or gold is needed. PyMuPDF4LLM
 renders one Markdown chunk per physical page. One conversion produces a
-complete `bridgeport.md` with page markers and a `bridgeport.pages.jsonl`
-with the same page text. Airflow orchestrates the run; dbt merges and
-tests the page records in Snowflake. This pilot does not call an LLM.
+complete `document.md` with page markers and a `document.pages.jsonl`
+with the same page text. `schedule_integrity` checks the conversion before
+upload. The task logs the linked review path and stops without retry on an
+unresolved schedule. It also writes the audited extraction-ready Markdown;
+only the original conversion is landed. After a rule update, rerun the gate against the original
+conversion. Only the original Markdown is landed; the batched DAG needs
+access to the same `.div8/integrity` workspace. No model is called at landing.
 
 ## Set up locally
 
@@ -13,7 +17,7 @@ Use Python 3.12, `uv`, dbt v2, and the Astro CLI. From the repository root:
 
 ```sh
 test -x .venv/bin/python || uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python -r ingestion/requirements.txt
+uv pip install --python .venv/bin/python -r semantic_extraction/requirements.txt
 cp -n dbt/profiles.example.yml dbt/profiles.yml
 .venv/bin/python -m unittest ingestion.test_ingestion -v
 ```
@@ -89,13 +93,13 @@ The script finishes copying the file under `.div8/inbox/<event_id>/`,
 then submits `pdf_arrived` with the event ID and a relative PDF path.
 It prints the Airflow run ID on successful submission; completion is
 visible in the local Airflow UI at `http://localhost:8082`. The tasks are
-`convert_pdf → prepare_snowflake → upload_markdown → dbt_build`. A run
+`convert_pdf → schedule_integrity → prepare_snowflake → upload_markdown → dbt_build`. A run
 uses `.div8/runs/<event_id>/<conversion_id>/`, and only the conversion ID
 is passed through XCom. No watcher or cron job is needed.
 
 Run the script again to submit another event. With the same source file
 name, PDF bytes, and Markdown output, the new run reuses the same stage
-prefix and 49 page IDs. It does not overwrite staged files or duplicate
+prefix and page IDs. It does not overwrite staged files or duplicate
 rows. The DAG is a local shared-filesystem pilot, not a multi-worker
 deployment.
 
@@ -122,10 +126,10 @@ dbt build --project-dir dbt --profiles-dir dbt --select document_markdown_pages 
 - **Stage:** `@BOOTCAMP.STUDENT_MOMO98_DIV8.DIV8_MARKDOWN_STAGE/<conversion_id>/`
   holds the `.md` and `.pages.jsonl`. The JSONL is the dbt input.
 - **Table:** `BOOTCAMP.STUDENT_MOMO98_DIV8.DOCUMENT_MARKDOWN_PAGES`
-  contains one row per physical PDF page per conversion. For an LLM
-  input, filter to one `conversion_id` and `pdf_page_number between 3 and 49`,
-  then order by `pdf_page_number`. Retain the physical page numbers
-  when composing the input. Pages 1 and 2 are the cover and legend.
+  contains one row per physical PDF page per conversion. The batched DAG
+  uses the ordered pages and verified discovery snapshot, not fixed ranges.
+  The direct commands above exercise landing alone; use the arrival DAG
+  to produce a gated conversion for extraction.
 - **Fidelity:** The converter preserves page boundaries and generated
   text, but table detection can split words across cells or reorder
   nearby fragments. For example, page 3 splits `EXTERIOR` across table

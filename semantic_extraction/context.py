@@ -9,7 +9,13 @@ from ingestion.arrival import ROOT, conversion_id_valid
 from .schemas.v1 import HardwareSchedule
 
 PILOT_DOCUMENT = "bridgeport"
-PROMPT_FILES = {"1.0.0": ROOT / "eval_set/prompts/v1.0_hardware_set_prompt.md"}
+PROMPT_FILES = {
+    "1.0.0": ROOT / "eval_set/prompts/v1.0_hardware_set_prompt.md",
+    "1.1.0": ROOT / "eval_set/prompts/v1.1_hardware_set_prompt.md",
+    "1.2.0": ROOT / "eval_set/prompts/v1.2_hardware_set_prompt.md",
+    "1.3.0": ROOT / "eval_set/prompts/v1.3_hardware_set_prompt.md",
+    "1.4.0": ROOT / "eval_set/prompts/v1.4_hardware_set_prompt.md",
+}
 SCHEMAS = {"1.0.0": HardwareSchedule}
 DEFAULT_VERSION = "1.0.0"
 PILOT_PAGES = tuple(range(3, 50))

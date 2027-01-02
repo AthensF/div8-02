@@ -1,5 +1,93 @@
 # Semantic extraction
 
+## Structural discovery and batching
+
+Run `python -m semantic_extraction.discovery "/path/to/schedule.pdf"` for a
+local JSON preview of proposed set headings, source byte spans and review
+flags. It needs no project registry, credentials, gold or provider. Quantity
+row candidates are layout evidence, not exact line counts; `READY` means no
+ambiguity was detected by these heuristics, not that the PDF was fully
+verified. The same checks run after conversion in `div8_bridgeport_markdown`
+and block upload on ambiguity. The landing DAG ID is retained for compatibility.
+
+Add `--output /path/to/new-directory` to save `original.md`, `derived.md`
+and `discovery.json`, plus `review.md` and `batches.json` (empty on a hold).
+The `integrity` audit records input/output SHA-256s
+and before/after text at zero-based, half-open original UTF-8 byte ranges;
+set spans refer to the **derived** bytes. Use a fresh directory for each run.
+
+Online snapshots live under `.div8/integrity/<conversion>/<discovery>-<rules>-<cleanup>-v<min_words_vertical>/`
+on the shared worker filesystem. Keep this folder and the inbox PDF available.
+`semantic_extraction_batched` verifies the landed original against the snapshot,
+replays edits and checks spans before constructing any provider request. Only
+an explicitly submitted extraction run calls the provider. Document mode
+defaults to 20 complete sets in source order. Experiment mode on new arrivals
+requires `batch_size` and a two-string inclusive `window` such as
+`["05","05A"]` in addition to `markdown_conversion_id` and `mode`.
+An existing Bridgeport conversion retains its original fixed-window runner.
+The legacy single-call DAG is not the entry point for new conversions.
+
+Before final segmentation the local check repairs split headings
+corroborated by the same PDF page's native text. It requires a unique
+heading and a matching adjacent "Provide each ... with the following:"
+instruction, accounting for fragments across columns and line breaks.
+With preceding notes, it also checks the note bodies against the text
+immediately preceding the heading. Comparison ignores whitespace, not
+digits, case or punctuation. Unsupported layouts stay flagged, not guessed.
+Discovery runs again on changed bytes and must retain the same ordered
+heading/page inventory. This is not OCR or a general table corrector.
+
+Native table recovery probes non-table lines with at least three apparent
+quantity/description starts on the set heading page. Existing structured
+rows are not rewritten. PyMuPDF uses `strategy="text"`, `use_layout=False`
+and `DIV8_MIN_WORDS_VERTICAL` (default `10`, positive integer). Set the same
+value for arrival and extraction workers. Regenerate the integrity snapshot
+from the original conversion when changing this setting or the rules version.
+`discovery.json` records the detector options, library version and per-set
+KEEP, RECOVER or REVIEW outcome. Recovery requires a single five-column
+grid within the set and page, preserving tokens in order or with the last
+two columns detached together. REVIEW holds the document for inspection.
+
+`COMPONENT_HEADERS` in `markdown_integrity.py` maps heading family and
+column count to optional generated labels. Only the `Set #` format opts in:
+four cells combine quantity and description; five separate them. Require two
+or more rows matching the printed finish and manufacturer legends, with no
+unknown nonempty manufacturer cells. Preserve source headers. If a four-cell
+table starts with `Doors:` or `Set #...<br>Doors:` and three empty cells,
+restore the set and opening as separate lines only when the native page
+confirms the unique heading and adjacent opening, and the component rows pass
+the same header checks. `integrity.edits[].annotation` identifies
+generated headers, not PDF evidence. Bump the rules version when changing
+the mapping. Neither `Hardware Group No.` nor `Heading #` adds labels.
+
+After structural repair, a separate presentation-cleanup stage produces the
+extraction input. It removes Unicode private-use glyphs only when the same
+glyphs are independently present in the PDF text layer. These characters have
+no portable text meaning; embedded fonts can render them as catalog-link or
+electrification icons. The cleanup audit records every occurrence with page,
+font, colour, position and the horizontally reconstructed component row, but
+does not interpret the symbol or infer a new hardware field. Empty table-cell
+fragments created solely by removed glyphs are dropped. PDF page-count
+differences are warnings in `presentation.json`; extra or unexpected glyphs
+are not removed. The original PDF, original Markdown and structurally derived
+Markdown remain unchanged. Extraction batches use `extraction-ready.md` and
+`extraction-discovery.json`, never this presentation output for relational
+reconstruction.
+
+The first HFH trial was `NEEDS_REVIEW`: 177 Markdown spans proposed across a
+197-page PDF, against 190 explicit group headings in a separate PDF text-layer
+scan. Four proposed sets had supplier-only rows with no numeric quantity.
+The document also includes a separate door-to-set index. Discovery now reports
+missing text-layer headings rather than relying on the Markdown inventory
+alone. The v5 preview proposed 190 spans and flagged the three headings
+recovered from split Markdown cells (075, 099 and 192, physical pp. 55, 76
+and 141). These mixed table rows motivated the integrity check.
+Supplier-only evidence does not supply a
+quantity: four HFH sets (027, 197, 240 and 241) have that evidence but
+no numeric row candidates. The door-to-set index is not a component schedule;
+using it to link individual door tags deserves separate validation. No HFH
+project rule or expected count is used by the parser.
+
 ## Batched strategy (experimental)
 
 The original `semantic_extraction` DAG remains the one-call baseline. The
