@@ -7,6 +7,7 @@ from pathlib import Path
 
 import yaml
 
+from schedule_normalization import NormalizationError, normalize_v1
 from semantic_extraction.context import digest, json_bytes
 
 from .artifact_validation import load_strict_json, validate_artifact_bytes
@@ -33,6 +34,8 @@ from .settings import (
 
 REGISTRY = published_table("EXTRACTION_ARTIFACT_REGISTRY")
 RECEIPT = ROOT / "eval_run/bridgeport_full_90/canonical_publish.json"
+RECEIPT_ROOT = ROOT / ".div8" / "canonical_receipts"
+BRIDGEPORT_EXTRACTION_ID = "b630e9084d1fb9568f2721a606ade4af12a774df4378518478a7f89a7b55fb7f"
 CONTRACT = yaml.safe_load((SCHEMA_DIR / "contract.yaml").read_text())
 GOLD = CONTRACT["fixtures"]["bridgeport_gold"]
 FIXTURES = {"fixture_gold_bridgeport_v1": (ROOT / GOLD["path"], GOLD["sha256"], "fixture_gold")}
@@ -197,13 +200,22 @@ def register_document(cursor, extraction_id):
     return _register(cursor, row)
 
 
+def canonical_receipt(parent):
+    """Load the publisher receipt for a raw document parent without guessing it."""
+    path = RECEIPT_ROOT / f"{parent['artifact_id']}.json"
+    if path.is_file():
+        return load_strict_json(path.read_bytes())
+    if parent["artifact_id"] == BRIDGEPORT_EXTRACTION_ID:
+        return load_strict_json(RECEIPT.read_bytes())
+    raise RelationalisationError("canonical_receipt_missing")
+
+
 def _canonical(cursor, parent, receipt):
     sha = require_sha256(receipt["artifact_sha256"])
     raw_sha = parent["artifact_sha256"]
     rules = receipt["rules_version"]
     if (
         receipt.get("verified") is not True
-        or sha == raw_sha
         or rules not in CONTRACT["compatibility"]["normalization_rules_versions"]
     ):
         raise RelationalisationError("canonical_receipt_ineligible")
@@ -253,6 +265,17 @@ def _canonical(cursor, parent, receipt):
             "canonical_sha256": sha,
         },
     )
+    if sha == raw_sha:
+        parent_bytes = download(cursor, parent["stage_path"])
+        if digest(parent_bytes) != raw_sha:
+            raise RelationalisationError("canonical_noop_parent_hash_mismatch")
+        try:
+            replay = normalize_v1(parent_bytes, rules_version=rules)
+        except NormalizationError as error:
+            raise RelationalisationError("canonical_noop_replay_failed") from error
+        if replay.canonical_bytes != parent_bytes or replay.audit["transformations"]:
+            raise RelationalisationError("canonical_noop_replay_failed")
+        _compare(lineage["normalization_audit"], replay.audit)
     row = dict(
         parent,
         artifact_id=f"{parent['artifact_id']}_canonical_{derivation}",
@@ -273,9 +296,9 @@ def _canonical(cursor, parent, receipt):
     return row, validated
 
 
-def register_canonical(cursor):
-    receipt = load_strict_json(RECEIPT.read_bytes())
-    parent = _document(cursor, receipt["raw_parent"]["extraction_id"])
+def register_canonical(cursor, extraction_id=None):
+    parent = _document(cursor, extraction_id or BRIDGEPORT_EXTRACTION_ID)
+    receipt = canonical_receipt(parent)
     _verify_bytes(cursor, parent)
     _register(cursor, parent)
     row, _ = _canonical(cursor, parent, receipt)
@@ -288,7 +311,7 @@ def load_and_verify(cursor, row):
         validated = _verify_bytes(cursor, expected)
         if row["artifact_kind"] == "canonical":
             _compare(resolve_artifact(cursor, expected["artifact_id"]), expected)
-            expected, validated = _canonical(cursor, expected, load_strict_json(RECEIPT.read_bytes()))
+            expected, validated = _canonical(cursor, expected, canonical_receipt(expected))
     else:
         _, expected = _fixture(row["artifact_id"])
         validated = _verify_bytes(cursor, expected)

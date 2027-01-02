@@ -112,18 +112,31 @@ of the explicit 20-set development fixtures uses the same command with
 standalone test inputs, never as published document evidence.
 
 For a separately approved document, use the live upstream extraction ID.
-Canonical registration uses only the tracked full-Bridgeport publisher
-receipt and registers the verified parent first. It reads the lineage sidecar,
-checks both file hashes, derivation and rule version, and prints a new ID.
-Every consumption rechecks document eligibility; stage LIST sizes are not
-byte checks. There is no dependency on a specific provider, model or batch size.
+Canonical publication is a distinct upstream-stage write: the publisher
+downloads the succeeded raw artifact, replays the pinned normalization rules,
+writes the canonical artifact and lineage sidecar below the raw artifact's
+stage directory, verifies both byte-for-byte, and stores a local publisher
+receipt in `.div8/canonical_receipts/`. A canonical artifact may have the same
+SHA-256 as its parent only when the replay is a proven byte-identical no-op;
+its artifact ID and stage path remain distinct. Registration uses that receipt
+and registers the verified parent first. It reads the lineage sidecar, checks
+both file hashes, derivation and rule version, and prints a new ID. Every
+consumption rechecks document eligibility; stage LIST sizes are not byte
+checks. There is no dependency on a specific provider, model or batch size.
 
 ```sh
-.venv/bin/python -m relationalisation register-document \
-  --extraction-id b630e9084d1fb9568f2721a606ade4af12a774df4378518478a7f89a7b55fb7f
-canonical=$(.venv/bin/python -m relationalisation register-canonical)
+extraction=b630e9084d1fb9568f2721a606ade4af12a774df4378518478a7f89a7b55fb7f
+.venv/bin/python -m relationalisation register-document --extraction-id "$extraction"
+.venv/bin/python -m relationalisation.canonical_publish --extraction-id "$extraction"
+canonical=$(.venv/bin/python -m relationalisation register-canonical --extraction-id "$extraction")
 .venv/bin/python -m relationalisation run --artifact-id "$canonical"
 ```
+
+Omit `--extraction-id` from `register-canonical` only for the original tracked
+full-Bridgeport receipt. Do not run the canonical publisher with the
+relationalisation role in a production-like deployment; it needs the upstream
+extraction-stage writer, while relationalisation itself keeps read-only
+upstream access.
 
 ## Inspection and dbt
 

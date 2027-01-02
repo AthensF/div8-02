@@ -31,7 +31,7 @@ def main():
         "--artifact-id", choices=sorted(artifact_loader.FIXTURES), required=True
     )
     sub.add_parser("register-document").add_argument("--extraction-id", required=True)
-    sub.add_parser("register-canonical")
+    sub.add_parser("register-canonical").add_argument("--extraction-id")
     sub.add_parser("cleanup").add_argument("--execute", action="store_true")
     sub.add_parser("run").add_argument("--artifact-id", required=True)
     sub.add_parser("airflow-phase").add_argument("phase", choices=PHASES)
@@ -52,7 +52,7 @@ def main():
             elif args.command == "register-document":
                 row = artifact_loader.register_document(cursor, args.extraction_id)
             else:
-                row = artifact_loader.register_canonical(cursor)
+                row = artifact_loader.register_canonical(cursor, args.extraction_id)
             print(row["artifact_id"])
     elif args.command == "cleanup":
         with session("DBT") as cursor:
