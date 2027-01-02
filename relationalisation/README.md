@@ -115,9 +115,10 @@ For a separately approved document, use the live upstream extraction ID.
 Canonical publication is a distinct upstream-stage write: the publisher
 downloads the succeeded raw artifact, replays the pinned normalization rules,
 writes the canonical artifact and lineage sidecar below the raw artifact's
-stage directory, verifies both byte-for-byte, and stores a local publisher
-receipt in `.div8/canonical_receipts/`. A canonical artifact may have the same
-SHA-256 as its parent only when the replay is a proven byte-identical no-op;
+stage directory, verifies both byte-for-byte, and stores an immutable
+tracked publisher receipt in `relationalisation/canonical_receipts/`. A
+canonical artifact may have the same SHA-256 as its parent only when the
+replay is a proven byte-identical no-op;
 its artifact ID and stage path remain distinct. Registration uses that receipt
 and registers the verified parent first. It reads the lineage sidecar, checks
 both file hashes, derivation and rule version, and prints a new ID. Every

@@ -17,14 +17,13 @@ from .settings import (
     ARTIFACT_FILENAME,
     DATABASE,
     LINEAGE_FILENAME,
-    ROOT,
     UPSTREAM_REGISTRY,
     UPSTREAM_SCHEMA,
     RelationalisationError,
     save_json,
 )
 
-RECEIPT_ROOT = ROOT / ".div8" / "canonical_receipts"
+RECEIPT_ROOT = artifact_loader.RECEIPT_ROOT
 
 
 def format_json(value):

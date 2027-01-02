@@ -34,7 +34,7 @@ from .settings import (
 
 REGISTRY = published_table("EXTRACTION_ARTIFACT_REGISTRY")
 RECEIPT = ROOT / "eval_run/bridgeport_full_90/canonical_publish.json"
-RECEIPT_ROOT = ROOT / ".div8" / "canonical_receipts"
+RECEIPT_ROOT = ROOT / "relationalisation" / "canonical_receipts"
 BRIDGEPORT_EXTRACTION_ID = "b630e9084d1fb9568f2721a606ade4af12a774df4378518478a7f89a7b55fb7f"
 CONTRACT = yaml.safe_load((SCHEMA_DIR / "contract.yaml").read_text())
 GOLD = CONTRACT["fixtures"]["bridgeport_gold"]
