@@ -35,23 +35,27 @@ weaken the global `DIV8_MART_WRITE_APPROVED` gate.
 
 ### 1. Backend prerequisites
 
-Keep the existing Airflow standalone scheduler, dag processor and triggerer
-running in this worktree. The metadata database must be the one under:
+Run Airflow standalone from this worktree so the scheduler and the execution
+and metadata APIs use the same port and credentials. The metadata database
+must be the one under:
 
 ```text
 airflow/.astro/standalone/airflow.db
 ```
 
-Port `8082` on this machine can belong to another worktree. Do not assume it
-is this repository's API. Start a dedicated metadata API for this worktree on
-port `8092`:
+Port `8082` on this machine can belong to another worktree. From the repo
+root, use port `8092` for the entire Airflow instance:
 
 ```sh
-frontend/scripts/dev-airflow-api.sh
+(cd airflow && AIRFLOW__API__HOST=127.0.0.1 astro dev start \
+  --standalone --no-proxy --no-browser --port 8092 --wait 2m)
 ```
 
-The script stores local development signing keys in ignored files under
-`.div8/frontend/` and serves only `127.0.0.1`.
+If this worktree is already running on the wrong port, wait for any active
+runs to finish, stop it with `(cd airflow && astro dev stop --standalone)`,
+and start it using the command above. Stop any separately launched
+`dev-airflow-api.sh` process before starting on `8092`; a metadata-only
+health check does not prove that this worktree's scheduler can execute tasks.
 
 Ensure the required DAGs are unpaused in this worktree's metadata database:
 
@@ -78,6 +82,15 @@ uv pip install --python .venv/bin/python -r tests/relationalisation/requirements
 
 Snowflake connection settings are read server-side from `airflow/.env` when
 present. They are never sent to the browser.
+
+Before submitting a document, make sure this worktree's ignored
+`dbt/profiles.yml` has both `rel_dev` and `marts_dev` under `div8.outputs`.
+Merge those entries from [the example profile](../dbt/profiles.example.yml)
+without replacing the existing `dev` output or credentials. With the same
+Snowflake environment and roles used by the workers, verify each target with
+`dbt debug --connection --project-dir dbt --profiles-dir dbt --target <target>`.
+A successful Markdown stage only exercises `dev`; it does not verify either
+downstream target.
 
 ### 2. Start the frontend
 
@@ -148,12 +161,36 @@ run starts at upload time. Processing starts only after the user chooses the
 quantity basis/unit, attests to that interpretation and presses **Submit
 processing request**.
 
-The progress screen polls Airflow every five seconds while the run is active
-and stops polling at a terminal state. Refreshing the browser recovers the
+The progress screen polls Airflow every five seconds while the run is active.
+If the orchestrator fails while its extraction child is still queued or running,
+the screen reports both states and keeps polling. Refreshing the browser recovers the
 active run from local browser storage. Extraction progress is the real count
 of mapped batch task instances; it is not a fabricated percentage. If the
 extraction registry reports a checkpointable provider failure, the interface
 offers the existing checkpoint resume path.
+
+### Intra-batch Codex activity
+
+The extraction provider still requires the existing final structured response
+and validation. In addition, it now consumes the `codex exec --json` event
+stream while the subprocess is running and emits small activity records into
+the mapped batch task log. Those records contain only operational metadata:
+batch ordinal/id, hardware-set references, event type, receipt timestamps,
+completion token usage when Codex reports it, and error codes. They do not
+contain prompts, reasoning text, model output or document text.
+
+The status route reads the running mapped task log by `map_index` and try
+number, using Airflow's continuation token. The progress screen shows the active
+batch, its exact set references, elapsed time and last lifecycle event through
+the five-second poll. Older runs or unavailable logs can still report ordinary
+Airflow batch status. A quiet interval is not proof of a stall, and the CLI
+reports token usage at turn completion, not continuously.
+
+The manifest supplies planned set counts. Validated set counts require both a
+successful Airflow batch task and a matching validated checkpoint in the batch
+registry. They do not advance at `turn.completed`. A reused checkpoint may
+complete without making a Codex call. In Airflow, look for `DIV8_CODEX_ACTIVITY:`
+in the `build_manifest` or mapped `extract_and_validate_batch` task log.
 
 Results are read only after the mart stage has produced published rows. The
 query is pinned to the artifact, source relational run and configuration
@@ -197,7 +234,7 @@ It returns one JSON document containing:
 - the orchestrator XCom values for `resolve_markdown_conversion`,
   `canonicalise_and_register`, `configure_takeoff` and `publish_component_marts`
 - the per-batch extraction registry rows from
-  `BOOTCAMP.BOOTCAMP_ALL_GROUP.SEMANTIC_EXTRACTION_BATCH_REGISTRY`
+  `BOOTCAMP.STUDENT_MOMO98_DIV8.SEMANTIC_EXTRACTION_BATCH_REGISTRY`
   (status, error codes, token counts, timing — no prompts or payloads)
 - the submitted takeoff configuration entries
 
@@ -219,7 +256,11 @@ curl -H "Authorization: Bearer $TOKEN" \
 
 # a specific task log, using the try number from the trace
 curl -H "Authorization: Bearer $TOKEN" \
-  "http://127.0.0.1:8092/api/v2/dags/<dag-id>/dagRuns/<run-id>/taskInstances/<task-id>/logs/<try-number>"
+  "http://127.0.0.1:8092/api/v2/dags/<dag-id>/dagRuns/<run-id>/taskInstances/<task-id>/logs/<try-number>?full_content=true"
+
+# a mapped extraction batch log (map_index 0 is batch ordinal 1)
+curl -H "Authorization: Bearer $TOKEN" \
+  "http://127.0.0.1:8092/api/v2/dags/semantic_extraction_batched/dagRuns/<run-id>/taskInstances/extract_and_validate_batch/logs/<try-number>?map_index=0&full_content=true"
 ```
 
 URL-encode run ids when they contain characters outside `[A-Za-z0-9._-]`.
@@ -241,6 +282,7 @@ Useful DAG ids are `div8_frontend_takeoff`, `div8_bridgeport_markdown`,
 
 | Symptom in UI | First place to look |
 | --- | --- |
+| `markdown_run_not_started` | Orchestrator `trigger_markdown` task; if its attempt log is empty, check the scheduler's execution API URL and executor logs |
 | Conversion failure | `convert_pdf` task log of the markdown child run |
 | No schedule / integrity review | `discover_schedule` / integrity task logs of the markdown child run |
 | Token limit or timeout | `error_code` in the batch registry rows of the trace |

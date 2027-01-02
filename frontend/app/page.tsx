@@ -110,7 +110,8 @@ function Home() {
         if (payload.state === "success" && !results) {
           await loadResults(runId);
         }
-        terminal = payload.state === "success" || payload.state === "failed";
+        terminal = payload.state === "success" || (payload.state === "failed"
+          && payload.extractionRunState !== "running" && payload.extractionRunState !== "queued");
       } catch (error) {
         if (!cancelled) setBackendError(error instanceof Error ? error.message : "backend_unavailable");
       } finally {

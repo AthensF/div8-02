@@ -6,12 +6,15 @@ import {
   type AirflowDagRun,
   type AirflowTaskInstance,
 } from "./airflow";
+import {
+  BATCH_REGISTRY_TABLE, BATCH_TASK, EXTRACTION_DAG, checkpointProgress,
+  readExtractionActivity, readExtractionPlan,
+} from "./extraction-activity";
 import { snowflakeQuery } from "./snowflake";
 import type { BatchProgress, PipelineStage, RunFailure, RunStatus, StageKey, StageState } from "./types";
 
 const ORCHESTRATOR = "div8_frontend_takeoff";
 const MARKDOWN_DAG = "div8_bridgeport_markdown";
-const EXTRACTION_DAG = "semantic_extraction_batched";
 const RELATIONAL_DAG = "div8_relationalisation";
 
 type Tasks = AirflowTaskInstance[];
@@ -19,15 +22,16 @@ type Tasks = AirflowTaskInstance[];
 interface ChildSnapshot {
   run?: AirflowDagRun;
   tasks: Tasks;
-  unavailable?: boolean;
+  lookupFailed?: boolean;
 }
 
 function stateOf(tasks: Tasks, taskId: string, mapIndex = -1): StageState | "missing" {
   const task = tasks.find((item) => item.task_id === taskId && item.map_index === mapIndex);
   if (!task) return "missing";
-  if (!task.state) return "queued";
+  if (!task.state) return "pending";
   if (task.state === "success") return "success";
-  if (task.state === "failed" || task.state === "upstream_failed") return "failed";
+  if (task.state === "failed") return "failed";
+  if (task.state === "upstream_failed") return "blocked";
   if (task.state === "running" || task.state === "deferred") return "running";
   return "queued";
 }
@@ -55,6 +59,7 @@ function stageFromTask(
 function earliestTaskState(tasks: Tasks, taskIds: string[]): StageState {
   const states = taskIds.map((taskId) => stateOf(tasks, taskId));
   if (states.includes("failed")) return "failed";
+  if (states.includes("blocked")) return "blocked";
   if (states.every((state) => state === "success")) return "success";
   if (states.includes("running")) return "running";
   if (states.includes("queued")) return "queued";
@@ -63,23 +68,24 @@ function earliestTaskState(tasks: Tasks, taskIds: string[]): StageState {
 
 async function childSnapshot(dagId: string, runId?: string): Promise<ChildSnapshot> {
   if (!runId) return { tasks: [] };
+  let run: AirflowDagRun;
   try {
-    const run = await getDagRun(dagId, runId);
-    const tasks = await getTaskInstances(dagId, runId);
-    return { run, tasks };
-  } catch {
-    return { tasks: [], unavailable: true };
+    run = await getDagRun(dagId, runId);
+  } catch (error) {
+    const notFound = error instanceof Error && error.message.startsWith("airflow_http_404");
+    return { tasks: [], lookupFailed: !notFound };
   }
+  return { run, tasks: await getTaskInstances(dagId, runId).catch(() => []) };
 }
 
 function batchProgress(tasks: Tasks): BatchProgress {
-  const batches = tasks.filter((item) => item.task_id === "extract_and_validate_batch" && item.map_index >= 0);
+  const batches = tasks.filter((item) => item.task_id === BATCH_TASK && item.map_index >= 0);
   return {
     total: batches.length,
     succeeded: batches.filter((item) => item.state === "success").length,
     running: batches.filter((item) => item.state === "running" || item.state === "deferred").length,
     failed: batches.filter((item) => item.state === "failed" || item.state === "upstream_failed").length,
-    pending: batches.filter((item) => !item.state || item.state === "queued" || item.state === "scheduled").length,
+    pending: batches.filter((item) => !item.state || ["queued", "scheduled", "up_for_retry", "restarting"].includes(item.state)).length,
     errors: [],
   };
 }
@@ -104,12 +110,14 @@ export function normalizeXcomObject(value: unknown): Record<string, unknown> | n
   return value && typeof value === "object" ? value as Record<string, unknown> : null;
 }
 
-async function batchRegistryErrors(extractionRunId?: string) {
+async function batchRegistry(extractionRunId?: string) {
   if (!extractionRunId) return [];
   try {
     return await snowflakeQuery(
-      `select batch_ordinal,status,error_code,initial_validation_error
-       from BOOTCAMP.STUDENT_MOMO98_DIV8.SEMANTIC_EXTRACTION_BATCH_REGISTRY
+      `select batch_ordinal,status,error_code,
+              try_parse_json(observed):hardware_sets::number as validated_sets,
+              input_tokens,cached_input_tokens,output_tokens,reasoning_output_tokens
+       from ${BATCH_REGISTRY_TABLE}
        where airflow_run_id = ? order by batch_ordinal`,
       [extractionRunId],
     );
@@ -123,9 +131,19 @@ async function failureDetail(
   markdown: ChildSnapshot,
   extraction: ChildSnapshot,
   relational: ChildSnapshot,
-  extractionRunId?: string,
+  batchRows: Array<Record<string, unknown>>,
 ): Promise<RunFailure> {
   if (failedOrchestratorTask === "trigger_markdown" || dagState(markdown.run) === "failed") {
+    if (!markdown.run) {
+      return {
+        stage: "markdown",
+        code: markdown.lookupFailed ? "markdown_run_status_unavailable" : "markdown_run_not_started",
+        recoverable: false,
+        message: markdown.lookupFailed
+          ? "The Airflow launch task failed and the Markdown run's status could not be verified."
+          : "Airflow could not start the Markdown run. Check the orchestrator's trigger_markdown task and the scheduler's execution API.",
+      };
+    }
     if (stateOf(markdown.tasks, "schedule_integrity") === "failed") {
       try {
         const log = await getTaskLog(MARKDOWN_DAG, markdown.run!.dag_run_id, "schedule_integrity");
@@ -155,14 +173,25 @@ async function failureDetail(
         message: "The PDF could not be converted into page-level Markdown.",
       };
     }
+    if (["prepare_snowflake", "upload_markdown", "dbt_build"].some((taskId) => stateOf(markdown.tasks, taskId) === "failed")) {
+      return {
+        stage: "markdown", code: "markdown_landing_failed", recoverable: false,
+        message: "The converted Markdown could not be uploaded or verified in Snowflake.",
+      };
+    }
     return {
-      stage: "markdown", code: "markdown_landing_failed", recoverable: false,
-      message: "The converted Markdown could not be uploaded or verified in Snowflake.",
+      stage: "markdown", code: "markdown_run_failed", recoverable: false,
+      message: "The Markdown workflow did not complete. Check the Airflow run and task logs for details.",
     };
   }
   if (failedOrchestratorTask === "trigger_extraction" || dagState(extraction.run) === "failed") {
-    const registryRows = await batchRegistryErrors(extractionRunId);
-    const first = registryRows.find((row) => row.error_code || row.ERROR_CODE);
+    if (extraction.run?.state === "queued" || extraction.run?.state === "running") {
+      return {
+        stage: "orchestration", code: "extraction_trigger_failed_child_active", recoverable: false,
+        message: "The orchestration task failed, but Airflow still reports an active extraction run. Its status is shown separately.",
+      };
+    }
+    const first = batchRows.find((row) => row.error_code || row.ERROR_CODE);
     const code = String(first?.error_code ?? first?.ERROR_CODE ?? "semantic_extraction_failed");
     const usage = code === "codex_usage_limit";
     const timeout = code === "codex_timeout";
@@ -238,10 +267,14 @@ export async function getRunStatus(runId: string): Promise<RunStatus> {
   const integrityState = stateOf(markdown.tasks, "schedule_integrity");
   const batchingState = earliestTaskState(extraction.tasks, ["retrieve_markdown", "build_manifest"]);
   const progress = batchProgress(extraction.tasks);
-  const registryRows = extractionDagState === "failed" || extractionDagState === "running"
-    ? await batchRegistryErrors(children.extraction)
-    : [];
+  const extractionRunId = extraction.run?.dag_run_id;
+  const [registryRows, extractionActivity, counts] = await Promise.all([
+    extractionRunId && progress.total ? batchRegistry(extractionRunId) : [],
+    extractionRunId && extractionDagState === "running" ? readExtractionActivity(extractionRunId, extraction.tasks) : undefined,
+    extractionRunId ? readExtractionPlan(extractionRunId, extraction.tasks) : undefined,
+  ]);
   statusFromBatchRegistry(registryRows, progress);
+  Object.assign(progress, checkpointProgress(extraction.tasks, registryRows, counts));
 
   let extractionStageState: StageState = "pending";
   if (extractionDagState === "success") extractionStageState = "success";
@@ -299,12 +332,19 @@ export async function getRunStatus(runId: string): Promise<RunStatus> {
   const failedOrchestratorTask = orchestratorTasks.find((task) => task.state === "failed")?.task_id;
   const overallFailed = orchestratorRun.state === "failed" || failedOrchestratorTask !== undefined;
   const failure = overallFailed
-    ? await failureDetail(failedOrchestratorTask, markdown, extraction, relational, children.extraction)
+    ? await failureDetail(failedOrchestratorTask, markdown, extraction, relational, registryRows)
     : undefined;
 
   if (failure) {
-    const failedStage = stages.find((stage) => stage.key === failure.stage);
-    if (failedStage) failedStage.state = "failed";
+    const failedIndex = stages.findIndex((stage) => stage.key === failure.stage);
+    if (failedIndex >= 0) {
+      stages[failedIndex].state = "failed";
+      if (orchestratorRun.state === "failed") {
+        for (const stage of stages.slice(failedIndex + 1)) {
+          if (stage.state === "pending" || stage.state === "queued") stage.state = "blocked";
+        }
+      }
+    }
   }
 
   const start = orchestratorRun.start_date ? Date.parse(orchestratorRun.start_date) : null;
@@ -317,6 +357,9 @@ export async function getRunStatus(runId: string): Promise<RunStatus> {
     elapsedSeconds: start ? Math.max(0, Math.round(((end || Date.now()) - start) / 1000)) : null,
     stages,
     extraction: progress.total ? progress : undefined,
+    extractionActivity,
+    extractionRunState: extractionDagState === "running" || extractionDagState === "queued"
+      || extractionDagState === "success" || extractionDagState === "failed" ? extractionDagState : undefined,
     failure,
     artifacts: {
       eventId: typeof conf.event_id === "string" ? conf.event_id : undefined,

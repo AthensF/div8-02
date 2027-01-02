@@ -61,6 +61,7 @@ npm run build
 Stop the Next.js dev server before `npm run build` because development and
 production builds share `.next` by default.
 
-Port `8082` may belong to another worktree. For this worktree's metadata API,
-use `frontend/scripts/dev-airflow-api.sh`, which serves `127.0.0.1:8092` from
-`airflow/.astro/standalone/airflow.db`.
+Port `8082` may belong to another worktree. Use
+`(cd airflow && AIRFLOW__API__HOST=127.0.0.1 astro dev start --standalone --no-proxy --no-browser --port 8092 --wait 2m)`
+for this worktree so the scheduler and both Airflow APIs share port `8092`
+and use `airflow/.astro/standalone/airflow.db`.

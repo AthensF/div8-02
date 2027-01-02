@@ -1,6 +1,6 @@
 "use client";
 
-import type { RunStatus } from "@/lib/types";
+import type { RunStatus, TokenUsage } from "@/lib/types";
 
 function formatElapsed(seconds?: number | null) {
   if (seconds === null || seconds === undefined) return "—";
@@ -11,7 +11,42 @@ function formatElapsed(seconds?: number | null) {
 }
 
 function stateLabel(state: string) {
-  return { pending: "Pending", queued: "Queued", running: "Running", success: "Complete", failed: "Failed" }[state] || state;
+  return { pending: "Pending", queued: "Queued", running: "Running", success: "Complete", failed: "Failed", blocked: "Not run" }[state] || state;
+}
+
+function codexEventLabel(event: string | undefined, lifecycle: string) {
+  if (!event) return "No Codex lifecycle event observed yet";
+  if (event === "thread.started") return "Codex session established";
+  if (event === "turn.started") return "Codex extraction turn started";
+  if (event === "turn.completed") return lifecycle === "events_observed" ? "Codex turn completed; validation pending" : "Codex turn completed";
+  if (event === "turn.failed") return "Codex turn failed";
+  if (event === "error") return "Codex reported an error";
+  if (event === "item.started") return "Codex operation started";
+  if (event === "item.updated") return "Codex operation updated";
+  if (event === "item.completed") return "Codex operation completed";
+  return "Codex activity observed";
+}
+
+function hardwareSetSummary(count?: number, refs?: string[]) {
+  if (!count) return "Not reported yet";
+  const first = refs?.length === count ? refs[0] : undefined;
+  const last = refs?.length === count ? refs.at(-1) : undefined;
+  if (first && last && first !== last) return `${count} sets · first ${first} · last ${last}`;
+  if (first) return `${count} sets · ${first}`;
+  return `${count} sets`;
+}
+
+function formatUsage(usage: TokenUsage) {
+  return `${usage.input_tokens?.toLocaleString() ?? "—"} in / ${usage.output_tokens?.toLocaleString() ?? "—"} out`;
+}
+
+function lifecycleLabel(lifecycle: string) {
+  return {
+    starting: "Waiting for Codex activity",
+    events_observed: "Codex activity observed",
+    failed: "Batch failure reported",
+    validated: "Checkpoint saved; waiting for Airflow",
+  }[lifecycle] || lifecycle;
 }
 
 export default function ProgressScreen({
@@ -40,7 +75,10 @@ export default function ProgressScreen({
     );
   }
 
-  const current = status.stages.find((stage) => stage.state === "running" || stage.state === "queued");
+  const current = status.state === "failed"
+    ? status.stages.find((stage) => stage.key === status.failure?.stage)
+    : status.stages.find((stage) => stage.state === "running" || stage.state === "queued");
+  const { extractionActivity: activity, extraction } = status;
   return (
     <section className="panel progress-panel">
       <div className="progress-heading">
@@ -62,9 +100,13 @@ export default function ProgressScreen({
 
       <div className="run-meta">
         <span className={`run-state ${status.state}`}>{status.state.replace("_", " ")}</span>
-        {current && <span>Current stage: <strong>{current.label}</strong></span>}
+        {current && <span>{status.state === "failed" ? "Failed stage" : "Current stage"}: <strong>{current.label}</strong></span>}
         <code>{status.runId}</code>
       </div>
+
+      {status.state === "failed" && (status.extractionRunState === "running" || status.extractionRunState === "queued") && (
+        <p className="activity-note">The extraction child run is still {status.extractionRunState} in Airflow. Its status will keep updating here.</p>
+      )}
 
       <ol className="pipeline">
         {status.stages.map((stage, index) => (
@@ -81,23 +123,77 @@ export default function ProgressScreen({
         ))}
       </ol>
 
-      {status.extraction && (
+      {extraction && (
         <div className="batch-card">
           <div>
             <strong>Semantic extraction batches</strong>
-            <span>{status.extraction.succeeded}/{status.extraction.total} complete</span>
+            <span>{extraction.succeeded}/{extraction.total} complete</span>
           </div>
           <div className="batch-bar">
-            {status.extraction.total > 0 && <i style={{ width: `${(status.extraction.succeeded / status.extraction.total) * 100}%` }} />}
+            {extraction.total > 0 && <i style={{ width: `${(extraction.succeeded / extraction.total) * 100}%` }} />}
           </div>
           <div className="batch-counts">
-            <span>{status.extraction.running} running</span>
-            <span>{status.extraction.pending} pending</span>
-            <span>{status.extraction.failed} failed</span>
+            <span>{extraction.running} running</span>
+            <span>{extraction.pending} pending</span>
+            <span>{extraction.failed} failed</span>
           </div>
-          {status.extraction.errors.length > 0 && (
+          {extraction.plannedSets !== undefined && (
+            <p className="activity-note">
+              {extraction.validatedSets !== undefined
+                ? <><strong>{extraction.validatedSets} of {extraction.plannedSets}</strong> hardware sets validated in batch checkpoints</>
+                : <>{extraction.plannedSets} hardware sets planned · validated count unavailable</>}
+            </p>
+          )}
+          {activity && (
+            <div className="activity-panel">
+              <div className="activity-heading">
+                <strong>Current Codex batch activity</strong>
+                <span>Batch {activity.batchOrdinal} of {extraction.total} · {lifecycleLabel(activity.lifecycle)}</span>
+              </div>
+              <div className="activity-grid">
+                <div>
+                  <span>Hardware sets in batch</span>
+                  <strong>{hardwareSetSummary(activity.setCount, activity.setRefs)}</strong>
+                </div>
+                <div>
+                  <span>Current batch elapsed</span>
+                  <strong>{formatElapsed(activity.elapsedSeconds)}</strong>
+                </div>
+                <div>
+                  <span>Last Codex event</span>
+                  <strong title={activity.lastEventAt}>{codexEventLabel(activity.lastEvent, activity.lifecycle)}</strong>
+                  <small>
+                    {activity.logUnavailable
+                      ? "Unable to read live task logs."
+                      : activity.lastEvent && activity.silenceSeconds !== undefined
+                        ? `${formatElapsed(activity.silenceSeconds)} since the last event`
+                        : "Waiting for the first event"}
+                  </small>
+                </div>
+                <div>
+                  <span>Token usage</span>
+                  <strong>{activity.usage ? formatUsage(activity.usage) : "Reported at turn completion"}</strong>
+                </div>
+              </div>
+              {activity.setRefs && (
+                <div className="set-ref-list" aria-label="Hardware set references in this batch">
+                  {activity.setRefs.map((ref, index) => <code key={`${ref}-${index}`}>{ref}</code>)}
+                </div>
+              )}
+              {activity.errorCode && <div className="error-note">Observed batch error: <code>{activity.errorCode}</code></div>}
+              <p className="activity-note">
+                Codex may go quiet while generating a response. A completed turn is not a validated checkpoint.
+              </p>
+            </div>
+          )}
+          {extraction.lastRecordedUsage && (
+            <p className="activity-note">
+              Batch {extraction.lastRecordedUsage.batchOrdinal} recorded token usage: {formatUsage(extraction.lastRecordedUsage.usage)}
+            </p>
+          )}
+          {extraction.errors.length > 0 && (
             <div className="batch-errors">
-              {status.extraction.errors.slice(0, 4).map((error) => <code key={error.ordinal}>batch {error.ordinal}: {error.code}</code>)}
+              {extraction.errors.slice(0, 4).map((error) => <code key={error.ordinal}>batch {error.ordinal}: {error.code}</code>)}
             </div>
           )}
         </div>

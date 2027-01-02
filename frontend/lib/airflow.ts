@@ -40,7 +40,7 @@ function loopbackApi(url: string) {
   }
 }
 
-async function apiToken() {
+async function apiToken(signal?: AbortSignal | null) {
   if (process.env.DIV8_AIRFLOW_API_TOKEN) return process.env.DIV8_AIRFLOW_API_TOKEN;
   const base = baseUrl();
   if (!loopbackApi(base)) throw new Error("missing_div8_airflow_api_token");
@@ -53,6 +53,7 @@ async function apiToken() {
       password: process.env.DIV8_AIRFLOW_API_PASSWORD || "admin",
     }),
     cache: "no-store",
+    signal,
   });
   if (!response.ok) throw new Error(`airflow_auth_http_${response.status}`);
   const payload = await response.json() as { access_token?: string };
@@ -65,7 +66,7 @@ export async function airflowJson<T>(path: string, init?: RequestInit): Promise<
   const headers = new Headers(init?.headers);
   headers.set("Accept", "application/json");
   if (init?.body) headers.set("Content-Type", "application/json");
-  headers.set("Authorization", `Bearer ${await apiToken()}`);
+  headers.set("Authorization", `Bearer ${await apiToken(init?.signal)}`);
   const response = await fetch(`${baseUrl()}${path}`, { ...init, headers, cache: "no-store" });
   if (!response.ok) {
     const text = await response.text().catch(() => "");
@@ -100,11 +101,29 @@ export async function getXcomValue(dagId: string, runId: string, taskId: string)
   return data.value;
 }
 
-export async function getTaskLog(dagId: string, runId: string, taskId: string, tryNumber = 1) {
-  const data = await airflowJson<{ content?: Array<{ event?: string }> }>(
-    `/api/v2/dags/${dagId}/dagRuns/${encodedRunId(runId)}/taskInstances/${taskId}/logs/${tryNumber}`,
+export async function getTaskLogChunk(
+  dagId: string,
+  runId: string,
+  taskId: string,
+  tryNumber: number,
+  { mapIndex, token, fullContent }: { mapIndex?: number; token?: string; fullContent?: boolean } = {},
+) {
+  const params = new URLSearchParams();
+  if (mapIndex !== undefined) params.set("map_index", String(mapIndex));
+  if (token) params.set("token", token);
+  if (fullContent) params.set("full_content", "true");
+  const data = await airflowJson<{ content?: Array<{ event?: string } | string>; continuation_token?: string | null }>(
+    `/api/v2/dags/${dagId}/dagRuns/${encodedRunId(runId)}/taskInstances/${taskId}/logs/${tryNumber}?${params}`,
+    { signal: AbortSignal.timeout(2500) },
   );
-  return (data.content || []).map((row) => row.event || "").join("\n");
+  return {
+    log: (data.content || []).map((row) => typeof row === "string" ? row : row.event || "").join("\n"),
+    token: data.continuation_token ?? undefined,
+  };
+}
+
+export async function getTaskLog(dagId: string, runId: string, taskId: string, tryNumber = 1) {
+  return (await getTaskLogChunk(dagId, runId, taskId, tryNumber, { fullContent: true })).log;
 }
 
 export async function triggerDag(dagId: string, runId: string, conf: Record<string, unknown>) {

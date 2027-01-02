@@ -1,13 +1,15 @@
 """Batch checkpoints are independent, immutable across inference retries, and auditable."""
 
+import io
 import json
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
 from .attempt import ARTIFACT
-from .batch_attempt import BatchRun, PROMPT, checked
+from .batch_attempt import ACTIVITY_PREFIX, BatchRun, PROMPT, checked
 from .context import ExtractionError, digest, json_bytes
 from .discovery import discover
 from .gate import write_report
@@ -124,6 +126,50 @@ class BatchAttemptTest(unittest.TestCase):
             resumed.merge()
         with self.assertRaisesRegex(ExtractionError, "incomplete_batch_run"):
             resumed.finalize()
+
+    def test_process_emits_batch_scoped_sanitized_activity(self):
+        run, mapping = self.prepare("activity")
+        entry = run._entry(mapping[0]["SEMANTIC_BATCH_ID"])
+
+        def infer(request):
+            request.activity({"event": "thread.started"})
+            request.activity({"event": "turn.completed", "usage": {"input_tokens": 3}})
+            return ProviderResult(predicted([entry]))
+
+        self.provider.extract.side_effect = infer
+        output = io.StringIO()
+        with redirect_stdout(output):
+            run.process(entry["id"], self.provider, self.store)
+        records = [
+            json.loads(line.removeprefix(ACTIVITY_PREFIX))
+            for line in output.getvalue().splitlines() if line.startswith(ACTIVITY_PREFIX)
+        ]
+        self.assertEqual(
+            [record["kind"] for record in records],
+            ["batch_started", "codex_event", "codex_event", "batch_validated"],
+        )
+        self.assertEqual(records[0]["setRefs"], entry["refs"])
+        self.assertEqual(records[-1]["validatedSets"], 2)
+        self.assertNotIn("prompt.rendered", output.getvalue())
+        self.assertNotIn("component_lines", output.getvalue())
+
+    def test_completed_turn_does_not_checkpoint_a_coverage_failure(self):
+        run, mapping = self.prepare("missing-line")
+        entry = run._entry(mapping[0]["SEMANTIC_BATCH_ID"])
+
+        def infer(request):
+            request.activity({"event": "turn.completed"})
+            candidate = json.loads(predicted([entry]))
+            candidate["hardware_sets"][0]["component_lines"].clear()
+            return ProviderResult(json_bytes(candidate))
+
+        self.provider.extract.side_effect = infer
+        output = io.StringIO()
+        with redirect_stdout(output), self.assertRaisesRegex(ExtractionError, "coverage_mismatch"):
+            run.process(entry["id"], self.provider, self.store)
+        self.assertIn('"kind":"batch_failed"', output.getvalue())
+        self.assertNotIn('"kind":"batch_validated"', output.getvalue())
+        self.assertFalse((run._folder(entry) / ARTIFACT).exists())
 
     def test_corrupt_success_is_not_reused(self):
         first, mapping = self.prepare("first")

@@ -3,12 +3,14 @@
 import json
 import os
 import re
+import selectors
 import shutil
 import subprocess
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Protocol
+from typing import Callable, Protocol
 
 from .context import ExtractionError
 
@@ -29,6 +31,7 @@ class ProviderRequest:
     model: str
     prompt: bytes
     schema: bytes
+    activity: Callable[[dict], None] | None = None
 
 
 @dataclass(frozen=True)
@@ -86,6 +89,34 @@ def _failure_code(text):
     return "codex_turn_failed"
 
 
+def _event_activity(line):
+    try:
+        event = json.loads(line)
+        kind = event.get("type")
+    except (AttributeError, TypeError, ValueError):
+        return None
+    if not isinstance(kind, str) or kind not in {
+        "thread.started", "turn.started", "item.started", "item.updated", "item.completed",
+        "turn.completed", "turn.failed", "error",
+    }:
+        return None
+    activity = {"event": kind}
+    if kind in {"item.started", "item.updated", "item.completed"}:
+        item = event.get("item")
+        item_type = item.get("type") if isinstance(item, dict) else None
+        activity["itemType"] = item_type if item_type in ("agent_message", "reasoning") else "other"
+    if kind == "turn.completed":
+        usage = event.get("usage")
+        if isinstance(usage, dict):
+            usage = {
+                key: value for key, value in usage.items()
+                if key in USAGE_FIELDS and type(value) is int and value >= 0
+            }
+            if usage:
+                activity["usage"] = usage
+    return activity
+
+
 def _completed_usage(stdout, stderr, returncode):
     completed = []
     errors = []
@@ -139,8 +170,79 @@ class CodexProvider:
             env["CODEX_HOME"] = str(Path(os.environ["CODEX_HOME"]).expanduser().resolve())
         return env
 
-    def _run(self, args, working_dir, *, timeout, input=None):
+    def _run_streaming(self, args, working_dir, *, timeout, input, observe):
+        command = [self.binary, *args]
+        stdout, stderr = bytearray(), bytearray()
+        line_start = 0
+        pending = memoryview(input or b"")
+
+        def publish(line):
+            try:
+                observe(line)
+            except Exception:
+                # Observability must not change the extraction outcome.
+                pass
+
+        with subprocess.Popen(
+            command, cwd=working_dir, env=self._environment(),
+            stdin=subprocess.PIPE if input is not None else subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0,
+        ) as process:
+            deadline = time.monotonic() + timeout
+            try:
+                # Drain both output pipes while sending stdin. The same deadline
+                # covers a silent process and any pipe still open after it exits.
+                with selectors.DefaultSelector() as streams:
+                    for stream, event, buffer in (
+                        (process.stdout, selectors.EVENT_READ, stdout),
+                        (process.stderr, selectors.EVENT_READ, stderr),
+                        (process.stdin, selectors.EVENT_WRITE, None),
+                    ):
+                        if stream is not None:
+                            os.set_blocking(stream.fileno(), False)
+                            streams.register(stream, event, buffer)
+                    while streams.get_map():
+                        remaining = deadline - time.monotonic()
+                        if remaining <= 0:
+                            raise subprocess.TimeoutExpired(command, timeout)
+                        for key, event in streams.select(remaining):
+                            try:
+                                if event == selectors.EVENT_WRITE:
+                                    try:
+                                        if pending:
+                                            pending = pending[os.write(key.fd, pending[:65536]):]
+                                    except BrokenPipeError:
+                                        pending = pending[len(pending):]
+                                    if pending:
+                                        continue
+                                else:
+                                    chunk = os.read(key.fd, 65536)
+                                    buffer = key.data
+                                    if chunk:
+                                        position = len(buffer)
+                                        buffer.extend(chunk)
+                                        if buffer is stdout:
+                                            while (end := stdout.find(b"\n", position)) != -1:
+                                                publish(stdout[line_start:end])
+                                                line_start = position = end + 1
+                                        continue
+                                    if buffer is stdout and line_start < len(stdout):
+                                        publish(stdout[line_start:])
+                            except BlockingIOError:
+                                continue
+                            streams.unregister(key.fileobj)
+                            key.fileobj.close()
+                process.wait(timeout=max(0, deadline - time.monotonic()))
+            finally:
+                # Stay in Airflow's process group so its cancellation still reaches Codex.
+                if process.poll() is None:
+                    process.kill()
+        return subprocess.CompletedProcess(command, process.returncode, bytes(stdout), bytes(stderr))
+
+    def _run(self, args, working_dir, *, timeout, input=None, observe=None):
         try:
+            if observe is not None:
+                return self._run_streaming(args, working_dir, timeout=timeout, input=input, observe=observe)
             return subprocess.run(
                 [self.binary, *args], input=input, cwd=working_dir, env=self._environment(),
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout, check=False,
@@ -198,7 +300,22 @@ class CodexProvider:
             for feature in DISABLED_FEATURES:
                 args.extend(("--disable", feature))
             args.extend(("--json", "--output-schema", str(schema), "--output-last-message", str(answer), "-"))
-            result = self._run(args, scratch, timeout=self.timeout, input=request.prompt)
+            observe = None
+            if request.activity is not None:
+                last_update = float("-inf")
+
+                def observe(line):
+                    nonlocal last_update
+                    activity = _event_activity(line)
+                    if activity is None:
+                        return
+                    if activity["event"] == "item.updated":
+                        now = time.monotonic()
+                        if now - last_update < 1:
+                            return
+                        last_update = now
+                    request.activity(activity)
+            result = self._run(args, scratch, timeout=self.timeout, input=request.prompt, observe=observe)
             usage = _completed_usage(result.stdout, result.stderr, result.returncode)
             if not answer.is_file() or answer.stat().st_size == 0:
                 raise ProviderFailure("codex_no_final_response", usage)

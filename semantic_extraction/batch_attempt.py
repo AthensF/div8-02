@@ -27,6 +27,16 @@ OUTPUT_SCHEMA = "provider.schema.json"
 CANDIDATE = "candidate.json"
 RESERVATION = "inference.started"
 BLOCKED = "provider.blocked"
+ACTIVITY_PREFIX = "DIV8_CODEX_ACTIVITY:"
+
+
+def batch_activity(kind, **fields):
+    payload = {"v": 1, "kind": kind, "at": utc_now(), **fields}
+    try:
+        print(ACTIVITY_PREFIX + json.dumps(payload, separators=(",", ":"), sort_keys=True), flush=True)
+    except OSError:
+        # Log delivery is not part of the checkpoint contract.
+        pass
 
 
 def atomic_write(folder, filename, data):
@@ -271,13 +281,22 @@ class BatchRun(Attempt):
         entry = self._entry(batch_id)
         folder = self._folder(entry)
         state = self._load_state(entry)
+
+        def emit(kind, **fields):
+            batch_activity(kind, batchOrdinal=entry["ordinal"], batchId=entry["id"], **fields)
+
+        emit("batch_started", setCount=len(entry["refs"]), setRefs=[
+            ref for ref in entry["refs"]
+            if re.fullmatch(r"[A-Za-z0-9./\- \t]{1,80}", ref)
+        ])
         try:
             state = self._reuse(entry, state)
             if state.get("status") == "succeeded":
                 raw = checked(folder, ARTIFACT, state["artifact_sha256"])
-                self._validated(entry, raw)
+                schedule = self._validated(entry, raw)
                 self._save_state(entry, state)
                 self._registry(store, entry, state)
+                emit("batch_validated", validatedSets=len(schedule.hardware_sets))
                 return state
             if state.get("status") == "failed" and "candidate_sha256" not in state:
                 raise ExtractionError("failed_batch_attempt_use_new_run")
@@ -298,7 +317,10 @@ class BatchRun(Attempt):
                 self._registry(store, entry, state)
                 started = time.monotonic()
                 try:
-                    result = provider.extract(ProviderRequest(self.manifest()["model"], prompt, schema))
+                    result = provider.extract(ProviderRequest(
+                        self.manifest()["model"], prompt, schema,
+                        activity=lambda activity: emit("codex_event", **activity),
+                    ))
                 finally:
                     state["elapsed_seconds"] = round(time.monotonic() - started, 3)
                 atomic_write(folder, CANDIDATE, result.final_json)
@@ -317,6 +339,7 @@ class BatchRun(Attempt):
                          finished_at=utc_now())
             self._save_state(entry, state)
             self._registry(store, entry, state)
+            emit("batch_validated", validatedSets=len(schedule.hardware_sets))
             return state
         except (ProviderFailure, ExtractionError) as error:
             code = str(error)
@@ -333,6 +356,8 @@ class BatchRun(Attempt):
                 state["initial_validation_error"] = code
             self._save_state(entry, state)
             self._registry(store, entry, state)
+            if re.fullmatch(r"[a-z0-9_]{1,60}(?::[a-z0-9_,]{1,100})?", code):
+                emit("batch_failed", errorCode=code)
             raise
 
     def merge(self):
@@ -577,7 +602,11 @@ def batch_main(args):
         with closing(connection()) as conn, closing(conn.cursor()) as cursor:
             store = SnowflakeStore(cursor)
             store.batch_preflight()
-            print(json.dumps(run.build(store), separators=(",", ":")))
+            mapping = run.build(store)
+            entries = run._batches()
+            batch_activity("batch_plan", setCounts=[len(entry["refs"]) for entry in entries])
+            # BashOperator reads only the last output line for dynamic mapping.
+            print(json.dumps(mapping, separators=(",", ":")))
         return
     if args.action == "batch_process":
         with closing(connection()) as conn, closing(conn.cursor()) as cursor:

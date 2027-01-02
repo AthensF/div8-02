@@ -5,13 +5,14 @@ import {
   AirflowDagRun,
   AirflowTaskInstance,
 } from "./airflow";
+import { BATCH_REGISTRY_TABLE, EXTRACTION_DAG } from "./extraction-activity";
 import { snowflakeQuery } from "./snowflake";
 import { normalizeXcomObject } from "./run-status";
 
 const ORCHESTRATOR = "div8_frontend_takeoff";
 const CHILD_DAGS = {
   markdown: "div8_bridgeport_markdown",
-  extraction: "semantic_extraction_batched",
+  extraction: EXTRACTION_DAG,
   relationalisation: "div8_relationalisation",
 } as const;
 
@@ -86,7 +87,7 @@ async function batchRegistryTrace(extractionRunId: string | undefined) {
   try {
     const rows = await snowflakeQuery(
       `select ${BATCH_REGISTRY_COLUMNS.join(", ")} ` +
-      "from BOOTCAMP.BOOTCAMP_ALL_GROUP.SEMANTIC_EXTRACTION_BATCH_REGISTRY " +
+      `from ${BATCH_REGISTRY_TABLE} ` +
       "where airflow_run_id = ? order by batch_ordinal",
       [extractionRunId],
     );
@@ -182,8 +183,7 @@ export async function getRunTrace(runId: string) {
     },
     snowflake: {
       locations: {
-        batchRegistryTable:
-          "BOOTCAMP.BOOTCAMP_ALL_GROUP.SEMANTIC_EXTRACTION_BATCH_REGISTRY",
+        batchRegistryTable: BATCH_REGISTRY_TABLE,
         rawRelationalSchema: "BOOTCAMP.DIV8_RELATIONAL__V1_0_0",
         martDatabase: "BOOTCAMP",
       },
@@ -196,6 +196,8 @@ export async function getRunTrace(runId: string) {
         "/api/v2/dags/{dagId}/dagRuns/{runId}/taskInstances/{taskId}/xcomEntries/return_value",
       taskLogTemplate:
         "/api/v2/dags/{dagId}/dagRuns/{runId}/taskInstances/{taskId}/logs/{tryNumber}",
+      mappedTaskLogTemplate:
+        "/api/v2/dags/{dagId}/dagRuns/{runId}/taskInstances/{taskId}/logs/{tryNumber}?map_index={mapIndex}",
     },
   };
 }

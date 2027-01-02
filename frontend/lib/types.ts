@@ -8,7 +8,7 @@ export type StageKey =
   | "relationalisation"
   | "marts";
 
-export type StageState = "pending" | "queued" | "running" | "success" | "failed";
+export type StageState = "pending" | "queued" | "running" | "success" | "failed" | "blocked";
 
 export interface PipelineStage {
   key: StageKey;
@@ -26,6 +26,30 @@ export interface BatchProgress {
   failed: number;
   pending: number;
   errors: Array<{ ordinal: number; code: string }>;
+  plannedSets?: number;
+  validatedSets?: number;
+  lastRecordedUsage?: { batchOrdinal: number; usage: TokenUsage };
+}
+
+export type TokenUsage = Partial<Record<"input_tokens" | "cached_input_tokens" | "output_tokens" | "reasoning_output_tokens", number>>;
+
+export interface ExtractionActivity {
+  batchOrdinal: number;
+  mapIndex: number;
+  lifecycle: "starting" | "events_observed" | "failed" | "validated";
+  batchId?: string;
+  setCount?: number;
+  setRefs?: string[];
+  startedAt?: string;
+  elapsedSeconds?: number;
+  lastEvent?: string;
+  lastEventAt?: string;
+  lastItemType?: string;
+  silenceSeconds?: number;
+  usage?: TokenUsage;
+  errorCode?: string;
+  validatedSets?: number;
+  logUnavailable?: boolean;
 }
 
 export interface RunFailure {
@@ -58,6 +82,8 @@ export interface RunStatus {
   elapsedSeconds?: number | null;
   stages: PipelineStage[];
   extraction?: BatchProgress;
+  extractionActivity?: ExtractionActivity;
+  extractionRunState?: "queued" | "running" | "success" | "failed";
   failure?: RunFailure;
   artifacts: RunArtifacts;
   extractionRunId?: string;

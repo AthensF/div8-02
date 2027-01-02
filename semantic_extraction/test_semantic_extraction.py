@@ -14,7 +14,7 @@ from .context import (
     PILOT_PAGES, PROMPT_FILES, SCHEMAS, ExtractionError, assemble_bridgeport, digest, json_bytes,
     marked_pages, parse_run_conf, render_prompt,
 )
-from .provider import CodexProvider, ProviderFailure, ProviderRequest, ProviderResult
+from .provider import CodexProvider, ProviderFailure, ProviderRequest, ProviderResult, _event_activity
 from .schemas.v1 import HardwareSchedule
 from .storage import REGISTRY_COLUMNS, SnowflakeStore, artifact_path
 from .validation import source_coverage, structured_schema, validate_schedule, validate_shape
@@ -177,6 +177,111 @@ class CodexTest(unittest.TestCase):
                 result = adapter.extract(ProviderRequest("test-model", b"Synthetic prompt", b"{}"))
         self.assertEqual(invoked.call_count, 2)
         self.assertEqual(result, ProviderResult(expected, {"input_tokens": 42, "output_tokens": 4}))
+
+    def test_activity_projection_is_sanitized(self):
+        error = _event_activity(json_bytes({"type": "error", "message": "prompt and response details"}))
+        self.assertEqual(error, {"event": "error"})
+        tool = _event_activity(json_bytes({"type": "item.started", "item": {"type": "command_execution", "command": "cat secret"}}))
+        self.assertEqual(tool, {"event": "item.started", "itemType": "other"})
+        usage = _event_activity(json_bytes({
+            "type": "turn.completed",
+            "usage": {"input_tokens": 5, "output_tokens": 2, "unexpected": 99, "negative": -1},
+        }))
+        self.assertEqual(usage, {"event": "turn.completed", "usage": {"input_tokens": 5, "output_tokens": 2}})
+
+    def test_streaming_stdout_reaches_observer_before_process_exit(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            sentinel = folder / "observer-acknowledged"
+            executable = folder / "codex"
+            executable.write_text("""#!/usr/bin/env python3
+import json
+import sys
+import time
+from pathlib import Path
+
+sys.stderr.buffer.write(b"x" * 200000)
+sys.stderr.buffer.flush()
+assert len(sys.stdin.buffer.read()) == 1200000
+sys.stdout.write('{"type":')
+sys.stdout.flush()
+print('"thread.started"}', flush=True)
+sentinel = Path(sys.argv[1])
+deadline = time.time() + 3
+while not sentinel.exists() and time.time() < deadline:
+    time.sleep(0.01)
+if not sentinel.exists():
+    sys.exit(3)
+print(json.dumps({"type": "turn.completed", "usage": {"input_tokens": 1}}), flush=True)
+""")
+            executable.chmod(0o700)
+            with patch("semantic_extraction.provider.shutil.which", return_value=str(executable)):
+                adapter = CodexProvider(5)
+            observed = []
+
+            def observe(line):
+                observed.append(line)
+                sentinel.write_text("seen")
+
+            result = adapter._run(
+                [str(sentinel)], folder, timeout=5, input=b"prompt" * 200000, observe=observe,
+            )
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(len(observed), 2)
+        self.assertIn(b'"turn.completed"', result.stdout)
+        self.assertEqual(len(result.stderr), 200000)
+
+    def test_extract_projects_only_sanitized_live_events(self):
+        expected = b'{"hardware_sets":[]}'
+        with TemporaryDirectory() as temp:
+            executable = Path(temp) / "codex"
+            executable.write_text("""#!/usr/bin/env python3
+import json
+import sys
+from pathlib import Path
+
+args = sys.argv[1:]
+if "login" in args:
+    print("Logged in using ChatGPT")
+    raise SystemExit(0)
+sys.stdin.buffer.read()
+print(json.dumps({"type": "thread.started", "thread_id": "sensitive-session-id"}), flush=True)
+Path(args[args.index("--output-last-message") + 1]).write_bytes(b'{"hardware_sets":[]}')
+print(json.dumps({"type": "turn.completed", "usage": {"input_tokens": 7, "output_tokens": 3}}), flush=True)
+""")
+            executable.chmod(0o700)
+            with patch("semantic_extraction.provider.shutil.which", return_value=str(executable)):
+                adapter = CodexProvider(5)
+            events = []
+            result = adapter.extract(ProviderRequest("test-model", b"prompt", b"{}", activity=events.append))
+        self.assertEqual(result.final_json, expected)
+        self.assertEqual(events, [
+            {"event": "thread.started"},
+            {"event": "turn.completed", "usage": {"input_tokens": 7, "output_tokens": 3}},
+        ])
+        self.assertNotIn("sensitive-session-id", repr(events))
+
+    def test_streaming_timeout_terminates_the_child_process(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            pid_file = folder / "child.pid"
+            executable = folder / "codex"
+            executable.write_text("""#!/usr/bin/env python3
+import os
+import sys
+import time
+from pathlib import Path
+
+Path(sys.argv[1]).write_text(str(os.getpid()))
+time.sleep(30)
+""")
+            executable.chmod(0o700)
+            with patch("semantic_extraction.provider.shutil.which", return_value=str(executable)):
+                adapter = CodexProvider(1)
+            with self.assertRaisesRegex(ProviderFailure, "codex_timeout"):
+                adapter._run([str(pid_file)], folder, timeout=1, input=b"", observe=lambda _line: None)
+            with self.assertRaises(ProcessLookupError):
+                os.kill(int(pid_file.read_text()), 0)
 
     @patch("semantic_extraction.provider.shutil.which", return_value="/opt/bin/codex")
     def test_no_inference_when_signed_in_with_api_key(self, _):
