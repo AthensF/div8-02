@@ -400,6 +400,31 @@ preprocessing rule, but it is broader than the approved heading/batching
 integrity scope and must not be implemented without a narrow audit,
 cross-project regression tests, and explicit approval.
 
+## Hagerstown: correct quantities can still fragment component identities
+
+The owner accepted the frozen prompt 1.4.0 extraction for publication **without
+changing [reviewed gold v1.2](../eval_set/hagerstown/v1.2_eval_hagerstown_reviewed.json)**.
+These are deferred extraction issues, not corrections to apply in the marts.
+The [evaluation](../.div8/hagerstown-full-prompt14-gold-v1.2/review.md)
+uses zero-based set/line positions below. Pages refer to the
+[original PDF](../eval_set/hagerstown/Hagerstown%20-%20Door%20Schedule%20-%20REF.pdf).
+
+| Set (position/line) | Page | Frozen prediction vs reviewed interpretation | EA | Follow-up |
+| --- | ---: | --- | ---: | --- |
+| 02 (2/4) | 2 | Pull plate 8302 size `6" 4" X 16"` vs `4" X 16"` | 4 | Retain `6"` in the specification; the PDF does not separately label that dimension. Test size boundaries. |
+| 10A (20/2) | 10 | Lock specification ends in `<br>DIV. 28)&#124;(BY` instead of `(BY DIV. 28)`; prediction adds a split-cell note | 6 | Check wrapped catalog cells against PDF coordinates before extraction. |
+| X02 (35/3) | 20 | Switch 19512W lacks finish `WHT` and manufacturer `GEN`; prediction notes detached text | 2 | Both align with the switch, not the following power supply. Test detached-column recovery. |
+| X03D (40/1) | 22 | Lock code `AD-300-CY-70` vs `AD-300-CY-70-MT-SPA-J` | 2 | Preserve the contiguous identifier, excluding `12/24 VDC`. |
+| X04 (41/0) | 22 | Panic hardware code `LD-98` vs `LD-98-EO` | 1 | Test hyphenated suffixes against the complete printed specification. |
+
+All 398 quantities and unit fields match gold. Yet 10A, X02 and X03D
+each split one existing six-field identity: 79 coded identities instead of
+76, plus the same 21 uncoded occurrences. Recheck these five lines and the
+identity counts on a future extraction, not just the grand total.
+The owner confirmed `EA` per opening for all lines, including 15 blank-unit
+power supplies (37 EA). The 1,239 EA reconciliation includes Division 28
+items; it does not assign them to the hardware supplier.
+
 ## Extraction preprocessing update: native recovery and column semantics
 
 The flattened-table note above was subsequently approved as a narrow Markdown
