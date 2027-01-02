@@ -52,6 +52,30 @@ not connect to Snowflake or activate the config. Offline dbt compile uses
 `dbt/profiles.example.yml` in a temporary directory and the `marts_dev`
 target with validated `mart_*` variables; no SQL is executed remotely.
 
+## Required user attestation before publication
+
+Never publish or republish mart facts for an artifact — including a first
+`NO_CONFIG` publication — without first asking the user, explicitly in the
+conversation, to confirm the document-specific quantity semantics:
+
+1. **Quantity unit** — what one printed quantity counts (for example `EA`).
+2. **Quantity basis** — whether each printed quantity counts once per
+   hardware set (`PER_SET`) or once per enumerated opening (`PER_OPENING`).
+
+Record the user's answer as an immutable `TAKEOFF_CONFIG` revision
+(`python -m marts config ... --execute`) before the mart run, and pin that
+revision in the run. Do not infer the answer from the document, from another
+project's precedent, or from the reviewer's earlier adjudications on other
+fields: the attestation must be an explicit, per-artifact user decision
+because different manufacturers print different conventions.
+
+If the user explicitly declines or defers the decision, only then publish
+with `NO_CONFIG` — all facts `UNKNOWN` — and record that the user made that
+choice knowingly. Otherwise an unconfigured publication is a process failure,
+not a default. This gate exists because Gerrard was first published
+unconfigured even though the reviewer already knew the correct semantics;
+the correction required a full republication.
+
 ## Separate live approval gate
 
 Review `sql/marts/01_setup.sql` and grants before executing any DDL.
@@ -175,15 +199,17 @@ artifact ID, derivation, stage path and lineage remain distinct.
 | Canonical/raw artifact SHA-256 | `165bccda589abb6f4dcd6e725abac0c2c99c2cda95777744d9b109e9bab2b168` |
 | Current raw owner | `646FA8B0374540FC8829B51F494AC02A` |
 | Relational input/output | 35 sets, 84 openings, 0 opening groups, 466 component lines; input and output counts match |
-| Active interpretation | `NO_CONFIG`; no Gerrard `TAKEOFF_CONFIG` rows were activated |
-| dbt candidates and tests | 2 transient candidates, 4 tests passed; candidate suffix `3362766709C12AD558B6E51160F24CA5` |
+| Active interpretation | `TAKEOFF_CONFIG` revision 1, `A9126FFAF0135931E7763C1B591B3630`: the project owner explicitly confirmed printed quantities are individual items (`EA`) per opening (`PER_OPENING`) |
+| dbt candidates and tests | 2 transient candidates, 4 tests passed; candidate suffix `F57658F5D058BA7EC2F9DF98A19892E5` (configured re-publication; the earlier unconfigured suffix `3362766709C12AD558B6E51160F24CA5` never carried quantities) |
 | Published tables | 155 dimension rows (76 provisional, 79 unresolved), 155 facts covering all 466 line occurrences |
-| Quantity status | All 155 facts are explicitly `UNKNOWN` in the null unit bucket with reason `missing_unit`; no numeric takeoff quantity is claimed |
-| Verification | 10 checks passed in [the Gerrard publication worksheet](../sql/marts/05_verify_gerrard_publication.sql); Bridgeport's 172 rows remained present |
-| Manual replay | Returned `already_published` for the same raw run and `NO_CONFIG` |
+| Quantity status | All 155 facts are `COMPLETE` in the `V:2:EA` bucket: 466/466 valid contributions, 0 override conflicts, no quantity reasons |
+| Verification | 12 checks passed in [the Gerrard publication worksheet](../sql/marts/05_verify_gerrard_publication.sql), including an independent `sum(quantity x enumerated openings)` recomputation matching the mart total of 1265 EA exactly; Bridgeport's 172 rows remained present |
+| Manual replay | Returned `already_published` for the same raw run and pinned revision |
 
-The raw printed numeric quantity sum is 600, but it is reconciliation context
-only. It is not an orderable total because Gerrard has neither an extracted
-nor user-attested unit/basis. A future reviewer may activate an immutable
-`TAKEOFF_CONFIG` revision if they explicitly confirm the document-specific
-interpretation; the raw fields remain unchanged.
+The governed interpretation multiplies each printed quantity by the
+individually enumerated openings of its positional parent hardware set; the
+attestation is recorded immutably in `TAKEOFF_CONFIG` with reason and actor,
+and every fact row pins the revision ID and digest. The raw extracted
+`quantity_unit` and `quantity_basis` fields remain NULL and unchanged.
+The artifact-wide total of 1265 EA is a tie-out across all identities, not a
+consolidated purchasing quantity.

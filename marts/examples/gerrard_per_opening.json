@@ -1,0 +1,8 @@
+{
+  "ARTIFACT": {
+    "quantity_basis_override": "PER_OPENING",
+    "quantity_unit_override": "EA",
+    "reason": "Gerrard reviewer confirmed that printed component quantities count individual items (each) per opening of the parent hardware set",
+    "configured_by": "project_owner"
+  }
+}

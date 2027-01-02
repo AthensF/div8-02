@@ -1,7 +1,10 @@
--- Read-only. Verify the first governed Gerrard mart publication.
+-- Read-only. Verify the governed Gerrard mart publication with the
+-- user-attested PER_OPENING / EA interpretation (config revision 1).
 set mart_artifact = '6f57a00e44e87d8cd0db8b05d57d5f1adefc60a940f49c9294b4da84b06c40a4_canonical_33f65b312fa5fa31acfc39c7b3dcdfcef0b4d715aa79606f0d2ce323edc5e8dc';
 set mart_run = '646FA8B0374540FC8829B51F494AC02A';
 set mart_sha = '165bccda589abb6f4dcd6e725abac0c2c99c2cda95777744d9b109e9bab2b168';
+set mart_config = 'A9126FFAF0135931E7763C1B591B3630';
+set mart_config_sha = 'a9126ffaf0135931e7763c1b591b3630ceecba5e231e5cf776d69e358441d93e';
 
 with dim as (
     select *
@@ -52,19 +55,30 @@ with dim as (
     select 'fact_references_same_artifact_dimension', count(*) = 155
     from fact f join dim d on f.component_id = d.component_id
     union all
-    select 'unconfigured_quantities_are_explicitly_unknown', count_if(
-        quantity_status = 'UNKNOWN' and quantity_reason = 'missing_unit'
-        and unit_bucket = 'N:' and quantity_unit is null and takeoff_quantity is null
-        and valid_contribution_count = 0 and override_conflict_count = 0) = 155
+    select 'configured_quantities_complete', count_if(
+        quantity_status = 'COMPLETE' and quantity_reason is null
+        and unit_bucket = 'V:2:EA' and quantity_unit = 'EA'
+        and takeoff_quantity is not null
+        and valid_contribution_count = component_line_count
+        and override_conflict_count = 0) = 155
+           and count(*) = 155
     from fact
     union all
-    select 'facts_pin_no_config_and_current_raw_owner', count(*) = 155
+    select 'facts_pin_config_and_current_raw_owner', count(*) = 155
     from fact f join raw_owner o
       on f.source_relational_run_id = o.run_id and f.artifact_sha256 = o.artifact_sha256
-    where f.config_revision_id = 'NO_CONFIG' and f.config_revision_sha256 is null
+    where f.config_revision_id = $mart_config
+      and f.config_revision_sha256 = $mart_config_sha
       and o.run_id = $mart_run and o.artifact_sha256 = $mart_sha
     union all
-    select 'no_gerrard_takeoff_config_activated', count(*) = 0
+    select 'config_revision_activated_with_attestation', count(*) = 1
+           and count_if(revision_number = 1 and scope_key = 'ARTIFACT'
+               and quantity_basis_override = 'PER_OPENING'
+               and quantity_unit_override = 'EA'
+               and config_revision_id = $mart_config
+               and revision_sha256 = $mart_config_sha
+               and activated_at is not null
+               and reason is not null and configured_by is not null) = 1
     from BOOTCAMP.STUDENT_MOMO98_DIV8_MART_DEV.TAKEOFF_CONFIG
     where artifact_id = $mart_artifact
     union all
@@ -75,12 +89,31 @@ with dim as (
     select 'extracted_basis_still_raw', count(*) = 35 and count(quantity_basis) = 0
     from BOOTCAMP.STUDENT_MOMO98_DIV8_REL_DEV.RAW_HW_SETS
     where artifact_id = $mart_artifact
+    union all
+    select 'takeoff_matches_independent_per_opening_recomputation',
+           (select sum(takeoff_quantity) from fact) =
+           (select sum(l.quantity * oc.n)
+            from raw_lines l
+            join (select parent_hardware_set_ref, count(*) n
+                  from BOOTCAMP.STUDENT_MOMO98_DIV8_REL_DEV.RAW_OPENINGS
+                  where artifact_id = $mart_artifact
+                  group by 1) oc
+              on oc.parent_hardware_set_ref = l.parent_hardware_set_ref)
+    union all
+    select 'every_line_set_has_enumerated_openings', count(*) = 0
+    from raw_lines l
+    where not exists (
+        select 1 from BOOTCAMP.STUDENT_MOMO98_DIV8_REL_DEV.RAW_OPENINGS o
+        where o.artifact_id = $mart_artifact
+          and o.parent_hardware_set_ref = l.parent_hardware_set_ref)
 )
 select check_name, iff(ok, 'PASS', 'FAIL') as result
 from checks order by check_name;
 
--- Reconciliation context only: the numeric sum has no unit or basis until a
--- reviewed TAKEOFF_CONFIG revision is activated.
-select sum(quantity) as printed_numeric_quantity_sum
-from BOOTCAMP.STUDENT_MOMO98_DIV8_REL_DEV.RAW_COMPONENT_LINES
+-- Configured takeoff totals per component are governed quantities:
+-- printed quantity (each) multiplied by the enumerated openings of the
+-- positional parent hardware set. The artifact-wide total is context only;
+-- orderable quantities are per component identity.
+select sum(takeoff_quantity) as configured_takeoff_total_ea
+from BOOTCAMP.STUDENT_MOMO98_DIV8_MART_DEV.FCT_COMPONENT_SUMMARY
 where artifact_id = $mart_artifact;
