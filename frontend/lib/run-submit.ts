@@ -120,6 +120,10 @@ export function validateSubmission(body: Record<string, unknown>) {
   const eventId = typeof body.eventId === "string" ? body.eventId : "";
   if (!EVENT_ID.test(eventId)) throw new Error("invalid_event_id");
   const projectName = cleanText(body.projectName, "project_name", 160);
+  let submittedBy: string | null = null;
+  if (body.submittedBy !== undefined && body.submittedBy !== null && body.submittedBy !== "") {
+    submittedBy = cleanText(body.submittedBy, "submitted_by", 120);
+  }
   if (body.attestation !== true) throw new Error("quantity_attestation_required");
   const config = (body.config || {}) as Record<string, unknown>;
   const entries = buildTakeoffEntries({
@@ -129,5 +133,5 @@ export function validateSubmission(body: Record<string, unknown>) {
     reason: config.reason,
     overrides: config.overrides,
   });
-  return { eventId, projectName, entries };
+  return { eventId, projectName, entries, submittedBy };
 }

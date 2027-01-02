@@ -31,6 +31,7 @@ export async function POST(request: Request) {
       child_run_ids: identity.childRunIds,
       resume_from_run_id: null,
       quantity_attestation: true,
+      ...(submission.submittedBy ? { submitted_by: submission.submittedBy } : {}),
     };
     const run = await triggerDag("div8_frontend_takeoff", identity.runId, conf);
     return NextResponse.json({

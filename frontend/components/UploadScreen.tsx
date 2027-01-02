@@ -17,21 +17,25 @@ function formatBytes(bytes: number) {
 export default function UploadScreen({
   file,
   projectName,
+  submittedBy,
   uploaded,
   busy,
   error,
   onFile,
   onProjectName,
+  onSubmittedBy,
   onUpload,
   onContinue,
 }: {
   file: File | null;
   projectName: string;
+  submittedBy: string;
   uploaded: UploadedFileInfo | null;
   busy: boolean;
   error: string | null;
   onFile: (file: File | null) => void;
   onProjectName: (value: string) => void;
+  onSubmittedBy: (value: string) => void;
   onUpload: () => void;
   onContinue: () => void;
 }) {
@@ -102,6 +106,16 @@ export default function UploadScreen({
           onChange={(event) => onProjectName(event.target.value)}
           placeholder="e.g. Community hospital hardware schedule"
           maxLength={160}
+        />
+      </label>
+
+      <label className="field">
+        <span>Your name <small>(optional — shown in submission history)</small></span>
+        <input
+          value={submittedBy}
+          onChange={(event) => onSubmittedBy(event.target.value)}
+          placeholder="e.g. A. Estimator"
+          maxLength={120}
         />
       </label>
 

@@ -1,10 +1,11 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import ConfigScreen, { type TakeoffConfigInput } from "@/components/ConfigScreen";
 import ProgressScreen from "@/components/ProgressScreen";
 import ResultsScreen from "@/components/ResultsScreen";
+import SiteNav from "@/components/SiteNav";
 import UploadScreen, { type UploadedFileInfo } from "@/components/UploadScreen";
 import { mockFailure, mockProgress, mockResults } from "@/lib/mock";
 import type { ResultsPayload, RunStatus } from "@/lib/types";
@@ -39,9 +40,11 @@ function errorMessage(code: string) {
 function Home() {
   const searchParams = useSearchParams();
   const mock = searchParams.get("mock");
+  const linkedRunId = searchParams.get("run");
   const [step, setStep] = useState<Step>("upload");
   const [file, setFile] = useState<File | null>(null);
   const [projectName, setProjectName] = useState("");
+  const [submittedBy, setSubmittedBy] = useState("");
   const [uploaded, setUploaded] = useState<UploadedFileInfo | null>(null);
   const [config, setConfig] = useState(initialConfig);
   const [busy, setBusy] = useState(false);
@@ -52,6 +55,8 @@ function Home() {
   const [status, setStatus] = useState<RunStatus | null>(null);
   const [results, setResults] = useState<ResultsPayload | null>(null);
   const [resultsLoading, setResultsLoading] = useState(false);
+  const [resultsError, setResultsError] = useState<string | null>(null);
+  const resultsRequest = useRef<AbortController | null>(null);
 
   useEffect(() => {
     if (!mock) return;
@@ -66,31 +71,42 @@ function Home() {
 
   useEffect(() => {
     if (mock) return;
-    const stored = window.localStorage.getItem("div8.activeRun");
-    if (!stored) return;
-    try {
-      const active = JSON.parse(stored) as { runId?: string };
-      if (active.runId) {
-        setRunId(active.runId);
-        setStep("progress");
-      }
-    } catch {
-      window.localStorage.removeItem("div8.activeRun");
+    if (linkedRunId) {
+      resultsRequest.current?.abort();
+      setResultsLoading(false);
+      setResultsError(null);
+      setResults(null);
+      setStatus(null);
+      setRunId(linkedRunId);
+      setStep("progress");
+      return;
     }
-  }, [mock]);
+  }, [mock, linkedRunId]);
 
   const loadResults = useCallback(async (id: string) => {
+    resultsRequest.current?.abort();
+    const request = new AbortController();
+    resultsRequest.current = request;
     setResultsLoading(true);
+    setResultsError(null);
     try {
-      const response = await fetch(`/api/runs/${encodeURIComponent(id)}/results`, { cache: "no-store" });
+      const response = await fetch(`/api/runs/${encodeURIComponent(id)}/results`, { cache: "no-store", signal: request.signal });
       const payload = await response.json();
+      if (request.signal.aborted) return;
       if (!response.ok) throw new Error(payload.error || "results_unavailable");
       setResults(payload);
       setStep("results");
     } catch (error) {
-      setBackendError(error instanceof Error ? error.message : "results_unavailable");
+      if (request.signal.aborted) return;
+      const code = error instanceof Error ? error.message : "results_unavailable";
+      const messages: Record<string, string> = {
+        results_not_ready: "No published mart results found for this run. A downstream recovery may not have completed yet.",
+        results_not_published: "Mart publication has not completed for this run's results yet.",
+        results_backend_unavailable: "Results are temporarily unavailable. Please try again.",
+      };
+      setResultsError(messages[code] || `Results unavailable (${code.replaceAll("_", " ")})`);
     } finally {
-      setResultsLoading(false);
+      if (!request.signal.aborted) setResultsLoading(false);
     }
   }, []);
 
@@ -107,7 +123,7 @@ function Home() {
         if (cancelled) return;
         setStatus(payload);
         setBackendError(null);
-        if (payload.state === "success" && !results) {
+        if ((payload.state === "success" || payload.recoveredPublication) && !results) {
           await loadResults(runId);
         }
         terminal = payload.state === "success" || (payload.state === "failed"
@@ -160,13 +176,14 @@ function Home() {
         body: JSON.stringify({
           eventId: uploaded.eventId,
           projectName,
+          submittedBy: submittedBy.trim() || undefined,
           config,
           attestation: config.attestation,
         }),
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "submit_failed");
-      window.localStorage.setItem("div8.activeRun", JSON.stringify({ runId: payload.runId }));
+      window.history.replaceState(null, "", `/?run=${encodeURIComponent(payload.runId)}`);
       setRunId(payload.runId);
       setResults(null);
       setStatus(null);
@@ -185,7 +202,7 @@ function Home() {
       const response = await fetch(`/api/runs/${encodeURIComponent(runId)}/resume`, { method: "POST" });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "resume_failed");
-      window.localStorage.setItem("div8.activeRun", JSON.stringify({ runId: payload.runId }));
+      window.history.replaceState(null, "", `/?run=${encodeURIComponent(payload.runId)}`);
       setRunId(payload.runId);
       setStatus(null);
       setResults(null);
@@ -197,7 +214,9 @@ function Home() {
   }
 
   function startOver() {
-    window.localStorage.removeItem("div8.activeRun");
+    resultsRequest.current?.abort();
+    setResultsLoading(false);
+    if (linkedRunId) window.history.replaceState(null, "", "/");
     setStep("upload");
     setFile(null);
     setUploaded(null);
@@ -205,6 +224,7 @@ function Home() {
     setStatus(null);
     setResults(null);
     setBackendError(null);
+    setResultsError(null);
     setFormError(null);
     setConfig(initialConfig);
   }
@@ -213,7 +233,7 @@ function Home() {
     <main>
       <header className="shell-header">
         <div className="brand"><span>08</span><strong>Division 08 Takeoff</strong></div>
-        <div className="environment">Airflow · Snowflake · dbt</div>
+        <div className="header-right"><span className="environment">Airflow · Snowflake · dbt</span><SiteNav /></div>
       </header>
       <nav className="stepper" aria-label="Workflow">
         {["Upload", "Configure", "Progress", "Results"].map((label, index) => {
@@ -228,11 +248,13 @@ function Home() {
         <UploadScreen
           file={file}
           projectName={projectName}
+          submittedBy={submittedBy}
           uploaded={uploaded}
           busy={busy}
           error={formError}
           onFile={selectFile}
           onProjectName={setProjectName}
+          onSubmittedBy={setSubmittedBy}
           onUpload={upload}
           onContinue={() => setStep("configure")}
         />
@@ -253,7 +275,9 @@ function Home() {
         <ProgressScreen
           status={status}
           backendError={backendError}
+          resultsError={resultsError}
           resumeBusy={resumeBusy}
+          resultsBusy={resultsLoading}
           onResume={resume}
           onStartOver={startOver}
           onViewResults={() => { if (runId) loadResults(runId); }}

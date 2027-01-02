@@ -132,3 +132,10 @@ export async function triggerDag(dagId: string, runId: string, conf: Record<stri
     body: JSON.stringify({ dag_run_id: runId, logical_date: null, conf }),
   });
 }
+
+export async function listDagRuns(dagId: string, { limit = 100, offset = 0 }: { limit?: number; offset?: number } = {}) {
+  const data = await airflowJson<{ dag_runs: AirflowDagRun[]; total_entries: number }>(
+    `/api/v2/dags/${dagId}/dagRuns?limit=${limit}&offset=${offset}`,
+  );
+  return data;
+}

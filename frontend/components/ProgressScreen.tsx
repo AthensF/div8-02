@@ -52,14 +52,18 @@ function lifecycleLabel(lifecycle: string) {
 export default function ProgressScreen({
   status,
   backendError,
+  resultsError,
   resumeBusy,
+  resultsBusy,
   onResume,
   onStartOver,
   onViewResults,
 }: {
   status: RunStatus | null;
   backendError: string | null;
+  resultsError: string | null;
   resumeBusy: boolean;
+  resultsBusy: boolean;
   onResume: () => void;
   onStartOver: () => void;
   onViewResults: () => void;
@@ -99,7 +103,9 @@ export default function ProgressScreen({
       {backendError && <div className="error-note">Backend unavailable. The displayed state may be stale.</div>}
 
       <div className="run-meta">
-        <span className={`run-state ${status.state}`}>{status.state.replace("_", " ")}</span>
+        <span className={`run-state ${status.recoveredPublication ? "success" : status.state}`}>
+          {status.recoveredPublication ? "Results recovered" : status.state.replace("_", " ")}
+        </span>
         {current && <span>{status.state === "failed" ? "Failed stage" : "Current stage"}: <strong>{current.label}</strong></span>}
         <code>{status.runId}</code>
       </div>
@@ -203,10 +209,37 @@ export default function ProgressScreen({
         <div className="failure-card">
           <strong>{status.failure.code}</strong>
           <p>{status.failure.message}</p>
-          {status.canResume && (
-            <button className="primary" disabled={resumeBusy} onClick={onResume}>
-              {resumeBusy ? "Starting resumed run…" : "Resume using extraction checkpoints"}
-            </button>
+          {status.recoveredPublication ? (
+            <div className="recovery-notice">
+              <strong>Results recovered downstream</strong>
+              <p>
+                A later relationalisation run completed and published mart results for this document&apos;s
+                canonical artifact using this run&apos;s exact takeoff configuration. This run&apos;s history is
+                unchanged, but the results are available.
+              </p>
+              <button className="primary" disabled={resultsBusy} onClick={onViewResults}>
+                {resultsBusy ? "Loading recovered results…" : "View recovered results"}
+              </button>
+            </div>
+          ) : (
+            <>
+              {status.canResume && (
+                  <button className="primary" disabled={resumeBusy || resultsBusy} onClick={onResume}>
+                  {resumeBusy ? "Starting resumed run…" : "Resume using extraction checkpoints"}
+                </button>
+              )}
+              {!status.mock && (
+                <>
+                  <button className="ghost" disabled={resultsBusy || resumeBusy} onClick={onViewResults}>
+                    {resultsBusy ? "Checking published marts…" : "Check for published results"}
+                  </button>
+                  <p className="activity-note">
+                    If a later relationalisation run already published marts for this document&apos;s canonical artifact
+                    with this run&apos;s exact takeoff configuration, they can be viewed without rerunning extraction.
+                  </p>
+                </>
+              )}
+            </>
           )}
         </div>
       )}
@@ -234,9 +267,15 @@ export default function ProgressScreen({
         </dl>
       </details>
 
+      {resultsError && <div className="error-note">{resultsError}</div>}
+
       <div className="actions split">
         <button className="ghost" onClick={onStartOver}>Start a new document</button>
-        {status.state === "success" && <button className="primary" onClick={onViewResults}>View takeoff results</button>}
+        {status.state === "success" && (
+          <button className="primary" disabled={resultsBusy} onClick={onViewResults}>
+            {resultsBusy ? "Loading results…" : "View takeoff results"}
+          </button>
+        )}
       </div>
     </section>
   );

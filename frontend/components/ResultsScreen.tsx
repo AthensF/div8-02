@@ -34,12 +34,13 @@ export default function ResultsScreen({
     );
   }
 
+  const hasRankedQuantities = results.components.some((component) => component.quantity !== null);
   return (
     <section className="panel results-panel wide">
       <div className="results-heading">
         <div>
           <div className="eyebrow">Step 4 · Takeoff results</div>
-          <h1>Top components by takeoff quantity</h1>
+          <h1>{hasRankedQuantities ? "Top components by takeoff quantity" : "Published components"}</h1>
           <p className="lede">Results are read from the published Snowflake component marts for this artifact.</p>
         </div>
         <div className="artifact-id"><span>Artifact</span><code>{results.artifactId.slice(0, 18)}…</code></div>
@@ -47,6 +48,19 @@ export default function ResultsScreen({
 
       {results.mock && <div className="mock-banner">Synthetic mock results — not extraction output</div>}
 
+      {results.recoveredPublication && (
+        <div className="quality-banner">
+          <strong>Recovered downstream publication</strong>
+          <span>
+            The original Airflow attempt remains failed. These marts were published using recovered data for
+            the same document and takeoff configuration.
+          </span>
+        </div>
+      )}
+
+      {!hasRankedQuantities && (
+        <div className="quality-banner">No numeric takeoff quantities are available to rank. Showing up to 10 published rows for review.</div>
+      )}
       {(results.incompleteCount > 0 || results.unresolvedCount > 0 || results.unspecifiedUnitCount > 0) && (
         <div className="quality-banner">
           <strong>Review flags present</strong>
@@ -72,11 +86,11 @@ export default function ResultsScreen({
 
       <div className="results-table" role="table" aria-label="Top components">
         <div className="results-row header" role="row">
-          <span>#</span><span>Component</span><span>Specification</span><span>Manufacturer / finish</span><span>Takeoff</span><span>Contributing sets</span>
+          <span>{hasRankedQuantities ? "#" : ""}</span><span>Component</span><span>Specification</span><span>Manufacturer / finish</span><span>Takeoff</span><span>Contributing sets</span>
         </div>
         {results.components.map((component, index) => (
-          <div className="results-row" role="row" key={component.componentId}>
-            <span className="rank">{index + 1}</span>
+          <div className="results-row" role="row" key={`${component.componentId}-${index}`}>
+            <span className="rank">{component.quantity !== null ? index + 1 : ""}</span>
             <div className="component-cell">
               <strong>{component.description || "Unnamed component"}</strong>
               <small>{component.productCode ? `Code ${component.productCode}` : "No product code"}</small>

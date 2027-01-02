@@ -1,15 +1,12 @@
 import { NextResponse } from "next/server";
 import { getXcomValue } from "@/lib/airflow";
 import { componentIdForRawLine } from "@/lib/component-identity";
+import { findRecoveredPublication, MART, ORCHESTRATOR, RAW } from "@/lib/result-publication";
 import { snowflakeQuery } from "@/lib/snowflake";
 import type { ResultComponent, ResultsPayload } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
-
-const ORCHESTRATOR = "div8_frontend_takeoff";
-const MART = "BOOTCAMP.STUDENT_MOMO98_DIV8_MART_DEV";
-const RAW = "BOOTCAMP.STUDENT_MOMO98_DIV8_REL_DEV";
 
 interface Params {
   params: Promise<{ runId: string }>;
@@ -51,17 +48,34 @@ function xcomObject(value: unknown): Row | null {
 export async function GET(_request: Request, { params }: Params) {
   const { runId } = await params;
   try {
-    const configured = xcomObject(await getXcomValue(ORCHESTRATOR, runId, "configure_takeoff"));
-    const artifactId = configured?.artifact_id;
-    const relationalRunId = configured?.source_relational_run_id;
-    const configRevisionId = configured?.config_revision_id;
-    if (
-      typeof artifactId !== "string"
-      || typeof relationalRunId !== "string"
-      || typeof configRevisionId !== "string"
-    ) {
+    // The primary path is the orchestrator's own configure_takeoff XCom. When the
+    // parent run failed before that task (for example a cleared or interrupted run),
+    // fall back to a lineage-checked lookup of a later relationalisation recovery
+    // publication that exactly matches this run's saved takeoff configuration.
+    // A task that never ran (upstream_failed) has no XCom entry: Airflow answers 404.
+    // Treat that as "not configured yet" and try the recovery path instead of failing.
+    let xcomValue: unknown = null;
+    try {
+      xcomValue = await getXcomValue(ORCHESTRATOR, runId, "configure_takeoff");
+    } catch (error) {
+      if (!(error instanceof Error && error.message.startsWith("airflow_http_404"))) throw error;
+    }
+    const configured = xcomObject(xcomValue);
+    const pinned = typeof configured?.artifact_id === "string"
+      && typeof configured.source_relational_run_id === "string"
+      && typeof configured.config_revision_id === "string"
+      ? {
+          artifactId: configured.artifact_id,
+          relationalRunId: configured.source_relational_run_id,
+          configRevisionId: configured.config_revision_id,
+        }
+      : undefined;
+    const recovered = pinned ? undefined : await findRecoveredPublication(runId);
+    const publication = pinned ?? recovered;
+    if (!publication) {
       return NextResponse.json({ error: "results_not_ready" }, { status: 409 });
     }
+    const { artifactId, relationalRunId, configRevisionId } = publication;
 
     const rows = await snowflakeQuery<Row>(
       `select d.component_id,d.component_description,d.manufacturer,d.product_code,
@@ -76,9 +90,10 @@ export async function GET(_request: Request, { params }: Params) {
        where d.identity_scope_artifact_id=?
          and f.source_relational_run_id=?
          and f.config_revision_id=?
-       order by f.takeoff_quantity desc nulls last,d.component_id
+         ${recovered ? "and f.config_revision_sha256=?" : ""}
+       order by f.takeoff_quantity desc nulls last,d.component_id,f.unit_bucket
        limit 10`,
-      [artifactId, relationalRunId, configRevisionId],
+      [artifactId, relationalRunId, configRevisionId, ...(recovered ? [recovered.configRevisionSha256] : [])],
     );
     if (!rows.length) {
       return NextResponse.json({ error: "results_not_published" }, { status: 409 });
@@ -186,6 +201,7 @@ export async function GET(_request: Request, { params }: Params) {
       runId,
       relationalRunId,
       configRevisionId,
+      recoveredPublication: Boolean(recovered),
       components,
       incompleteCount: components.filter((component) => component.quantityStatus !== "COMPLETE").length,
       unresolvedCount: components.filter((component) => component.identityStatus === "UNRESOLVED").length,

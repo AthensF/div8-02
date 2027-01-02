@@ -88,6 +88,9 @@ export interface RunStatus {
   artifacts: RunArtifacts;
   extractionRunId?: string;
   canResume: boolean;
+  /** True when a lineage-checked downstream recovery published mart results
+   *  for this run's canonical artifact and exact takeoff configuration. */
+  recoveredPublication?: boolean;
   mock?: boolean;
 }
 
@@ -118,6 +121,9 @@ export interface ResultsPayload {
   runId?: string;
   relationalRunId?: string;
   configRevisionId?: string;
+  /** True when the original orchestrator run failed before mart publication and
+   *  these results were resolved from a later lineage-checked recovery run. */
+  recoveredPublication?: boolean;
   components: ResultComponent[];
   incompleteCount: number;
   unresolvedCount: number;
@@ -129,4 +135,15 @@ export interface TakeoffOverrideInput {
   scope: string;
   basis?: "PER_SET" | "PER_OPENING" | "";
   unit?: string;
+}
+
+export interface SubmissionSummary {
+  runId: string;
+  eventId: string;
+  projectName: string;
+  fileName: string;
+  submittedBy: string | null;
+  submittedAt: string | null;
+  state: "queued" | "running" | "success" | "failed";
+  resumeFromRunId: string | null;
 }

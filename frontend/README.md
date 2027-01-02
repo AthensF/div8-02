@@ -31,6 +31,19 @@ from the orchestrator so the write approval remains scoped to a run whose
 configuration includes the user's explicit quantity attestation. It does not
 weaken the global `DIV8_MART_WRITE_APPROVED` gate.
 
+## Submission history
+
+The `/submissions` page lists every processing request the backend has
+accepted, newest first. Airflow DAG runs are the system of record: a
+submission exists only after the user explicitly submits and the
+`div8_frontend_takeoff` DAG run is created, so the history survives browser
+closure and application restarts with no additional persistence layer. Each
+row shows the project name, document filename, optional submitter name,
+submission time and run state, and links back into the existing
+`/?run=<runId>` progress/results flow. Runs that fail downstream but are
+later recovered continue to resolve their published results through the
+lineage-checked lookup described below.
+
 ## Local development
 
 ### 1. Backend prerequisites
@@ -86,8 +99,11 @@ present. They are never sent to the browser.
 Before submitting a document, make sure this worktree's ignored
 `dbt/profiles.yml` has both `rel_dev` and `marts_dev` under `div8.outputs`.
 Merge those entries from [the example profile](../dbt/profiles.example.yml)
-without replacing the existing `dev` output or credentials. With the same
-Snowflake environment and roles used by the workers, verify each target with
+without replacing the existing `dev` output or credentials. Set
+`DIV8_DBT_ROLE` and `DIV8_MART_ROLE` in the Airflow worker environment, not just
+in an interactive shell. The relationalisation models check `DIV8_DBT_ROLE`
+explicitly at compile time, even if a dbt connection check succeeds. With
+the same environment used by the workers, verify each target with
 `dbt debug --connection --project-dir dbt --profiles-dir dbt --target <target>`.
 A successful Markdown stage only exercises `dev`; it does not verify either
 downstream target.
@@ -201,6 +217,23 @@ so the results route evaluates that deterministic v1 identity rule read-only
 over the already published raw rows. This is the single intentional duplicate
 of backend logic; if the backend later exposes the linkage directly, the
 frontend should use it instead.
+
+### Recovered downstream publications
+
+The orchestrator's `configure_takeoff` XCom is the primary source of result
+lineage. When a run fails or is cleared before that task — while a later
+relationalisation run publishes marts for the same canonical artifact — the
+results endpoint falls back to a read-only, lineage-checked lookup. The lookup
+joins the extraction registry to the canonical artifact, the succeeded
+relationalisation run and the published mart rows, then requires the
+publication's entire `TAKEOFF_CONFIG` scope set to match the failed run's
+saved configuration exactly (basis, unit, reason and actor for every scope).
+Zero or ambiguous matches produce no results. The results screen labels these
+as a **recovered downstream publication** so they cannot be mistaken for the
+original orchestrator's output. The UI opens recovered results automatically
+when it finds a matching publication. Open `/?run=<orchestrator-run-id>` to
+select a specific run instead of the last run saved in this browser. **Check
+for published results** is available on failed runs to check again.
 
 ## Traceability and troubleshooting
 

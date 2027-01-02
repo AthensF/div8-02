@@ -10,6 +10,7 @@ import {
   BATCH_REGISTRY_TABLE, BATCH_TASK, EXTRACTION_DAG, checkpointProgress,
   readExtractionActivity, readExtractionPlan,
 } from "./extraction-activity";
+import { findRecoveredPublication } from "./result-publication";
 import { snowflakeQuery } from "./snowflake";
 import type { BatchProgress, PipelineStage, RunFailure, RunStatus, StageKey, StageState } from "./types";
 
@@ -134,6 +135,12 @@ async function failureDetail(
   batchRows: Array<Record<string, unknown>>,
 ): Promise<RunFailure> {
   if (failedOrchestratorTask === "trigger_markdown" || dagState(markdown.run) === "failed") {
+    if (dagState(markdown.run) === "success") {
+      return {
+        stage: "orchestration", code: "markdown_trigger_failed_child_succeeded", recoverable: false,
+        message: "The orchestrator's Markdown trigger failed, but the linked Markdown run completed successfully.",
+      };
+    }
     if (!markdown.run) {
       return {
         stage: "markdown",
@@ -347,6 +354,17 @@ export async function getRunStatus(runId: string): Promise<RunStatus> {
     }
   }
 
+  // A terminal-failed run whose extraction completed can still have results:
+  // a later relationalisation recovery may have published marts for the same
+  // canonical artifact. Detect this once per poll (polling stops at terminal
+  // state) and never let a lookup problem break the ordinary status response.
+  let recoveredPublication = false;
+  if (overallFailed && extractionDagState === "success" && !configureXcom) {
+    recoveredPublication = await findRecoveredPublication(orchestratorRun)
+      .then((match) => Boolean(match))
+      .catch(() => false);
+  }
+
   const start = orchestratorRun.start_date ? Date.parse(orchestratorRun.start_date) : null;
   const end = orchestratorRun.end_date ? Date.parse(orchestratorRun.end_date) : null;
   return {
@@ -381,5 +399,6 @@ export async function getRunStatus(runId: string): Promise<RunStatus> {
     },
     extractionRunId: children.extraction,
     canResume: Boolean(failure?.recoverable && children.extraction),
+    recoveredPublication,
   };
 }

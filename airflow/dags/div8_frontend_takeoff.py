@@ -38,8 +38,13 @@ def pipeline_conf(context):
         "event_id", "pdf_path", "project_name", "orchestration_token",
         "takeoff_entries", "child_run_ids", "resume_from_run_id", "quantity_attestation",
     }
-    if not isinstance(conf, dict) or set(conf) != required:
+    optional = {"submitted_by"}
+    if not isinstance(conf, dict) or not required <= set(conf) or set(conf) - required - optional:
         raise ValueError("invalid_frontend_pipeline_conf")
+    if "submitted_by" in conf and (
+        not isinstance(conf["submitted_by"], str) or not conf["submitted_by"].strip() or len(conf["submitted_by"]) > 120
+    ):
+        raise ValueError("invalid_submitted_by")
     if conf["quantity_attestation"] is not True:
         raise ValueError("quantity_attestation_required")
     if not EVENT_ID.fullmatch(conf["event_id"]) or not TOKEN.fullmatch(conf["orchestration_token"]):
