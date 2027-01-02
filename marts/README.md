@@ -158,3 +158,32 @@ publication worksheet lists the permanent tables and the transient
 candidates separately. Its last result shows `W511` and `B660` at 1 EA each
 and the `RX-MEL-24-R-C` and `24-R` variants on separate rows. The total across
 all identities is a tie-out, not a consolidated purchasing quantity.
+
+### Verified Live Gerrard Result
+
+Gerrard was published in `BOOTCAMP.STUDENT_MOMO98_DIV8_MART_DEV` on
+2027-01-02 UTC using the same explicitly approved shared sandbox role. The
+input was the canonical form of extraction
+`6f57a00e44e87d8cd0db8b05d57d5f1adefc60a940f49c9294b4da84b06c40a4`. Its
+canonical artifact hash is identical to the raw parent because normalization
+rules `1.0.0` replayed as a verified byte-identical no-op; the canonical
+artifact ID, derivation, stage path and lineage remain distinct.
+
+| Evidence | Live result |
+| --- | --- |
+| Canonical artifact | `6f57a00e44e87d8cd0db8b05d57d5f1adefc60a940f49c9294b4da84b06c40a4_canonical_33f65b312fa5fa31acfc39c7b3dcdfcef0b4d715aa79606f0d2ce323edc5e8dc` |
+| Canonical/raw artifact SHA-256 | `165bccda589abb6f4dcd6e725abac0c2c99c2cda95777744d9b109e9bab2b168` |
+| Current raw owner | `646FA8B0374540FC8829B51F494AC02A` |
+| Relational input/output | 35 sets, 84 openings, 0 opening groups, 466 component lines; input and output counts match |
+| Active interpretation | `NO_CONFIG`; no Gerrard `TAKEOFF_CONFIG` rows were activated |
+| dbt candidates and tests | 2 transient candidates, 4 tests passed; candidate suffix `3362766709C12AD558B6E51160F24CA5` |
+| Published tables | 155 dimension rows (76 provisional, 79 unresolved), 155 facts covering all 466 line occurrences |
+| Quantity status | All 155 facts are explicitly `UNKNOWN` in the null unit bucket with reason `missing_unit`; no numeric takeoff quantity is claimed |
+| Verification | 10 checks passed in [the Gerrard publication worksheet](../sql/marts/05_verify_gerrard_publication.sql); Bridgeport's 172 rows remained present |
+| Manual replay | Returned `already_published` for the same raw run and `NO_CONFIG` |
+
+The raw printed numeric quantity sum is 600, but it is reconciliation context
+only. It is not an orderable total because Gerrard has neither an extracted
+nor user-attested unit/basis. A future reviewer may activate an immutable
+`TAKEOFF_CONFIG` revision if they explicitly confirm the document-specific
+interpretation; the raw fields remain unchanged.
